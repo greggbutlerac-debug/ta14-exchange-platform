@@ -38,7 +38,7 @@ export default function RadonConsequenceWars(){
    setSpeaking(index);window.speechSynthesis.speak(utterance);
  }
  return <main style={{background:'radial-gradient(ellipse at 75% 0%,#3a152b,#081326 37%,#050914 100%)',color:'#f0f6ff',minHeight:'100vh',fontFamily:'Arial,sans-serif'}}>
- <div style={{maxWidth:1100,margin:'0 auto',padding:'28px 20px 100px'}}>
+ <div style={{maxWidth:1440,margin:'0 auto',padding:'28px 14px 100px'}}>
  <nav style={{display:'flex',gap:18,flexWrap:'wrap',fontWeight:800,fontSize:12,letterSpacing:1}}>
  <Link href="/comics" style={{color:'#9de7ff'}}>← COMICS LIBRARY</Link><Link href="/showrooms/the-consequence-wars-episode-2" style={{color:'#9de7ff'}}>EPISODE 2</Link><Link href="/showrooms" style={{color:'#9de7ff'}}>ALL SHOWROOMS</Link></nav>
  <header style={{padding:'55px 0 34px'}}>
@@ -47,7 +47,7 @@ export default function RadonConsequenceWars(){
  <p style={{fontSize:'clamp(19px,2.5vw,27px)',lineHeight:1.5,color:'#d9e4f2',maxWidth:850}}>Fifteen illustrated scenes. One invisible enemy. A battle won through evidence, qualified mitigation and verified results.</p>
  <p style={{fontSize:14,lineHeight:1.7,color:'#b8cbe0',maxWidth:850}}>{pdfNote}</p>
  <a href="#radon-scene-01" style={{display:'inline-block',margin:'15px 0',padding:'14px 22px',background:'#ffce82',color:'#0c1226',borderRadius:9,fontWeight:900,textDecoration:'none'}}>ENTER THE 15-SCENE STORY ↓</a>
- {!coverFailed?<img src="/radon-ep3-cover.jpg" alt="Radon: The Invisible Intruder. PROMPTOR and AEGIS stand over a fictional house with a radon monitoring and mitigation system." onError={()=>setCoverFailed(true)} style={{display:'block',maxHeight:760,maxWidth:'100%',width:'auto',margin:'30px auto',borderRadius:12}}/>:<div style={{padding:30,border:'1px dashed #526b84',borderRadius:12,color:'#bfd2e5'}}>Cover artwork awaits publication to the repository.</div>}
+ {!coverFailed?<img src="/radon-ep3-cover.jpg" alt="Radon: The Invisible Intruder. PROMPTOR and AEGIS stand over a fictional house with a radon monitoring and mitigation system." onError={()=>setCoverFailed(true)} style={{display:'block',width:'100%',height:'auto',margin:'30px auto',borderRadius:12}}/>:<div style={{padding:30,border:'1px dashed #526b84',borderRadius:12,color:'#bfd2e5'}}>Cover artwork awaits publication to the repository.</div>}
  </header>
  <section style={{padding:'24px 28px',border:'1px solid #435d77',borderRadius:16,background:'#102139',marginBottom:35,lineHeight:1.7}}>
  <strong style={{color:'#ffcc7c'}}>THE REAL-WORLD STAKES</strong>
@@ -65,8 +65,8 @@ export default function RadonConsequenceWars(){
  <p style={{color:b.accent,fontSize:12,fontWeight:900,letterSpacing:1.6,margin:'0 0 8px'}}>WHAT WE ARE ABOUT TO LEARN</p>
  <p style={{fontSize:19,lineHeight:1.6,margin:0}}>{b.preview}</p>
  </div>
- {!failed[i]?<img src={image(i)} loading={i<2?'eager':'lazy'} onError={()=>setFailed(prev=>({...prev,[i]:true}))} alt={'Illustrated Episode 3 comic panel '+(i+1)+': '+b.title} style={{display:'block',width:'100%',maxWidth:690,height:'auto',margin:'0 auto',imageRendering:'auto'}}/>:<div style={{padding:26,textAlign:'center',color:'#c0cedf',borderBottom:'1px solid #405a76'}}>Scene {String(i+1).padStart(2,'0')} artwork awaits publication.</div>}
- <div style={{padding:'clamp(22px,4vw,38px)'}}>
+ {!failed[i]?<img src={image(i)} loading={i<2?'eager':'lazy'} onError={()=>setFailed(prev=>({...prev,[i]:true}))} alt={'Illustrated Episode 3 comic panel '+(i+1)+': '+b.title} style={{display:'block',width:'100%',height:'auto',objectFit:'contain',margin:'0 auto',imageRendering:'auto'}}/>:<div style={{padding:26,textAlign:'center',color:'#c0cedf',borderBottom:'1px solid #405a76'}}>Scene {String(i+1).padStart(2,'0')} artwork awaits publication.</div>}
+ <div style={{padding:'clamp(22px,4vw,38px)'}}><a href={image(i)} target="_blank" rel="noopener noreferrer" style={{color:'#9de7ff',fontSize:13,fontWeight:800,textDecoration:'underline'}}>OPEN THIS ILLUSTRATION AT ORIGINAL SIZE ↗</a>
  <h2 style={{fontSize:'clamp(26px,4vw,39px)',lineHeight:1.2,margin:'0 0 15px'}}>{b.title}</h2>
  <p style={{fontSize:'clamp(16px,1.8vw,19px)',lineHeight:1.75,color:'#e4edf7'}}>{b.voice}</p>
  <div style={{borderLeft:'4px solid '+b.accent,padding:'8px 0 8px 18px',margin:'24px 0',lineHeight:1.7}}>
