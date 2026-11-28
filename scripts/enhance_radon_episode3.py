@@ -1,4 +1,4 @@
-"""One-time non-generative enhancement of the 16 existing Radon Episode 3 JPEGs.
+"""Non-generative artwork enhancement of the 16 existing Radon Episode 3 JPEGs.
 Does not invent detail, replace faces, or alter story text.
 """
 from pathlib import Path
