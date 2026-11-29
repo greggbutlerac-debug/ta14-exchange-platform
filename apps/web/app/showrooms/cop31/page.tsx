@@ -23,6 +23,23 @@ const exhibits:Exhibit[] = [
  {file:'The Road to COP32_ Collaborative Climate Leadership.png',title:'The Road to COP32',kicker:'Invitation to independent scrutiny',description:'Invite climate institutions, funders, research laboratories, municipalities and affected communities to examine these proposed requirements in bounded, authorized studies.',lesson:'Research partnership and funded pilots require eligibility, independent review and explicit agreements; none are claimed here.',narration:'Exhibit fourteen. The road to COP32. This independent proposal invites rigorous scrutiny. The way forward is a bounded research examination with declared acceptance criteria, independent access to records, and transparent disclosure of failure as well as success.'}
 ];
 
+const learningTransitions = [
+ {we:'The governing journey starts with the difference between a public promise and an observed, attributable result.',next:'Follow the financing trail and ask whether funded activity can be traced to the people and conditions it was intended to protect.'},
+ {we:'Commitment and expenditure establish intent and resource movement. Neither establishes successful environmental protection on its own.',next:'Identify the architectural requirements that must connect pledges and spending to defensible consequences.'},
+ {we:'The bridge needs trustworthy evidence, valid authority, actor standing, bounded execution, and a separately verified outcome.',next:'Begin with atmospheric evidence: how can indoor and outdoor measurements be preserved so another examiner can trust their meaning?'},
+ {we:'An atmospheric observation is useful only with its provenance, instrument status, time, uncertainty, and continuity in view.',next:'Examine how computation should establish whether that evidence is admissible before making predictions or recommendations.'},
+ {we:'Data can be available yet unsuitable for a particular claim. A computed recommendation does not authorize physical action.',next:'Consider the competing objectives a building must govern when efficiency, ventilation, pollution, and human exposure disagree.'},
+ {we:'Environmental governance must make trade-offs visible rather than allowing one good score to hide an adverse consequence.',next:'Apply this principle to building electrification, where emissions and energy gains must be assessed alongside occupied conditions.'},
+ {we:'Equipment changes and energy statistics are not substitutes for evidence of actual operating and human outcomes.',next:'Enter a single classroom where indoor ventilation signals, outside wildfire smoke, and energy demand pull in different directions.'},
+ {we:'The classroom creates a real governance question in a hypothetical setting: multiple signals do not justify an automatic actuator command.',next:'Examine the same need for bounded, accountable environmental decisions in a healthcare setting with vulnerable patients.'},
+ {we:'Patient protection introduces clinical authority, life-safety requirements, and resilience obligations that cannot be overwritten by optimization.',next:'Examine how Admissible Execution Architecture separates reliable evidence from the authority and standing to act.'},
+ {we:'A justified consequential action needs Admissible Evidence, Applicable Authority, and Established Standing at execution time.',next:'Move from the architecture to its proposed enforcement point: AuthorityGate and the problem of changed or revoked permission.'},
+ {we:'An earlier approval can become invalid. A proposed execution boundary must test scope, freshness, revocation, and alternate paths.',next:'Now separate a permitted command from what actually happened in a classroom or building after intervention.'},
+ {we:'An authorized command, actuator movement, measured airflow, and improved human exposure are separate claims requiring separate evidence.',next:'Follow the record beyond the immediate action: revocation, correction, residual effects, and independently verified recovery.'},
+ {we:'Accountability cannot end at shutdown, reversal, contract handoff, or the first positive reading. Effects and responsibilities can persist.',next:'Carry the full evidence-to-consequence sequence into the proposed research and collaboration agenda on the road to COP32.'},
+ {we:'Across the fourteen exhibits, the proposed chain moves from commitments and finance through admissible evidence, justified execution, independent outcomes, and continuity.',next:'Apply these distinctions in the interactive classroom governance examination below, then challenge the claims in the technical PDF.'}
+] as const;
+
 const pdf='/' + encodeURIComponent('TA14_COP31_Governed_Consequence_v3.1 (1).pdf');
 const gold='#f4c86d', muted='#c1cce1';
 function decisionFor(evidence:boolean,authority:boolean,standing:boolean,outdoorPm:number,co2:number):Decision {
@@ -89,7 +106,8 @@ export default function Cop31Showroom(){
     </div>
     <div style={{display:'flex',flexDirection:'column',gap:'56px'}}>
      {exhibits.map((exhibit,index)=>
-      <article key={exhibit.file} id={'exhibit-'+String(index+1).padStart(2,'0')} style={{overflow:'hidden',borderRadius:18,border:'1px solid #43566b',background:'linear-gradient(135deg,#0d2037,#071527)',boxShadow:'0 18px 65px #0005'}}>
+      <div key={exhibit.file} style={{display:'flex',flexDirection:'column',gap:22}}>
+      <article id={'exhibit-'+String(index+1).padStart(2,'0')} style={{overflow:'hidden',borderRadius:18,border:'1px solid #43566b',background:'linear-gradient(135deg,#0d2037,#071527)',boxShadow:'0 18px 65px #0005'}}>
        <div style={{padding:'24px 28px 19px',display:'flex',alignItems:'baseline',gap:16,justifyContent:'space-between',flexWrap:'wrap'}}>
         <div>
          <p style={{color:gold,fontSize:12,fontWeight:900,letterSpacing:'.16em',margin:'0 0 9px'}}>EXHIBIT {String(index+1).padStart(2,'0')} / 14 · {exhibit.kicker.toUpperCase()}</p>
@@ -113,6 +131,21 @@ export default function Cop31Showroom(){
         </details>
        </div>
       </article>
+      <section aria-label={'Learning transition after exhibit '+(index+1)} style={{borderTop:'1px solid #9d814b',borderBottom:'1px solid #556273',padding:'28px 20px 31px',background:'linear-gradient(90deg,#0d1d2d,#17283c,#0c1828)',borderRadius:12}}>
+       <p style={{color:gold,fontSize:11,letterSpacing:'.2em',fontWeight:900,margin:'0 0 18px'}}>LEARNING TRANSITION · {String(index+1).padStart(2,'0')} / 14</p>
+       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,390px),1fr))',gap:25}}>
+        <div>
+         <h4 style={{fontFamily:'Georgia,serif',fontSize:23,color:'#f7d99b',margin:'0 0 12px'}}>What We Just Learned</h4>
+         <p style={{fontSize:16,lineHeight:1.75,color:'#e1eaf4',margin:0}}>{learningTransitions[index].we}</p>
+        </div>
+        <div>
+         <h4 style={{fontFamily:'Georgia,serif',fontSize:23,color:'#f7d99b',margin:'0 0 12px'}}>What We're About to Learn</h4>
+         <p style={{fontSize:16,lineHeight:1.75,color:'#e1eaf4',margin:0}}>{learningTransitions[index].next}</p>
+         <p style={{color:gold,fontWeight:900,fontSize:12,letterSpacing:'.08em',margin:'16px 0 0'}}>{index<exhibits.length-1?'NEXT EXHIBIT '+String(index+2).padStart(2,'0')+' · '+exhibits[index+1].title:'NEXT · INTERACTIVE GOVERNANCE EXAMINATION'} ↓</p>
+        </div>
+       </div>
+      </section>
+      </div>
      )}
     </div>
    </section>
