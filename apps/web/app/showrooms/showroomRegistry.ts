@@ -13,6 +13,7 @@ export const showroomCollections=[
 ] as const;
 
 export const showroomRooms=[
+['COP31 · From Climate Commitment to Governed Consequence','/showrooms/cop31','EVENTS & PRESENTATIONS','Fourteen cinematic independent climate-governance examinations, technical PDF Version 3.1, school wildfire PM2.5 versus CO2 and energy interactive synthetic decision challenge, AIR ACA EIG AEA AuthorityGate Governed Continuity funding accountability; not UNFCCC affiliated, no operational deployment or independently tested environmental outcome'],
 ['Governed Continuity · From Founder Dependency to Institutional Accountability','/showrooms/governed-continuity','BUILDINGS & HVAC','Eight cinematic exhibits Samantha narration when available technical PDF synthetic AuthorityGate ALLOW HOLD DENY ESCALATE decision challenge ownership transition simulation founder successor standing FGAI Governed Enterprise Continuity GEC Sandrea West founding-day contributor recognition educational demonstration not live deployment'],
 ['Admissible Consequence Governance Architecture · ACGA v1.0','/showrooms/admissible-consequence-governance','GOVERNANCE & ARCHITECTURES','Public examination edition nine images eight lessons narration PDF Zenodo five determinations ALLOW HOLD NARROW ESCALATE DENY; proposed specification not certification'],
 
