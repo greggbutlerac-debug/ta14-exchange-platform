@@ -33,8 +33,7 @@ function decisionFor(evidence:boolean,authority:boolean,standing:boolean,outdoor
  return 'ALLOW';
 }
 export default function Cop31Showroom(){
- const [active,setActive]=useState(0);
- const [speaking,setSpeaking]=useState(false);
+ const [speaking,setSpeaking]=useState<number|null>(null);
  const [evidence,setEvidence]=useState(true);
  const [authority,setAuthority]=useState(true);
  const [standing,setStanding]=useState(true);
@@ -44,13 +43,26 @@ export default function Cop31Showroom(){
  const [outcome,setOutcome]=useState<'NOT EXAMINED'|'UNVERIFIED'|'SIMULATED PASS'>('NOT EXAMINED');
  const speechRef=useRef(0);
  const decision=decisionFor(evidence,authority,standing,pm,co2);
- const changeExhibit=(index:number)=>{if(typeof window!=='undefined'&&'speechSynthesis' in window)window.speechSynthesis.cancel();speechRef.current++;setSpeaking(false);setActive(index);};
  useEffect(()=>()=>{speechRef.current++;if('speechSynthesis' in window)window.speechSynthesis.cancel();},[]);
- function narrate(){if(!('speechSynthesis' in window))return;window.speechSynthesis.cancel();if(speaking){speechRef.current++;setSpeaking(false);return;}const n=++speechRef.current;const u=new SpeechSynthesisUtterance(exhibits[active].narration);u.lang='en-US';u.rate=.92;u.onend=()=>{if(n===speechRef.current)setSpeaking(false)};u.onerror=()=>{if(n===speechRef.current)setSpeaking(false)};window.speechSynthesis.speak(u);setSpeaking(true);}
+ function narrate(index:number){
+  if(!('speechSynthesis' in window))return;
+  window.speechSynthesis.cancel();
+  const wasPlaying=speaking===index;
+  speechRef.current++;
+  setSpeaking(null);
+  if(wasPlaying)return;
+  const token=++speechRef.current;
+  const utterance=new SpeechSynthesisUtterance(exhibits[index].narration);
+  utterance.lang='en-US';
+  utterance.rate=.92;
+  utterance.onend=()=>{if(token===speechRef.current)setSpeaking(null);};
+  utterance.onerror=()=>{if(token===speechRef.current)setSpeaking(null);};
+  window.speechSynthesis.speak(utterance);
+  setSpeaking(index);
+ }
  function reset(){setEvidence(true);setAuthority(true);setStanding(true);setPm(85);setCo2(1400);setReviewed(false);setOutcome('NOT EXAMINED');}
  function examine(){setReviewed(true);setOutcome(decision==='ALLOW'?'UNVERIFIED':'NOT EXAMINED');}
  const choose=(fn:()=>void)=>{fn();setReviewed(false);setOutcome('NOT EXAMINED')};
- const chip=(s:string)=> <span style={{display:'inline-block',border:'1px solid #726446',borderRadius:40,padding:'8px 13px',fontSize:12,letterSpacing:'.07em',fontWeight:800,color:gold}}>{s}</span>;
  const buttonStyle={cursor:'pointer',background:'#142d45',color:'#eff7ff',border:'1px solid #51687d',borderRadius:10,padding:'12px 17px',fontWeight:800} as const;
  return <main style={{background:'linear-gradient(160deg,#03101f,#091a32 47%,#05101e)',color:'#f1f4fa',minHeight:'100vh',fontFamily:'Arial,Helvetica,sans-serif'}}>
   <div style={{maxWidth:1280,margin:'auto',padding:'26px 20px 90px'}}>
@@ -70,27 +82,39 @@ export default function Cop31Showroom(){
     </div>
    </header>
    <section id="exhibits" aria-label="Fourteen COP31 exhibits" style={{scrollMarginTop:24}}>
-    <div style={{display:'flex',justifyContent:'space-between',alignItems:'end',gap:12,flexWrap:'wrap',margin:'24px 0'}}>
-     <div><p style={{fontSize:12,fontWeight:900,letterSpacing:'.18em',color:gold}}>THE EXHIBITION</p><h2 style={{fontFamily:'Georgia,serif',fontSize:'clamp(27px,4vw,46px)',margin:0}}>Fourteen architectural examinations</h2></div>{chip(String(active+1).padStart(2,'0')+' / 14')}
+    <div style={{margin:'24px 0 30px'}}>
+     <p style={{fontSize:12,fontWeight:900,letterSpacing:'.18em',color:gold}}>THE EXHIBITION · 14 / 14 EXHIBITS VISIBLE BELOW</p>
+     <h2 style={{fontFamily:'Georgia,serif',fontSize:'clamp(27px,4vw,46px)',margin:'10px 0 14px'}}>Fourteen architectural examinations</h2>
+     <p style={{fontSize:17,color:muted,lineHeight:1.65,maxWidth:850}}>Scroll down to experience every exhibit in order. Each original illustration is displayed at full reading width, followed by its explanation, lesson and optional narration.</p>
     </div>
-    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,460px),1fr))',gap:22,alignItems:'start'}}>
-      <div style={{border:'1px solid #4d6176',borderRadius:16,overflow:'hidden',background:'#07121f'}}>
-       <Image src={'/'+encodeURIComponent(exhibits[active].file)} alt={'COP31 exhibit '+(active+1)+': '+exhibits[active].title+' (illustrative artwork)'} width={1648} height={928} style={{display:'block',width:'100%',height:'auto'}} priority={active===0}/>
-       <div style={{padding:17,display:'flex',gap:10,flexWrap:'wrap',justifyContent:'space-between'}}>
-        <button style={buttonStyle} onClick={()=>changeExhibit((active+13)%14)}>← PREVIOUS</button>
-        <button style={{...buttonStyle,background:gold,color:'#11243b'}} onClick={()=>changeExhibit((active+1)%14)}>NEXT EXHIBIT →</button>
+    <div style={{display:'flex',flexDirection:'column',gap:'56px'}}>
+     {exhibits.map((exhibit,index)=>
+      <article key={exhibit.file} id={'exhibit-'+String(index+1).padStart(2,'0')} style={{overflow:'hidden',borderRadius:18,border:'1px solid #43566b',background:'linear-gradient(135deg,#0d2037,#071527)',boxShadow:'0 18px 65px #0005'}}>
+       <div style={{padding:'24px 28px 19px',display:'flex',alignItems:'baseline',gap:16,justifyContent:'space-between',flexWrap:'wrap'}}>
+        <div>
+         <p style={{color:gold,fontSize:12,fontWeight:900,letterSpacing:'.16em',margin:'0 0 9px'}}>EXHIBIT {String(index+1).padStart(2,'0')} / 14 · {exhibit.kicker.toUpperCase()}</p>
+         <h3 style={{fontFamily:'Georgia,serif',fontSize:'clamp(26px,3.1vw,42px)',lineHeight:1.15,margin:0}}>{exhibit.title}</h3>
+        </div>
+        <span style={{color:muted,fontSize:13}}>SCROLL TO CONTINUE ↓</span>
        </div>
-      </div>
-      <article style={{background:'#0c1d31',border:'1px solid #3b5267',borderRadius:16,padding:'26px 25px'}}>
-       <p style={{color:gold,fontSize:12,fontWeight:900,letterSpacing:'.16em'}}>EXHIBIT {String(active+1).padStart(2,'0')} · {exhibits[active].kicker.toUpperCase()}</p>
-       <h3 style={{fontFamily:'Georgia,serif',fontSize:'clamp(25px,3vw,37px)',margin:'10px 0 16px'}}>{exhibits[active].title}</h3>
-       <p style={{fontSize:17,lineHeight:1.73,color:'#d5e0ef'}}>{exhibits[active].description}</p>
-       <div style={{borderLeft:'4px solid '+gold,padding:'9px 0 9px 16px',margin:'22px 0',lineHeight:1.7}}><strong style={{color:gold}}>What this establishes</strong><p style={{margin:'5px 0 0'}}>{exhibits[active].lesson}</p></div>
-       <button onClick={narrate} style={buttonStyle}>{speaking?'■ STOP NARRATION':'▶ LISTEN TO EXHIBIT'}</button>
-       <details style={{marginTop:18,color:muted,lineHeight:1.7}}><summary style={{cursor:'pointer',fontWeight:800}}>Read accessible narration</summary><p>{exhibits[active].narration}</p></details>
+       <div style={{width:'100%',background:'#020914'}}>
+        <Image src={'/'+encodeURIComponent(exhibit.file)} alt={'COP31 exhibit '+(index+1)+': '+exhibit.title+' — illustrative artwork'} width={1648} height={928} sizes="(max-width: 1280px) 100vw, 1240px" priority={index===0} unoptimized style={{display:'block',width:'100%',height:'auto',objectFit:'contain'}}/>
+       </div>
+       <div style={{padding:'23px 28px 28px'}}>
+        <p style={{fontSize:17,lineHeight:1.75,color:'#dce7f5',maxWidth:1050}}>{exhibit.description}</p>
+        <div style={{borderLeft:'4px solid '+gold,padding:'7px 0 7px 16px',margin:'21px 0',lineHeight:1.7,maxWidth:1050}}>
+         <strong style={{color:gold}}>What this establishes</strong>
+         <p style={{margin:'6px 0 0'}}>{exhibit.lesson}</p>
+        </div>
+        <button onClick={()=>narrate(index)} style={buttonStyle} aria-label={(speaking===index?'Stop':'Listen to')+' narration for exhibit '+(index+1)}>{speaking===index?'■ STOP NARRATION':'▶ LISTEN TO EXHIBIT'}</button>
+        <details style={{marginTop:18,color:muted,lineHeight:1.7,maxWidth:1050}}>
+         <summary style={{cursor:'pointer',fontWeight:800}}>Read accessible narration</summary>
+         <p>{exhibit.narration}</p>
+        </details>
+       </div>
       </article>
+     )}
     </div>
-    <div style={{display:'flex',gap:8,flexWrap:'wrap',margin:'20px 0 55px'}}>{exhibits.map((e,i)=><button key={e.file} aria-label={'Show exhibit '+(i+1)+': '+e.title} onClick={()=>changeExhibit(i)} style={{cursor:'pointer',background:i===active?gold:'#11253a',color:i===active?'#0a1a2e':'#dce8f2',border:'1px solid #566477',borderRadius:8,minWidth:46,padding:'10px 12px',fontWeight:900}}>{String(i+1).padStart(2,'0')}</button>)}</div>
    </section>
    <section id="simulation" style={{scrollMarginTop:24,padding:'30px 25px',borderRadius:17,border:'1px solid #75613d',background:'linear-gradient(135deg,#0e2438,#0c192c)'}}>
     <p style={{color:gold,fontWeight:900,fontSize:12,letterSpacing:'.18em'}}>INTERACTIVE · SYNTHETIC EXAMINATION</p>
