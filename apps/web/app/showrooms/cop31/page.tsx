@@ -133,11 +133,7 @@ export default function Cop31Showroom(){
       </article>
       <section aria-label={'Learning transition after exhibit '+(index+1)} style={{borderTop:'1px solid #9d814b',borderBottom:'1px solid #556273',padding:'28px 20px 31px',background:'linear-gradient(90deg,#0d1d2d,#17283c,#0c1828)',borderRadius:12}}>
        <p style={{color:gold,fontSize:11,letterSpacing:'.2em',fontWeight:900,margin:'0 0 18px'}}>LEARNING TRANSITION · {String(index+1).padStart(2,'0')} / 14</p>
-       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,290px),1fr))',gap:25}}>
-        <div>
-         <h4 style={{fontFamily:'Georgia,serif',fontSize:23,color:'#f7d99b',margin:'0 0 12px'}}>What You Just Learned</h4>
-         <p style={{fontSize:16,lineHeight:1.75,color:'#e1eaf4',margin:0}}>{exhibit.lesson}</p>
-        </div>
+       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,390px),1fr))',gap:25}}>
         <div>
          <h4 style={{fontFamily:'Georgia,serif',fontSize:23,color:'#f7d99b',margin:'0 0 12px'}}>What We Just Learned</h4>
          <p style={{fontSize:16,lineHeight:1.75,color:'#e1eaf4',margin:0}}>{learningTransitions[index].we}</p>
