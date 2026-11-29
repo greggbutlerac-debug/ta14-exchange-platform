@@ -10,10 +10,10 @@ export const showroomCollections=[
 ['GOVERNANCE & ARCHITECTURES','TA14 architectures and registered governance teaching surfaces.'],
 ['EXAMINATIONS & DEMONSTRATIONS','Bounded examinations, proving-ground demonstrations and tests.'],
 ['EVENTS & PRESENTATIONS','Conference, meeting and presentation experiences.'],
-['Governed Continuity · From Founder Dependency to Institutional Accountability','/showrooms/governed-continuity','BUILDINGS & HVAC','Eight cinematic exhibits Samantha narration when available technical PDF synthetic AuthorityGate ALLOW HOLD DENY ESCALATE decision challenge ownership transition simulation founder successor standing FGAI Governed Enterprise Continuity GEC Sandrea West founding-day contributor recognition educational demonstration not live deployment'],
 ] as const;
 
 export const showroomRooms=[
+['Governed Continuity · From Founder Dependency to Institutional Accountability','/showrooms/governed-continuity','BUILDINGS & HVAC','Eight cinematic exhibits Samantha narration when available technical PDF synthetic AuthorityGate ALLOW HOLD DENY ESCALATE decision challenge ownership transition simulation founder successor standing FGAI Governed Enterprise Continuity GEC Sandrea West founding-day contributor recognition educational demonstration not live deployment'],
 ['Admissible Consequence Governance Architecture · ACGA v1.0','/showrooms/admissible-consequence-governance','GOVERNANCE & ARCHITECTURES','Public examination edition nine images eight lessons narration PDF Zenodo five determinations ALLOW HOLD NARROW ESCALATE DENY; proposed specification not certification'],
 
 ['Fully Governed Autonomy Institute (FGAI) · Justified Autonomy and Accountable Execution','/showrooms/fully-governed-autonomy-institute','GOVERNANCE & ARCHITECTURES','FGAI educational flagship eight illustrated exhibits seven what we just learned and what we are about to learn transitions Samantha narration interactive governance challenges educational guide draft founding charter proposed Level 5 fully governed autonomy Admissible Evidence Applicable Authority Established Standing TA-14 AuthorityGate ALLOW HOLD DENY ESCALATE consequence governance institutional accountability; educational only, not certification'],
