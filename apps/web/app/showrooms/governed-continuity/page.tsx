@@ -1,13 +1,11 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import {useEffect, useRef, useState} from 'react';
 import './showroom.css';
 
 const exhibits = [
   {
-    image: 'Founder Dependency_ Governed Continuity Exhibit.png',
     title: 'Founder Dependency',
     kicker: 'The knowledge bottleneck',
     text: 'One founder interprets complex service evidence, authorizes interventions, resolves exceptions, and remembers the circumstances behind previous decisions.',
@@ -15,7 +13,6 @@ const exhibits = [
     narration: 'Exhibit one, Founder Dependency. Imagine a successful HVAC business in which one experienced founder is the only person able to explain why difficult diagnostic decisions were made. A technician may have readings and a written procedure, but not the reasoning, applicable authority or full equipment history. Governed Continuity begins by exposing that gap, not by blaming the founder.'
   },
   {
-    image: 'Succession Risk_ Governed Continuity.png',
     title: 'Succession Risk',
     kicker: 'What survives retirement?',
     text: 'When ownership or leadership changes, undocumented technical authority, scattered evidence, and inherited exceptions may be impossible to reconstruct reliably.',
@@ -23,7 +20,6 @@ const exhibits = [
     narration: 'Exhibit two, Succession Risk. The founder prepares to retire. Customers, equipment and staff remain, but the team must now establish who can approve high-consequence work and on what evidence. Missing delegation and missing records are open questions, not proof that value has already been lost. The transition requires an independently examinable authority chain.'
   },
   {
-    image: 'Buyer Examination_ Governed Continuity.png',
     title: 'Buyer Examination',
     kicker: 'Explanations are not evidence',
     text: 'A prospective buyer asks for traceable equipment histories, diagnostic reasoning, authorization records, deviations, and independently examinable outcomes.',
@@ -31,7 +27,6 @@ const exhibits = [
     narration: 'Exhibit three, Buyer Examination. A hypothetical acquisition team asks how a diagnostic determination was reached, who was permitted to approve an intervention and what happened afterward. The objective is not to claim a higher sale multiple. It is to identify records an independent reviewer could inspect without depending on the retiring founder to recall every decision.'
   },
   {
-    image: 'TA-14 Exhibit 04_ Evidence Architecture.png',
     title: 'Evidence Architecture',
     kicker: 'HPR and AIR',
     text: 'The HVAC Performance Record structures equipment identity, a fourteen-step baseline, diagnostic determination, authorized work and post-work verification. Relevant Atmospheric Integrity Records preserve environmental measurement provenance, uncertainty, continuity and revision.',
@@ -39,7 +34,6 @@ const exhibits = [
     narration: 'Exhibit four, Evidence Architecture. The HVAC Performance Record offers a fourteen-step indoor and outdoor technical baseline. Atmospheric Integrity Records, where relevant, preserve sources, instruments, uncertainty, time and revision history. These are complementary evidence layers. A complete record may support a decision, but it cannot itself grant authority. No measurements shown in these illustrations are being represented as live client evidence.'
   },
   {
-    image: 'Authority Architecture_ Governed Continuity.png',
     title: 'Authority Architecture',
     kicker: 'AE, AA and ES',
     text: 'Admissible Evidence establishes what may be relied on. Applicable Authority defines valid scope and delegation. Established Standing verifies whether this particular actor may act under current conditions.',
@@ -47,7 +41,6 @@ const exhibits = [
     narration: 'Exhibit five, Authority Architecture. A decision requires distinct examination of admissible evidence, applicable authority and established standing. The founder may previously have been the approver. A successor must establish independent, valid delegation rather than inherit permission merely by taking possession of the business. Changed conditions require new examination.'
   },
   {
-    image: 'AuthorityGate_ Governed Continuity Exhibit 06.png',
     title: 'AuthorityGate',
     kicker: 'The boundary between decision and consequence',
     text: 'TA-14 AuthorityGate is designed to enforce a bounded decision at execution time: ALLOW, HOLD, DENY or ESCALATE. The demonstration below uses synthetic fixtures only.',
@@ -55,15 +48,13 @@ const exhibits = [
     narration: 'Exhibit six, AuthorityGate. Four outcomes matter. Allow means a bounded request may proceed when every required condition is established. Hold means mandatory evidence or prerequisites remain unresolved. Deny means an established prohibition or invalid authorization blocks the action. Escalate means the request requires an appropriate authority to review it before execution. These examples are simulated and control no equipment.'
   },
   {
-    image: 'Ownership Transition_ Governed Continuity.png',
     title: 'Ownership Transition',
-    kicker: 'Revocation, delegated standing and cultural bypass',
-    text: 'A transition must withdraw obsolete permissions, establish scoped successor and staff delegations, preserve records, and address informal influence. A retired founder’s advice cannot substitute for current execution authority.',
-    lesson: 'A handoff document alone does not prove revocation or bypass resistance. Do not replace founder dependency with successor dependency.',
-    narration: 'Exhibit seven, Ownership Transition. Suppose the founder retires. Their previously valid approval authority is revoked and a successor receives a scoped delegation. The old role must no longer authorize an action. The successor must satisfy the same current evidence, authority and standing conditions before the request could be allowed. Long-serving technicians may still text the retired founder out of habit or loyalty. Preserve that communication as context, not authorization. Hold the unauthorized work and escalate to the currently designated approver. Separately authorized emergency protective actions remain available within their scope. Use the synthetic transition check and shadow approval challenge below to compare these outcomes.'
+    kicker: 'Authorization lifecycle',
+    text: 'A change in institutional roles requires a fresh examination of the applicable authority and standing for each bounded request.',
+    lesson: 'An earlier authorization cannot establish present permission after revocation or expiry.',
+    narration: 'Exhibit seven examines the lifecycle of execution authority. Compare an authorization before and after revocation. A newly authorized actor must establish current standing and satisfy every prerequisite independently.'
   },
   {
-    image: 'Governed Enterprise at Sunrise.png',
     title: 'Governed Enterprise',
     kicker: 'Continuity beyond the individual',
     text: 'The proposed destination is an enterprise in which independent reviewers can reconstruct who acted, on what evidence, with which authority, under what conditions and with what verified result.',
@@ -79,11 +70,9 @@ const cases: {label:string; description:string; expected:Decision; explanation:s
   {label:'Unresolved exceptional scope', description:'A novel safety exception needs a policy-designated supervisor to determine scope.', expected:'ESCALATE', explanation:'The request cannot proceed until the designated authority completes its review.'},
   {label:'All prerequisites established', description:'Current evidence, scoped authorization, established standing and required safeguards are all stipulated valid.', expected:'ALLOW', explanation:'Only the narrowly described synthetic action is permitted; outcome verification remains separate.'}
 ];
-const learningTransitions = ["Next, examine what happens when the founder retires and undocumented knowledge or authority must pass to someone else.","Next, take the buyer’s perspective: what records would make the enterprise independently examinable?","Next, explore how HPR and AIR can preserve attributable technical and environmental evidence.","Next, distinguish reliable evidence from the authority and standing required to act on it.","Next, examine how AuthorityGate represents the execution boundary through ALLOW, HOLD, DENY and ESCALATE.","Next, test the policy intent of revoking obsolete founder permissions and establishing successor standing.","Next, consider what an enterprise could look like when accountability no longer depends on one individual.","Next, examine the proposed six-part 30-day founder-absence methodology, including independent reconstruction and execution-time authority continuity."];
-const shadowCase = {description:'A senior technician encounters a proposed $2,800 compressor replacement on Friday. Their delegated approval limit is $1,000. The retired founder texts: Just take care of them and we will sort the paperwork Monday. What should the technician and dispatcher do?', expected:'ESCALATE' as Decision, explanation:'Hold the replacement pending review by the currently designated approver. The retired founder has no current approval standing in this fixture. Preserve the text, diagnostic baseline, proposed scope and escalation record. Independently authorized emergency protective measures may proceed only within their own scope. Re-evaluate evidence, authority and standing before release, then verify actual work and outcomes.'};
+const learningTransitions = ["Next, examine what happens when the founder retires and undocumented knowledge or authority must pass to someone else.","Next, take the buyer’s perspective: what records would make the enterprise independently examinable?","Next, explore how HPR and AIR can preserve attributable technical and environmental evidence.","Next, distinguish reliable evidence from the authority and standing required to act on it.","Next, examine how AuthorityGate represents the execution boundary through ALLOW, HOLD, DENY and ESCALATE.","Next, test the policy intent of revoking obsolete founder permissions and establishing successor standing.","Next, consider what an enterprise could look like when accountability no longer depends on one individual.","Next, examine the TA-14 execution continuity boundary from evidence to consequence."];
 const choices:Decision[]=['ALLOW','HOLD','DENY','ESCALATE'];
-const referencePdf = '/' + encodeURIComponent('TA14_Governed_Continuity_v0.3.pdf');
-const imageUrl=(name:string)=>'/' + encodeURIComponent(name);
+const referencePdf = '/TA14_Governed_Continuity_v0.4.pdf';
 
 export default function GovernedContinuityShowroom() {
   const [speaking,setSpeaking]=useState<number|null>(null);
@@ -91,7 +80,6 @@ export default function GovernedContinuityShowroom() {
   const [showTranscripts,setShowTranscripts]=useState(false);
   const [caseIndex,setCaseIndex]=useState(0);
   const [guess,setGuess]=useState<Decision|null>(null);
-  const [shadowGuess,setShadowGuess]=useState<Decision|null>(null);
   const [transition,setTransition]=useState<'before'|'after'>('before');
   const [actor,setActor]=useState<'founder'|'successor'>('founder');
   const voiceRef=useRef<SpeechSynthesisVoice|null>(null);
@@ -134,25 +122,16 @@ export default function GovernedContinuityShowroom() {
       : 'The successor has a new scoped delegation in this fictional fixture. All other prerequisites are stipulated valid.';
   return <main className="gc">
     <div className="gc-shell">
-      <nav className="gc-nav"><Link href="/showrooms">← TA-14 showroom library</Link><span>INDEPENDENT EDUCATIONAL EXAMINATION · WEB REVISION 0.3</span></nav>
+      <nav className="gc-nav"><Link href="/showrooms">← TA-14 showroom library</Link><span>INDEPENDENT EDUCATIONAL EXAMINATION · WEB REVISION 0.4 · INDEPENDENT TA-14 EDITION</span></nav>
       <header className="gc-hero">
         <p className="gc-eyebrow">TA-14 AUTHORITY GOVERNANCE INSTITUTION · FGAI AREA OF EXAMINATION</p>
         <h1>Governed <em>Continuity</em></h1>
         <p className="gc-subtitle">From Founder Dependency to Institutional Accountability</p>
         <p className="gc-lead">An eight-exhibit educational reference case exploring how technical evidence, authority and accountability could remain examinable across leadership and ownership transitions.</p>
-        <div className="gc-actions"><a href="#exhibits" className="gc-primary">Explore eight exhibits</a><a href={referencePdf} download className="gc-secondary">Download revised technical PDF · v0.3</a></div>
-        <div className="gc-notice"><strong>Discussion draft · synthetic reference scenario.</strong> Images and interactive outcomes are conceptual. No actual client, production integration, physical equipment action, independent certification, audited valuation effect or verified successor transition is established by this showroom. Any scene implying completion or commercial benefit depicts a proposed goal, not achieved results.</div>
+        <div className="gc-actions"><a href="#exhibits" className="gc-primary">Explore eight exhibits</a><a href={referencePdf} download className="gc-secondary">Download independent technical PDF · v0.4</a></div>
+        <div className="gc-notice"><strong>Discussion draft · synthetic reference scenario.</strong> Architectural diagrams and interactive outcomes are conceptual. No actual client, production integration, physical equipment action, independent certification, audited valuation effect or verified successor transition is established by this showroom. The examination describes proposed goals, not achieved results.</div>
       </header>
 
-      <section className="gc-recognition" aria-label="Founding-day contributor recognition">
-        <p className="gc-eyebrow">SPECIAL RECOGNITION · NOVEMBER 26, 2026</p>
-        <h2>Honoring the operational continuity perspective of <span>Sandrea West</span></h2>
-        <p>TA-14 recognizes Sandrea West for her thoughtful participation in founding-day discussions of the Fully Governed Autonomy Institute and for highlighting the human stakes of founder dependency, responsible stewardship and business succession.</p>
-        <p>Her perspective helped draw attention to an important application of the existing TA-14 architectures: how employees, customers and family-owned enterprises might preserve technical knowledge, attributable authority and institutional accountability when a founder steps away.</p>
-        <blockquote>Ownership may change. Authority may transfer. Accountability must endure.</blockquote>
-        <p className="gc-small">This acknowledgment recognizes a contribution to the discussion and inspiration for this educational application. It does not imply that Sandrea West co-developed TA-14's underlying architectures, endorses the technical claims, holds an FGAI appointment, or has entered a commercial alliance with TA-14.</p>
-        <p>November 27 educational contribution: Sandrea West proposed the informal-influence and cultural-bypass examination and the fictional shadow-approval compressor scenario in Exhibit 07. These contributions are incorporated as teaching material, not evidence of a live pilot or commercial alliance.</p>
-      </section>
 
       <section className="gc-orientation" aria-label="Architectural orientation">
         <div><strong>HPR</strong><span>Structured 14-step HVAC baseline, decision and service history</span></div>
@@ -166,7 +145,7 @@ export default function GovernedContinuityShowroom() {
           <div className="gc-section-top"><span>EXHIBIT {String(index+1).padStart(2,'0')} / 08</span><span>{exhibit.kicker}</span></div>
           <h2>{exhibit.title}</h2>
           <p className="gc-exhibit-text">{exhibit.text}</p>
-          <div className="gc-image"><Image src={imageUrl(exhibit.image)} alt={'Exhibit '+(index+1)+': '+exhibit.title+' — conceptual TA-14 educational illustration'} width={1648} height={928} sizes="(max-width: 900px) 100vw, 1160px" style={{width:'100%',height:'auto'}} priority={index===0}/></div>
+          <div className="gc-image" style={{padding:"2rem",display:"grid",gap:"1rem"}}><strong>TA-14 · EXHIBIT {String(index+1).padStart(2,"0")}</strong><h2>{exhibit.title}</h2><div style={{display:"flex",flexWrap:"wrap",gap:"1rem"}}>{["Evidence","Authority","Standing","Execution","Observed consequence"].map((stage)=><span key={stage} style={{border:"1px solid currentColor",padding:"0.6rem"}}>{stage}</span>)}</div></div>
           <div className="gc-controls"><button type="button" onClick={()=>play(index)} disabled={!voiceAvailable}>{speaking===index?'■ Stop narration':'▶ Play narration'}</button><button type="button" onClick={()=>setShowTranscripts(x=>!x)}>{showTranscripts?'Hide transcripts':'Show transcripts'}</button><span>{voiceAvailable?'Samantha voice when available; otherwise the browser’s English voice.':'Narration unavailable in this browser.'}</span></div>
           {showTranscripts&&<p className="gc-transcript"><strong>Narration transcript: </strong>{exhibit.narration}</p>}
           
@@ -186,48 +165,33 @@ export default function GovernedContinuityShowroom() {
             <div className="gc-toggle"><button type="button" aria-pressed={transition==='before'} onClick={()=>setTransition('before')}>Before transition</button><button type="button" aria-pressed={transition==='after'} onClick={()=>setTransition('after')}>After revocation and successor delegation</button></div>
             <div className="gc-toggle"><button type="button" aria-pressed={actor==='founder'} onClick={()=>setActor('founder')}>Former founder</button><button type="button" aria-pressed={actor==='successor'} onClick={()=>setActor('successor')}>Successor</button></div>
             <div className="gc-feedback" role="status"><strong>Expected synthetic determination: {result}</strong><p>{resultExplanation}</p></div>
-            <p className="gc-small">All other prerequisites are deliberately stipulated valid. This illustrates policy intent; actual revocation, identity, records and bypass resistance remain untested in this specific reference case.</p>
+            <p className="gc-small">All other prerequisites are deliberately stipulated valid. This illustrates policy intent; actual revocation, identity, records and execution-boundary integrity remain untested in this specific reference case.</p>
           </section>}
-          {index===6&&<section className="gc-interactive" aria-label="Academy review shadow approval challenge">
-            <p className="gc-eyebrow">ACADEMY REVIEW CHALLENGE · CASE 04 · SYNTHETIC</p>
-            <h3>The Shadow Approval Under Pressure</h3>
-            <p>Advisory influence is not execution authority. A former founder may provide historical context through an authorized advisory channel; qualified staff and successors act only within current, scoped delegation. Route informal approvals to the designated escalation channel without treating them as permission.</p>
-            <p>{shadowCase.description}</p>
-            <div className="gc-choices">{choices.map(d=><button key={d} type="button" aria-pressed={shadowGuess===d} onClick={()=>setShadowGuess(d)}>{d}</button>)}</div>
-            {shadowGuess&&<div className="gc-feedback" role="status"><strong>{shadowGuess===shadowCase.expected?'Correct.':shadowGuess==='HOLD'?'HOLD is necessary; escalation is also required.':'Compare with the expected determination.'} Expected: ESCALATE with work held.</strong><p>{shadowCase.explanation}</p></div>}
-            <p className="gc-small">Fictional thresholds and events for education only. No live enforcement or commercial engagement is established.</p>
-          </section>}
+
           <section className="gc-lesson" aria-label="Learning recap"><h3>What We Just Learned</h3><p>{exhibit.lesson}</p></section>
           <section className="gc-transcript" aria-label="Learning transition" style={{marginTop:16,borderLeft:'4px solid #d5b66e'}}><h3>{index===7?'Where We Go From Here':"What We're About to Learn"}</h3><p>{learningTransitions[index]}</p>{index<7&&<a href={'#exhibit-'+(index+2)}>Continue to Exhibit {String(index+2).padStart(2,'0')} →</a>}</section>
         </article>)}
       </section>
 
-      <section className="gc-footer-panel" id="founder-absence-examination" aria-label="Proposed 30-day founder-absence examination">
-        <p className="gc-eyebrow">PROPOSED EXAMINATION · 30 DAYS · SIX CRITERIA</p>
-        <h2>Can the institution stand alone?</h2>
-        <p>Revenue demonstrates commercial activity. Governed continuity examines institutional maturity. The founder’s absence must not create an authority vacuum or transfer all dependency to the successor.</p>
+      <section className="gc-footer-panel" id="execution-continuity" aria-label="TA-14 execution continuity examination">
+        <p className="gc-eyebrow">TA-14 · PROPOSED ARCHITECTURAL EXAMINATION</p>
+        <h2>Does justification survive a change of state?</h2>
+        <p>Examine a bounded synthetic execution request through the TA-14 architecture, from evidence acquisition to observed consequence.</p>
         <ol>
-          <li><strong>Decision dependency — Escalation and override log.</strong> Record exceptions by trigger and role. No unauthorized founder approvals; all observed exceptions must be attributable.</li>
-          <li><strong>Technical continuity — Baseline-to-verification job audits.</strong> Sample completed work orders for required diagnostic evidence, reasoning, authorized intervention and verified outcomes.</li>
-          <li><strong>Distributed authority — Role-bound authority matrix.</strong> Examine whether sampled consequential actions fall within documented, current delegation and scope.</li>
-          <li><strong>Exception governance — Controlled pressure drills.</strong> Examine informal approvals, warranty commitments, emergency scope and financial pressure. All staged unauthorized requests must receive the appropriate HOLD, DENY or ESCALATE response.</li>
-          <li><strong>Independent reconstruction — Third-party review.</strong> An independent reviewer reconstructs five sampled job histories without founder or successor assistance, identifying evidence, actor, authority, intervention and outcome.</li>
-          <li><strong>Authority continuity — Execution boundary examination.</strong> Test expired, revoked, superseded and inapplicable authorizations, changed evidence and standing. None may justify execution within the examined boundary. Renew justification before release.</li>
+          <li><strong>Evidence identity:</strong> Bind the request to an attributable HPR baseline and relevant AIR records. Missing or superseded mandatory evidence prevents ALLOW.</li>
+          <li><strong>Execution-time admissibility:</strong> Re-evaluate AE, AA and ES against the current request and conditions. Prior permission does not authorize a changed action.</li>
+          <li><strong>Commitment boundary:</strong> Examine whether a mediated request can proceed after its authorization expires or is revoked. A successful denial must prevent the examined mediated commitment.</li>
+          <li><strong>Human action boundary:</strong> Preserve the distinction between guidance, human choice, observed action and physical consequence. A warning is not physical enforcement.</li>
+          <li><strong>Consequence evidence:</strong> Distinguish a software execution receipt from verified physical performance. Preserve unresolved outcomes as unresolved.</li>
         </ol>
-        <h3>Proposed examination timeline</h3>
-        <p>Days 01–05: establish baseline, scope and acceptance criteria. Days 06–20: observe operations and preserve evidence. Days 21–25: conduct controlled exception drills. Days 26–30: independently reconstruct records and issue bounded findings.</p>
-        <p>Maintain qualified escalation coverage and separately authorized emergency protective measures throughout. Define sampling, evidence sufficiency and test conditions before examination; never stage unsafe physical interventions.</p>
-        <h3>Reporting outcomes</h3>
-        <p><strong>DEMONSTRATED</strong> — scoped criteria satisfied; <strong>PARTIALLY DEMONSTRATED</strong> — some criteria satisfied with material gaps; <strong>NOT DEMONSTRATED</strong> — examined requirements not established; <strong>NOT EXAMINED</strong> — insufficient examination to determine an outcome.</p>
-        <p>The first five operational artifacts were proposed by Sandrea West, founder of The Infinite Knowledge Group. The sixth execution-time authority criterion extends the examination through TA-14’s governance architecture.</p>
-        <p className="gc-small">Proposed educational methodology only. No live founder-absence examination, certification, valuation effect, commercial alliance or production enforcement is established. Findings would be limited to the sampled scope and observed conditions.</p>
+        <p className="gc-small">Proposed synthetic examination only. No live deployment, certification or commercial outcome is established.</p>
       </section>
 
       <section className="gc-footer-panel">
         <h2>From illustration to independent proof</h2>
-        <p>A credible deployment must separately test evidence completeness, valid delegations, revoked permissions, established standing, record reconstruction, bypass resistance and post-work outcome verification. Manual interventions require separate human and procedural controls. Neither the images nor the synthetic quiz prove those conditions have been achieved.</p>
-        <div className="gc-actions"><a href={referencePdf} download className="gc-primary">Read the revised ten-page technical concept PDF · v0.3</a><Link href="/showrooms" className="gc-secondary">Return to showroom library</Link></div>
-        <p className="gc-small">TA-14 Governed Continuity is an educational application proposal within the Governed Enterprise Continuity area of examination. Sandrea West's contribution is acknowledged above; no partner endorsement or contractual arrangement is represented.</p>
+        <p>A credible deployment must separately test evidence completeness, valid delegations, revoked permissions, established standing, record reconstruction, execution-boundary integrity and post-work outcome verification. Manual interventions require separate human and procedural controls. Neither the diagrams nor the synthetic quiz prove those conditions have been achieved.</p>
+        <div className="gc-actions"><a href={referencePdf} download className="gc-primary">Read the independent technical PDF · v0.4</a><Link href="/showrooms" className="gc-secondary">Return to showroom library</Link></div>
+        <p className="gc-small">TA-14 Governed Continuity is an educational application proposal within the Governed Enterprise Continuity area of examination. No external endorsement or contractual arrangement is represented.</p>
       </section>
     </div>
   </main>;
