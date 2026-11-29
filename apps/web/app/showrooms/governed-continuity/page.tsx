@@ -81,6 +81,7 @@ const cases: {label:string; description:string; expected:Decision; explanation:s
 ];
 const learningTransitions = ["Next, examine what happens when the founder retires and undocumented knowledge or authority must pass to someone else.","Next, take the buyer’s perspective: what records would make the enterprise independently examinable?","Next, explore how HPR and AIR can preserve attributable technical and environmental evidence.","Next, distinguish reliable evidence from the authority and standing required to act on it.","Next, examine how AuthorityGate represents the execution boundary through ALLOW, HOLD, DENY and ESCALATE.","Next, test the policy intent of revoking obsolete founder permissions and establishing successor standing.","Next, consider what an enterprise could look like when accountability no longer depends on one individual.","Next, examine the TA-14 execution continuity boundary from evidence to consequence."];
 const choices:Decision[]=['ALLOW','HOLD','DENY','ESCALATE'];
+const referencePdf = '/TA14_Governed_Continuity_v0.4.pdf';
 const imageUrl=(name:string)=>'/' + encodeURIComponent(name);
 
 export default function GovernedContinuityShowroom() {
@@ -137,7 +138,7 @@ export default function GovernedContinuityShowroom() {
         <h1>Governed <em>Continuity</em></h1>
         <p className="gc-subtitle">From Founder Dependency to Institutional Accountability</p>
         <p className="gc-lead">An eight-exhibit educational reference case exploring how technical evidence, authority and accountability could remain examinable across leadership and ownership transitions.</p>
-        <div className="gc-actions"><a href="#exhibits" className="gc-primary">Explore eight exhibits</a></div>
+        <div className="gc-actions"><a href="#exhibits" className="gc-primary">Explore eight exhibits</a><a href={referencePdf} download className="gc-secondary">Download independent technical PDF · v0.4</a></div>
         <div className="gc-notice"><strong>Discussion draft · synthetic reference scenario.</strong> Images and interactive outcomes are conceptual. No actual client, production integration, physical equipment action, independent certification, audited valuation effect or verified successor transition is established by this showroom. Any scene implying completion or commercial benefit depicts a proposed goal, not achieved results.</div>
       </header>
 
@@ -199,7 +200,7 @@ export default function GovernedContinuityShowroom() {
       <section className="gc-footer-panel">
         <h2>From illustration to independent proof</h2>
         <p>A credible deployment must separately test evidence completeness, valid delegations, revoked permissions, established standing, record reconstruction, execution-boundary integrity and post-work outcome verification. Manual interventions require separate human and procedural controls. Neither the images nor the synthetic quiz prove those conditions have been achieved.</p>
-        <div className="gc-actions"><Link href="/showrooms" className="gc-secondary">Return to showroom library</Link></div>
+        <div className="gc-actions"><a href={referencePdf} download className="gc-primary">Read the independent technical PDF · v0.4</a><Link href="/showrooms" className="gc-secondary">Return to showroom library</Link></div>
         <p className="gc-small">TA-14 Governed Continuity is an educational application proposal within the Governed Enterprise Continuity area of examination. No external endorsement or contractual arrangement is represented.</p>
       </section>
     </div>
