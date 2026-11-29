@@ -45,7 +45,7 @@ export default function Cop31Showroom(){
  const decision=decisionFor(evidence,authority,standing,pm,co2);
  useEffect(()=>()=>{speechRef.current++;if('speechSynthesis' in window)window.speechSynthesis.cancel();},[]);
  function narrate(index:number){
-  if(!('speechSynthesis' in window)return;
+  if(!('speechSynthesis' in window))return;
   window.speechSynthesis.cancel();
   const wasPlaying=speaking===index;
   speechRef.current++;
