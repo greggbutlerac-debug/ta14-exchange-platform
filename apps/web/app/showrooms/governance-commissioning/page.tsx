@@ -15,7 +15,7 @@ const exhibits = [
   {name:'Commissioning Applicable Authority',image:'Commissioning Authority Infographic.png',summary:'Test scoped delegation, time of execution, expiration and effective revocation.'},
   {name:'Commissioning Established Standing',image:'Established Standing_ Governance Commissioning.png',summary:'Identity alone does not establish entitlement to perform a particular action.'},
   {name:'Commissioning the Execution Boundary',image:'Commissioning the Execution Boundary.png',summary:'Test the mediated ALLOW, HOLD, DENY and ESCALATE dispositions and attempts at bypass.'},
-  {name:'Adversarial Commissioning',image:'Adversarial Commissioning_ Governance Under Stress.png',summary:'Challenge the boundary with replay, alternate paths, conflict, faults and mixed versions.'},
+  {name:'Adversarial Commissioning',image:'Adversarial Commissioning_ Simulated Governance Exhibit.png',summary:'Challenge the boundary with replay, alternate paths, conflict, faults and mixed versions.'},
   {name:'Governed Continuity',image:'Governed Continuity Lifecycle Infographic.png',summary:'Changed equipment, policy, standing or software can invalidate an earlier readiness claim.'},
   {name:'Independent Examination',image:'Independent Examination Framework Infographic.png',summary:'An examiner assesses the evidence and limitations; this is not an independent certification.'}
 ] as const;
