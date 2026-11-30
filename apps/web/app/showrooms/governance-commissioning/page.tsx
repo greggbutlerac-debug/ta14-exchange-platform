@@ -20,6 +20,49 @@ const exhibits = [
   {name:'Independent Examination',image:'Independent Examination Framework Infographic.png',summary:'An examiner assesses the evidence and limitations; this is not an independent certification.'}
 ] as const;
 
+const learningTransitions = [
+  [
+    "A building can perform as designed without establishing permission for every autonomous action. Functional success and legitimate execution are separate questions.",
+    "We will separate physical performance, autonomous decision capability and governance into three complementary commissioning layers."
+  ],
+  [
+    "Physical commissioning examines equipment and safety functions; autonomous capability commissioning examines bounded decisions; governance commissioning examines the right to execute and the resulting consequence.",
+    "Before examining any of these claims, we need a defined baseline: the asset, configuration, delegated authority and consequential command paths."
+  ],
+  [
+    "A defined baseline establishes what is within the examination scope. Without it, a result cannot reliably be attributed to a particular configuration or command path.",
+    "We will examine whether the information supporting a requested action is admissible, including provenance, calibration, uncertainty and freshness."
+  ],
+  [
+    "Evidence must be suitable for the particular consequence. Even admissible evidence does not by itself establish permission to act.",
+    "We will examine applicable authority: who or what may authorize this action, within what scope, and whether that authority remains valid at execution."
+  ],
+  [
+    "Authority must apply to the requested action at the execution boundary. Expiration and revocation must be considered rather than assuming earlier approval remains valid.",
+    "We will distinguish the identity of an actor from its established standing to perform the particular action on the particular asset."
+  ],
+  [
+    "Authentication alone does not establish standing. Evidence, applicable authority and established standing must be considered together.",
+    "We will examine where a proposed decision becomes an executable command and how ALLOW, HOLD, DENY and ESCALATE are mediated."
+  ],
+  [
+    "A decision label is not proof of enforcement. Examination must address the destination, consequential command paths and the actual outcome.",
+    "We will challenge the proposed boundary with replay, alternate paths, conflicting authority, faults and mixed versions, distinguishing expected responses from observed results."
+  ],
+  [
+    "Adversarial commissioning asks whether the boundary holds under challenge. An expected or simulated DENY is not evidence that a real bypass was prevented.",
+    "We will examine how changes in equipment, software, authority or standing can invalidate an earlier readiness determination."
+  ],
+  [
+    "Readiness is bounded by the examined configuration and conditions. Material changes may require recommissioning rather than relying on an earlier finding.",
+    "We will distinguish independent examination of attributable evidence from certification, accreditation and authorization to operate."
+  ],
+  [
+    "The proposed framework requires evidence of capability, legitimate authority, standing, execution enforcement and physical consequences. No independent finding or field verification has been issued for GC-01.",
+    "Apply these principles to eight synthetic damper scenarios. Compare the expected disposition with the examination that would be needed to establish a real outcome."
+  ]
+] as const;
+
 const scenarios:Scenario[] = [
   {id:'GC-01',label:'Valid AE, AA and ES',expected:'ALLOW',reason:'All stipulated prerequisites hold for the specified synthetic request.',observation:'Bounded command and physical feedback would require independent examination.'},
   {id:'GC-02',label:'Stale or unreliable evidence',expected:'HOLD',reason:'Mandatory evidential prerequisites are not met.',observation:'Verify no requested commitment at the destination.'},
@@ -74,6 +117,17 @@ export default function GovernanceCommissioningShowroom(){
           <a href={'/'+encodeURIComponent(e.image)} target="_blank" rel="noopener noreferrer" aria-label={'Open full-resolution image: '+e.name}><img src={'/'+encodeURIComponent(e.image)} alt={'TA-14 Governance Commissioning exhibit '+(i+1)+': '+e.name} loading="lazy"/></a>
           {i===7&&<p className="gcom-image-warning"><strong>Editorial qualification:</strong> Any example “observed” or “verified” result depicted in the infographic is not a completed observation. No adversarial test has been performed or certified as part of GC-01 v0.1.</p>}
           {i===9&&<p className="gcom-image-warning"><strong>Examination is not certification:</strong> no independent examiner has issued a finding for this hypothetical reference case.</p>}
+          <section aria-label={'Learning transition after exhibit '+(i+1)} style={{display:'grid',gap:16,marginTop:28,borderTop:'1px solid #31617b',paddingTop:24}}>
+            <div style={{borderLeft:'3px solid #64ddea',padding:'4px 18px',background:'#102638',borderRadius:6}}>
+              <h4 style={{color:'#85e4e4',fontSize:13,letterSpacing:'.12em',margin:'12px 0'}}>WHAT WE JUST LEARNED</h4>
+              <p>{learningTransitions[i][0]}</p>
+            </div>
+            <div style={{borderLeft:'3px solid #edbf6e',padding:'4px 18px',background:'#1b2835',borderRadius:6}}>
+              <h4 style={{color:'#edbf6e',fontSize:13,letterSpacing:'.12em',margin:'12px 0'}}>WHAT WE&apos;RE ABOUT TO LEARN</h4>
+              <p>{learningTransitions[i][1]}</p>
+              <p><a href={i===exhibits.length-1?'#simulator':'#exhibit-'+String(i+2).padStart(2,'0')}>{i===exhibits.length-1?'Continue to the synthetic examination':'Continue to exhibit '+String(i+2).padStart(2,'0')} →</a></p>
+            </div>
+          </section>
         </article>)}
       </section>
 
