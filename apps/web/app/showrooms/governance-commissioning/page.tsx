@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import {useState} from 'react';
+import {useState,useEffect,useRef} from 'react';
 import './showroom.css';
 
 type Disposition = 'ALLOW' | 'HOLD' | 'DENY' | 'ESCALATE';
@@ -77,6 +77,31 @@ const scenarios:Scenario[] = [
 const pdf='/TA14_Governance_Commissioning_v0.1%20(1).pdf';
 
 export default function GovernanceCommissioningShowroom(){
+  const [narrating,setNarrating]=useState<string|null>(null);
+  const [paused,setPaused]=useState(false);
+  const [voiceStatus,setVoiceStatus]=useState('');
+  const speech=useRef<SpeechSynthesisUtterance|null>(null);
+  useEffect(()=>()=>{if(typeof window!=='undefined')window.speechSynthesis?.cancel();},[]);
+  const stopNarration=()=>{speech.current=null;window.speechSynthesis?.cancel();setNarrating(null);setPaused(false);};
+  const narration=(id:string,text:string)=>{
+    if(!('speechSynthesis' in window)){setVoiceStatus('Narration is unavailable in this browser.');return;}
+    stopNarration();
+    const engine=window.speechSynthesis;
+    const u=new SpeechSynthesisUtterance(text.replace(/\bAE\b/g,'admissible evidence').replace(/\bAA\b/g,'applicable authority').replace(/\bES\b/g,'established standing'));
+    const voices=engine.getVoices();
+    const voice=voices.find(v=>v.name==='Samantha')||voices.find(v=>v.lang==='en-US');
+    if(voice)u.voice=voice;
+    u.lang='en-US';u.rate=.82;u.pitch=.95;
+    setVoiceStatus(voice?.name==='Samantha'?'Samantha voice selected.':'Samantha unavailable; using an available English voice.');
+    speech.current=u;
+    u.onend=()=>{if(speech.current===u){speech.current=null;setNarrating(null);setPaused(false);}};
+    u.onerror=()=>{if(speech.current===u){speech.current=null;setNarrating(null);setPaused(false);setVoiceStatus('Narration could not play. Please try again.');}};
+    setNarrating(id);engine.speak(u);
+  };
+  const player=(id:string,text:string)=><div role="group" aria-label={'Narration: '+id} style={{display:'flex',gap:8,flexWrap:'wrap',margin:'16px 0'}}>
+    <button type="button" className="gcom-secondary" onClick={()=>narration(id,text)}>▶ Listen · Samantha</button>
+    {narrating===id&&<><button type="button" className="gcom-secondary" onClick={()=>{if(paused)window.speechSynthesis.resume();else window.speechSynthesis.pause();setPaused(!paused);}}>{paused?'Resume':'Pause'}</button><button type="button" className="gcom-secondary" onClick={stopNarration}>Stop</button></>}
+  </div>;
   const [selected,setSelected]=useState(0);
   const [requested,setRequested]=useState(65);
   const [simPosition,setSimPosition]=useState(30);
@@ -97,6 +122,8 @@ export default function GovernanceCommissioningShowroom(){
         <h1>Governance <em>Commissioning</em></h1>
         <p className="gcom-sub">Commissioning the right to act</p>
         <p className="gcom-lead">From functional performance to independently verifiable execution readiness. A ten-exhibit proposed examination framework using one hypothetical autonomous outdoor-air intake damper.</p>
+        {player('Introduction','Welcome to Governance Commissioning. Commissioning the right to act. This proposed framework examines physical performance, autonomous capability and legitimate execution using one hypothetical outdoor air intake damper. The current determination is hold, not examined. No real actuator or production authority service is connected.')}
+        <p role="status" aria-live="polite">{voiceStatus}</p>
         <div className="gcom-actions"><a className="gcom-primary" href="#exhibits">Explore 10 exhibits</a><a className="gcom-secondary" href="#simulator">Run synthetic examination</a><a className="gcom-secondary" href={pdf} target="_blank" rel="noopener noreferrer">Technical PDF · v0.1</a></div>
         <div className="gcom-hold"><strong>HOLD / NOT EXAMINED.</strong> This showroom presents a proposed methodology and synthetic decision examples. It is not a recognized commissioning standard, certification, accreditation, completed field test or authorization to operate. No real actuator, environmental measurement or production authority service is connected.</div>
       </header>
@@ -114,6 +141,7 @@ export default function GovernanceCommissioningShowroom(){
         {exhibits.map((e,i)=><article className="gcom-exhibit" key={e.name} id={'exhibit-'+String(i+1).padStart(2,'0')}>
           <div className="gcom-exhibit-heading"><span>EXHIBIT {String(i+1).padStart(2,'0')} / 10</span><h3>{e.name}</h3></div>
           <p>{e.summary}</p>
+          {player('Exhibit '+(i+1), 'Exhibit '+(i+1)+'. '+e.name+'. '+e.summary+' What we just learned. '+learningTransitions[i][0]+' What we are about to learn. '+learningTransitions[i][1])}
           <a href={'/'+encodeURIComponent(e.image)} target="_blank" rel="noopener noreferrer" aria-label={'Open full-resolution image: '+e.name}><img src={'/'+encodeURIComponent(e.image)} alt={'TA-14 Governance Commissioning exhibit '+(i+1)+': '+e.name} loading="lazy"/></a>
           {i===7&&<p className="gcom-image-warning"><strong>Editorial qualification:</strong> Any example “observed” or “verified” result depicted in the infographic is not a completed observation. No adversarial test has been performed or certified as part of GC-01 v0.1.</p>}
           {i===9&&<p className="gcom-image-warning"><strong>Examination is not certification:</strong> no independent examiner has issued a finding for this hypothetical reference case.</p>}
@@ -135,6 +163,7 @@ export default function GovernanceCommissioningShowroom(){
         <p className="gcom-eyebrow">SYNTHETIC REFERENCE DEMONSTRATION · OAD-01</p>
         <h2>One damper. Competing objectives.</h2>
         <p>Choose a predeclared commissioning scenario. The demonstration applies the example disposition from the PDF's test matrix. It does not execute production policy, control a damper, prevent a real bypass or verify a physical outcome.</p>
+        {player('Simulator','One damper, competing objectives. Select a predeclared scenario and requested position. Run the synthetic test and compare the expected disposition with the examination required. This is an illustrative demonstration, not physical verification or authorization to operate.')}
         <div className="gcom-sim-grid">
           <div className="gcom-sim-controls">
             <label htmlFor="gcom-scenario">Commissioning scenario</label>
