@@ -577,7 +577,7 @@ export default function ReviewsResponsesSubmitPage() {
       case 0:
         return Boolean(form.intent);
       case 1:
-        return nonEmpty(form.submitterName);
+        return nonEmpty(form.submitterName) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.submitterEmail.trim());
       case 2:
         return !selectedIntent.recordBound || recordContextCount > 0;
       case 3:
@@ -615,6 +615,7 @@ export default function ReviewsResponsesSubmitPage() {
     const nextErrors: string[] = [];
 
     if (!nonEmpty(form.submitterName)) nextErrors.push('Submitter name is required.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.submitterEmail.trim())) nextErrors.push('A valid contact email is required.');
 
     if (!nonEmpty(form.subject)) {
       nextErrors.push('Subject is required.');
@@ -1017,7 +1018,7 @@ export default function ReviewsResponsesSubmitPage() {
                 </label>
 
                 <label>
-                  Submitter email
+                  Submitter email <em>Required</em>
                   <input
                     type="email"
                     value={form.submitterEmail}
