@@ -738,10 +738,11 @@ export async function POST(
 
           ...recordContext,
 
-          visibility,
+          // Public intake is never permission to publish. Store the
+          // submitter's preferences separately for an institutional decision.
+          visibility: 'PRIVATE',
 
-          publication_permission:
-            publicationPermission,
+          publication_permission: 'PRIVATE',
 
           supporting_links:
             supportingLinks,
@@ -769,6 +770,10 @@ export async function POST(
             submitter_identity_state: authenticatedUser ? 'ACCOUNT_SESSION' : 'SELF_DECLARED_UNVERIFIED',
 
             institutional_disposition_state: 'PENDING_REVIEW',
+
+            requested_visibility: visibility,
+
+            requested_publication_permission: publicationPermission,
 
             submission_channel:
               'TA-14 AI Governance Exchange',
