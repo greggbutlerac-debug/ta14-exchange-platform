@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 
 import { createClient } from "../../lib/supabase/server";
 
-const DEFAULT_POST_AUTH_PATH = "/workspace/ai-governance/registry";
+const DEFAULT_POST_AUTH_PATH = "/admin";
 type NoticeType = "error" | "message";
 type SupabaseAuthFailure = { code?: string; message?: string; status?: number };
 
@@ -19,7 +19,5 @@ function getSignupErrorMessage(error:unknown):string{const f=normalizeAuthFailur
 function recordAuthFailure(operation:"login"|"signup",error:unknown):void{const f=normalizeAuthFailure(error);console.error(`[TA-14 account ${operation} failure]`,{code:f.code??"unknown",message:f.message??"No Supabase error message returned.",status:f.status??"unknown"});}
 
 export async function login(formData:FormData):Promise<never>{const next=await resolveNext(formData);let email:string,password:string;try{email=getRequiredField(formData,"email").toLowerCase();password=getRequiredField(formData,"password");}catch{redirectToLogin("error","Enter both your email address and password.",next);}let failure:unknown=null;try{const supabase=await createClient();const result=await supabase.auth.signInWithPassword({email,password});failure=result.error;}catch(error){failure=error;}if(failure){recordAuthFailure("login",failure);redirectToLogin("error","The email address or password was not accepted. If you just created the account, confirm your email before signing in.",next);}redirect(next);}
-
-export async function signup(formData:FormData):Promise<never>{const next=await resolveNext(formData);let email:string,password:string,confirmPassword:string;try{email=getRequiredField(formData,"email").toLowerCase();password=getRequiredField(formData,"password");confirmPassword=getRequiredField(formData,"confirmPassword");}catch{redirectToLogin("error","Complete every account-creation field.",next);}if(password.length<8)redirectToLogin("error","Your password must contain at least eight characters.",next);if(password!==confirmPassword)redirectToLogin("error","The passwords do not match.",next);const requestOrigin=await getRequestOrigin(),confirmationRedirect=new URL("/auth/callback",requestOrigin);confirmationRedirect.searchParams.set("next",next);let signupData:{user:unknown;session:unknown}|null=null,signupFailure:unknown=null;try{const supabase=await createClient();const result=await supabase.auth.signUp({email,password,options:{emailRedirectTo:confirmationRedirect.toString()}});signupData={user:result.data.user,session:result.data.session};signupFailure=result.error;}catch(error){signupFailure=error;}if(signupFailure){recordAuthFailure("signup",signupFailure);redirectToLogin("error",getSignupErrorMessage(signupFailure),next);}if(!signupData?.user){recordAuthFailure("signup",{code:"missing_user",message:"Supabase returned no user and no explicit error."});redirectToLogin("error","The Exchange did not receive a completed account record. Please try again.",next);}if(!signupData.session)redirectToLogin("message","Your Exchange account was created. Open the confirmation email, then return and sign in. Check spam or quarantine folders if the message is delayed.",next);redirect(next);}
 
 export async function logout():Promise<never>{const supabase=await createClient();await supabase.auth.signOut();redirect("/login");}
