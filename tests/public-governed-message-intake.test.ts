@@ -92,9 +92,13 @@ describe('public governed-message intake security', () => {
     expect(row.submitter_user_id).toBeNull();
     expect(row.submitter_email).toBe('reviewer@example.org');
     expect(row.status).toBeUndefined();
+    expect(row.visibility).toBe('PRIVATE');
+    expect(row.publication_permission).toBe('PRIVATE');
     expect(row.integrity_digest).toMatch(/^[a-f0-9]{64}$/);
     expect(row.metadata).toMatchObject({
       institutional_disposition_state: 'PENDING_REVIEW',
+      requested_visibility: 'PUBLIC',
+      requested_publication_permission: 'PUBLICATION_ALLOWED',
       submitter_identity_state: 'SELF_DECLARED_UNVERIFIED',
     });
   });
