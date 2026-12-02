@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import AuthorityGateDemo from './AuthorityGateDemo';
 
 const destinations = [
  {id:'citadel',name:'THE CITADEL',title:'TA-14 AuthorityGate™',image:'/Golden%20Futuristic%20Waterfall%20Metropolis.png',description:'The authority between decision and consequence. Standalone execution-governance software designed to enforce the right to act at a protected execution boundary.',details:'Admissible Evidence · Applicable Authority · Established Standing. Execution-time verification, cryptographic authorization, action binding, revocation and governed halt.',links:[['Execution boundary architecture','/execution-authority-boundary-architecture'],['Protected execution infrastructure','/execution-authority-infrastructure']]},
@@ -13,7 +14,7 @@ export default function AuthorityGateWorld() {
  <Link href="/" style={{color:'#ffe1a0'}}>← TA-14</Link>
  {destinations.map(d=><a key={d.id} href={'#'+d.id} style={{color:'#ffe1a0',fontSize:12,letterSpacing:1}}>{d.name}</a>)}
  </nav>
- {destinations.map((d,i)=><section key={d.id} id={d.id} aria-labelledby={d.id+'-title'} style={{position:'relative',minHeight:'95svh',display:'flex',alignItems:'flex-end',isolation:'isolate',scrollMarginTop:100,overflow:'hidden'}}>
+ {destinations.map((d,i)=><div key={d.id}><section key={d.id} id={d.id} aria-labelledby={d.id+'-title'} style={{position:'relative',minHeight:'95svh',display:'flex',alignItems:'flex-end',isolation:'isolate',scrollMarginTop:100,overflow:'hidden'}}>
  <img src={d.image} alt="" loading={i===0?'eager':'lazy'} style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',objectPosition:i===3?'center bottom':'center',zIndex:-2}}/>
  <div aria-hidden="true" style={{position:'absolute',inset:0,background:'linear-gradient(180deg,rgba(7,19,28,.06) 15%,rgba(7,19,28,.25) 40%,rgba(7,19,28,.97) 100%)',zIndex:-1}}/>
  <div style={{padding:'clamp(24px,6vw,96px)',maxWidth:1000}}>
@@ -23,6 +24,6 @@ export default function AuthorityGateWorld() {
  <p style={{lineHeight:1.7,maxWidth:760}}>{d.details}</p>
  <div style={{display:'flex',flexWrap:'wrap',gap:12,marginTop:24}}>{d.links.map(([label,href])=><Link key={href} href={href} style={{border:'1px solid #e6c579',background:'#07131cbb',color:'#ffe6ad',padding:'14px 20px',textDecoration:'none'}}>{label} ↗</Link>)}</div>
  {i<destinations.length-1&&<a href={'#'+destinations[i+1].id} style={{display:'inline-block',marginTop:32,color:'#ffe6ad',letterSpacing:2}}>CONTINUE TO {destinations[i+1].name} ↓</a>}
- </div></section>)}
+ </div></section>{d.id==='laboratory'&&<AuthorityGateDemo/>}</div>)}
  </main>;
 }
