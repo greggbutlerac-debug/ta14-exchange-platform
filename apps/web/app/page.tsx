@@ -13,11 +13,12 @@ export default function HomePage() {
             {[
               ['/worlds/authoritygate','⚖','AuthorityGate™','Execution & Enforcement'],
               ['/showrooms/fully-governed-autonomy-institute','◎','Fully Governed Autonomy','From Capability to the Right to Act'],
+              ['/ai-governance','◇','AI Governance & Interoperability','Registry · Artifacts · Demonstrations'],
               ['/built-environment','▥','Intelligent Buildings','Governed Performance & Accountability'],
               ['/showrooms/environmental-atmospheric','♧','Environmental & Atmospheric','From Measurement to Justified Intervention'],
               ['/academy/hvac','⚙','TA-14 Academy HVAC','Evidence · Performance · Commissioning · Governance'],
               ['/global-institutional-engagement','◉','Global Engagement','Standards, Partnerships & Institutional Adoption']
-            ].map(([href,icon,title,description])=><a key={href} href={href} className={href === '/worlds/authoritygate' ? 'portal-world-tile' : undefined}><span aria-hidden="true">{icon}</span><strong>{title}</strong><small>{description}</small></a>)}
+            ].map(([href,icon,title,description])=><a key={href} href={href} className="portal-world-tile"><span aria-hidden="true">{icon}</span><strong>{title}</strong><small>{description}</small></a>)}
           </nav>
         </div>
         <div className="portal-side portal-left" aria-hidden="true">⚖<br/>♧<br/>✚<br/>⚙<br/>▥</div>
@@ -36,14 +37,19 @@ export default function HomePage() {
         .portal-pillars span{border:1px solid #b99a5c;background:#061525b8;padding:10px 18px;border-radius:5px}
         .portal-motto{font-size:clamp(10px,1.2vw,15px);letter-spacing:.15em;margin:24px 0;color:#ffe6a3}
         .portal-enter{display:inline-block;padding:15px 40px;border:1px solid #ffe4a0;border-radius:6px;background:#efd18b;color:#081321!important;text-shadow:none;font-weight:900;letter-spacing:.12em;text-decoration:none}
-        .portal-destinations{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:24px}
+        .portal-destinations{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:24px}
         .portal-destinations a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:100px;padding:12px 8px;border:1px solid #b99a5c;border-radius:8px;background:rgba(4,19,36,.65);color:#fff;text-decoration:none;transition:background .2s,transform .2s}
-.portal-destinations a.portal-world-tile{background:linear-gradient(180deg,rgba(0,14,34,.05),rgba(0,14,34,.84)),url("/Golden%20Futuristic%20Waterfall%20Metropolis.png") center 42%/cover no-repeat;border-color:#ffdc83}
-        .portal-destinations a:hover,.portal-destinations a:focus-visible{background:#19354c;transform:translateY(-3px);outline:2px solid #ffe4a0}
+.portal-destinations a.portal-world-tile{background:linear-gradient(180deg,rgba(0,14,34,.03),rgba(0,14,34,.88)),url("/Golden%20Futuristic%20Waterfall%20Metropolis.png") center 42%/cover no-repeat;border-color:#ffdc83;min-height:clamp(110px,19vh,190px);justify-content:flex-end}
+.portal-destinations a:nth-child(2){background-image:linear-gradient(transparent,#061525ed),url("/Futuristic%20Portal%20Overlooking%20a%20Golden%20Utopia.png")}
+.portal-destinations a:nth-child(3){background-image:linear-gradient(transparent,#061525ed),url("/Futuristic%20Earth%20Observation%20Plaza.png")}
+.portal-destinations a:nth-child(4){background-image:linear-gradient(transparent,#061525ed),url("/Golden%20Portal%20Over%20a%20Futuristic%20Earth%20City.png")}
+.portal-destinations a:nth-child(5){background-image:linear-gradient(transparent,#061525ed),url("/Futuristic%20Eco-City%20Waterfall%20Sanctuary.png")}
+.portal-destinations a:nth-child(6){background-image:linear-gradient(transparent,#061525ed),url("/Futuristic%20Earth%20Observation%20Plaza.png")}
+.portal-destinations a:nth-child(7){background-image:linear-gradient(transparent,#061525ed),url("/Futuristic%20Earth%20Observatory%20at%20Golden%20Hour.png")}
+        .portal-destinations a:hover,.portal-destinations a:focus-visible{filter:brightness(1.15);transform:translateY(-3px);outline:2px solid #ffe4a0}
         .portal-destinations a span{font-size:28px;color:#f9dda0}.portal-destinations strong{font-size:15px;color:#ffe4a0}.portal-destinations small{font-size:12px;line-height:1.4;color:#e0e9f3}
         .portal-side{position:absolute;top:22%;font-size:clamp(20px,3vw,38px);line-height:2.1;color:#f9dda0;text-shadow:0 0 16px #e3b65d}.portal-left{left:2%}.portal-right{right:2%}
-        .portal-rain{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}.portal-rain span{position:absolute;top:-100%;writing-mode:vertical-rl;color:#9ce6ff;opacity:.15;white-space:nowrap;font-size:13px;animation:portal-fall 25s linear infinite}
-        @keyframes portal-fall{to{transform:translateY(180vh)}}@media(prefers-reduced-motion:reduce){.portal-rain span{animation:none}.portal-destinations a{transition:none}}
+        @media(prefers-reduced-motion:reduce){.portal-destinations a{transition:none}}
         @media(max-width:1000px){.portal-destinations{grid-template-columns:repeat(3,minmax(0,1fr))}.portal-side{display:none}}
         @media(max-width:600px){.golden-portal{align-items:flex-start;padding:20px 14px;background-position:center}.portal-destinations{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px}.portal-pillars{gap:6px}.portal-pillars span{font-size:12px;padding:7px}.portal-destinations a{min-height:125px}}
       `}</style>
