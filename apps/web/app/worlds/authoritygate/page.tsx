@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import AuthorityGateDemo from './AuthorityGateDemo';
 
 const destinations = [
  {id:'citadel',name:'THE CITADEL',title:'TA-14 AuthorityGate™',image:'/Golden%20Futuristic%20Waterfall%20Metropolis.png',description:'The authority between decision and consequence. Standalone execution-governance software designed to enforce the right to act at a protected execution boundary.',details:'Admissible Evidence · Applicable Authority · Established Standing. Execution-time verification, cryptographic authorization, action binding, revocation and governed halt.',links:[['Execution boundary architecture','/execution-authority-boundary-architecture'],['Protected execution infrastructure','/execution-authority-infrastructure']]},
@@ -11,7 +10,7 @@ const destinations = [
 export default function AuthorityGateWorld() {
  const subtitles=['AuthorityGate™ · Execution enforcement','Governance qualification and adversarial examination','Evidence, lineage and technical records','Integration and supervised engagements'];
  const symbols=['♜','⚗','▱','◎'];
- return <main style={{background:'#06121c',color:'#ffe8b4',minHeight:'100svh'}}>
+ return <main style={{background:'#06121c',color:'#ffe8b4',position:'fixed',inset:0,zIndex:9999,overflow:'auto'}}>
  <style>{`
  .ag-lobby{position:relative;isolation:isolate;display:grid;align-items:end;min-height:100svh}
  .ag-lobby-art{grid-area:1/1;width:100%;height:100%;object-fit:contain;align-self:center;display:block}
@@ -19,17 +18,14 @@ export default function AuthorityGateWorld() {
  .ag-lobby-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.5vw,24px)}
  .ag-lobby-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;padding:14px 10px;border:1px solid #ffd17a;border-radius:8px;background:linear-gradient(145deg,#102838f5,#06121cf5);box-shadow:0 0 12px #ffb33866,inset 0 0 10px #ffb33822;color:#ffe8b4;text-align:center;text-decoration:none}
  .ag-lobby-link:hover,.ag-lobby-link:focus-visible{background:#193b4d;outline:2px solid #fff1c5;outline-offset:3px}
- @media(min-width:900px){.ag-lobby{min-height:0;aspect-ratio:1648/928}.ag-lobby-art{height:auto}.ag-lobby-link{min-height:clamp(76px,8vw,130px)}}
+ @media(min-width:900px){.ag-lobby{height:100svh;min-height:0}.ag-lobby-art{height:100%;min-height:0;object-fit:contain}.ag-lobby-link{min-height:clamp(76px,8vw,130px)}}
  @media(max-width:899px){.ag-lobby{min-height:0;display:block}.ag-lobby-art{height:auto}.ag-lobby-ui{padding:16px}.ag-lobby-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
  @media(max-width:420px){.ag-lobby-link{font-size:12px}}
  `}</style>
  <section className="ag-lobby" aria-label="TA-14 AuthorityGate entrance">
  <img className="ag-lobby-art" src="/TA-14%20AuthorityGate_%20Neon%20Portal%20Lobby.png" alt="TA-14 AuthorityGate — the authority between decision and consequence. Futuristic robot, execution governance and building automation."/>
  <Link href="/" style={{position:'absolute',top:12,left:12,zIndex:2,padding:'8px 14px',background:'#06121cdd',color:'#ffe8b4',border:'1px solid #ffd17a',borderRadius:6}}>← TA-14 Exchange</Link>
- <div className="ag-lobby-ui"><h1 style={{textAlign:'center',fontSize:'clamp(20px,2.5vw,40px)',margin:'0 0 2%',textShadow:'0 2px 8px #000'}}>Challenge the right to execute.</h1><nav className="ag-lobby-links" aria-label="AuthorityGate destinations">{destinations.map((d,i)=><a className="ag-lobby-link" key={d.id} href={'#'+d.id}><strong style={{fontSize:'clamp(13px,1.3vw,22px)'}}><span aria-hidden="true">{symbols[i]} </span>{d.name}</strong><span style={{fontSize:'clamp(11px,1vw,16px)'}}>{subtitles[i]} →</span></a>)}</nav></div>
+ <div className="ag-lobby-ui"><h1 style={{textAlign:'center',fontSize:'clamp(20px,2.5vw,40px)',margin:'0 0 2%',textShadow:'0 2px 8px #000'}}>Challenge the right to execute.</h1><nav className="ag-lobby-links" aria-label="AuthorityGate destinations">{destinations.map((d,i)=><a className="ag-lobby-link" key={d.id} href={'/worlds/authoritygate/'+d.id}><strong style={{fontSize:'clamp(13px,1.3vw,22px)'}}><span aria-hidden="true">{symbols[i]} </span>{d.name}</strong><span style={{fontSize:'clamp(11px,1vw,16px)'}}>{subtitles[i]} →</span></a>)}</nav></div>
  </section>
- {destinations.map(d=><section id={d.id} key={d.id} style={{padding:'clamp(24px,5vw,72px)',maxWidth:1100,margin:'auto',borderBottom:'1px solid #78633c',scrollMarginTop:20}}><p>{d.name}</p><h2>{d.title}</h2><p>{d.description}</p><p>{d.details}</p>{d.links.map(([label,href])=><p key={href}><Link href={href} style={{color:'#ffe8b4'}}>{label} ↗</Link></p>)}{d.id==='laboratory'&&<a href="#laboratory-exhibits" style={{color:'#ffe8b4'}}>Open demonstration and examination exhibits ↓</a>}</section>)}
-  <details id="laboratory-exhibits" style={{background:'#081b29',padding:24}}><summary style={{cursor:'pointer'}}>Open interactive demonstration and qualification exhibits</summary><AuthorityGateDemo/><section aria-labelledby="qualification-title" style={{padding:'clamp(24px,5vw,72px)',background:'#0b202d',color:'#ffe6ad'}}><p>GOVERNANCE QUALIFICATION LABORATORY</p><h2 id="qualification-title">Enforcement must survive examination.</h2><p>AuthorityGate and the Governance Qualification Laboratory are separate software products with complementary responsibilities. The laboratory challenges the protected execution boundary rather than accepting its claims at face value.</p><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,260px),1fr))',gap:24}}>{[['01 / Establish the baseline','Identify the release, configuration, driver contract and examination environment.'],['02 / Challenge enforcement','Examine invalidated authority, replay, bypass, interrupted execution and runtime failures.'],['03 / Preserve the evidence','Retain original examination records, identify derivative evidence and document observed limitations.'],['04 / Correct and requalify','A discovered driver-interface defect prompted corrective engineering. Requalification and final acceptance are distinct obligations.']].map(([title,description])=><article key={title} style={{borderTop:'1px solid #b89a57',padding:'20px 0'}}><h3>{title}</h3><p>{description}</p></article>)}</div><p>Corrective laboratory acceptance remains pending. No independent third-party certification or unrestricted production readiness is claimed.</p><Link href="/artifacts" style={{color:'#ffe6ad'}}>Explore institutional technical records →</Link></section></details>
-
  </main>;
 }
