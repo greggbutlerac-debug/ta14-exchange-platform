@@ -11,13 +11,13 @@ export default function HomePage() {
           <a className="portal-enter" href="/showrooms">ENTER TA-14 →</a>
           <nav className="portal-destinations" aria-label="TA-14 flagship destinations">
             {[
-              ['/execution-authority-boundary-architecture','⚖','AuthorityGate™','Execution & Enforcement'],
+              ['/worlds/authoritygate','⚖','AuthorityGate™','Execution & Enforcement'],
               ['/showrooms/fully-governed-autonomy-institute','◎','Fully Governed Autonomy','From Capability to the Right to Act'],
               ['/built-environment','▥','Intelligent Buildings','Governed Performance & Accountability'],
               ['/showrooms/environmental-atmospheric','♧','Environmental & Atmospheric','From Measurement to Justified Intervention'],
               ['/academy/hvac','⚙','TA-14 Academy HVAC','Evidence · Performance · Commissioning · Governance'],
               ['/global-institutional-engagement','◉','Global Engagement','Standards, Partnerships & Institutional Adoption']
-            ].map(([href,icon,title,description])=><a key={href} href={href}><span aria-hidden="true">{icon}</span><strong>{title}</strong><small>{description}</small></a>)}
+            ].map(([href,icon,title,description])=><a key={href} href={href} className={href === '/worlds/authoritygate' ? 'portal-world-tile' : undefined}><span aria-hidden="true">{icon}</span><strong>{title}</strong><small>{description}</small></a>)}
           </nav>
         </div>
         <div className="portal-side portal-left" aria-hidden="true">⚖<br/>♧<br/>✚<br/>⚙<br/>▥</div>
@@ -38,6 +38,7 @@ export default function HomePage() {
         .portal-enter{display:inline-block;padding:15px 40px;border:1px solid #ffe4a0;border-radius:6px;background:#efd18b;color:#081321!important;text-shadow:none;font-weight:900;letter-spacing:.12em;text-decoration:none}
         .portal-destinations{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:24px}
         .portal-destinations a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:100px;padding:12px 8px;border:1px solid #b99a5c;border-radius:8px;background:rgba(4,19,36,.65);color:#fff;text-decoration:none;transition:background .2s,transform .2s}
+.portal-destinations a.portal-world-tile{background:linear-gradient(180deg,rgba(0,14,34,.05),rgba(0,14,34,.84)),url("/Golden%20Futuristic%20Waterfall%20Metropolis.png") center 42%/cover no-repeat;border-color:#ffdc83}
         .portal-destinations a:hover,.portal-destinations a:focus-visible{background:#19354c;transform:translateY(-3px);outline:2px solid #ffe4a0}
         .portal-destinations a span{font-size:28px;color:#f9dda0}.portal-destinations strong{font-size:15px;color:#ffe4a0}.portal-destinations small{font-size:12px;line-height:1.4;color:#e0e9f3}
         .portal-side{position:absolute;top:22%;font-size:clamp(20px,3vw,38px);line-height:2.1;color:#f9dda0;text-shadow:0 0 16px #e3b65d}.portal-left{left:2%}.portal-right{right:2%}
