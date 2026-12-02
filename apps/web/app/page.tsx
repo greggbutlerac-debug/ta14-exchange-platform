@@ -1,58 +1,55 @@
+const worlds = [
+  {href:'/worlds/authoritygate',icon:'⚖',name:'AuthorityGate™',description:'Execution & Enforcement'},
+  {href:'/showrooms/fully-governed-autonomy-institute',icon:'◎',name:'Fully Governed Autonomy',description:'Capability to Permission'},
+  {href:'/ai-governance',icon:'◇',name:'AI Governance',description:'Governed Interoperability'},
+  {href:'/built-environment',icon:'▥',name:'Intelligent Buildings',description:'Governed Automation'},
+  {href:'/showrooms/environmental-atmospheric',icon:'♧',name:'Environmental & Atmospheric',description:'Measurement to Intervention'},
+  {href:'/academy/hvac',icon:'⚙',name:'TA-14 Academy HVAC',description:'Evidence & Commissioning'},
+  {href:'/global-institutional-engagement',icon:'◉',name:'Global Engagement',description:'Standards & Partnerships'}
+];
+
 export default function HomePage() {
-  return (
-    <>
-      <section className="golden-portal" aria-labelledby="portal-title">
-        <div className="portal-content">
-          <p className="portal-languages">Authority · Autoridad · Autorité · 权限 · صلاحية · Авторитет · 権限 · Autoridade</p>
-          <p className="portal-brand">TA-14 <small>AUTHORITY GOVERNANCE INSTITUTION</small></p>
-          <h1 id="portal-title">The future is not simply intelligent.<br/>It must be governed.</h1>
-          <div className="portal-pillars"><span>Admissible Evidence</span><span>Applicable Authority</span><span>Established Standing</span></div>
-          <p className="portal-motto">THE AUTHORITY BETWEEN DECISION AND CONSEQUENCE</p>
-          <a className="portal-enter" href="/showrooms">ENTER TA-14 →</a>
-          <nav className="portal-destinations" aria-label="TA-14 flagship destinations">
-            {[
-              ['/worlds/authoritygate','⚖','AuthorityGate™','Execution & Enforcement'],
-              ['/showrooms/fully-governed-autonomy-institute','◎','Fully Governed Autonomy','From Capability to the Right to Act'],
-              ['/ai-governance','◇','AI Governance & Interoperability','Registry · Artifacts · Demonstrations'],
-              ['/built-environment','▥','Intelligent Buildings','Governed Performance & Accountability'],
-              ['/showrooms/environmental-atmospheric','♧','Environmental & Atmospheric','From Measurement to Justified Intervention'],
-              ['/academy/hvac','⚙','TA-14 Academy HVAC','Evidence · Performance · Commissioning · Governance'],
-              ['/global-institutional-engagement','◉','Global Engagement','Standards, Partnerships & Institutional Adoption']
-            ].map(([href,icon,title,description])=><a key={href} href={href} className="portal-world-tile"><span aria-hidden="true">{icon}</span><strong>{title}</strong><small>{description}</small></a>)}
-          </nav>
-        </div>
-        <div className="portal-side portal-left" aria-hidden="true">⚖<br/>♧<br/>✚<br/>⚙<br/>▥</div>
-        <div className="portal-side portal-right" aria-hidden="true">◎<br/>✚<br/>＄<br/>⚙<br/>♙</div>
-      </section>
-      <style>{`
-        html:has(.golden-portal),body:has(.golden-portal){overflow:hidden;margin:0} body:has(.golden-portal) .golden-portal{position:fixed;inset:0;z-index:2147483000;width:100%;overflow:auto} 
-        .golden-portal{position:relative;isolation:isolate;overflow:hidden;height:100svh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#071525 url('/Golden%20Portal%20Over%20a%20Futuristic%20Earth%20City.png') center center/cover no-repeat;color:#fff;text-align:center;padding:20px 7%}
-        .golden-portal:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,9,23,.12),rgba(0,9,23,.05) 45%,rgba(0,9,23,.40))}
-        .portal-content{position:relative;width:100%;max-width:1450px;z-index:1;text-shadow:0 2px 12px #000}
-        .portal-languages{color:#f9dda0;font-size:clamp(10px,1.3vw,17px);letter-spacing:.09em}
-        .portal-brand{font-size:clamp(42px,7vw,96px);font-weight:800;letter-spacing:.12em;color:#ffe6a3;margin:8px 0}
-        .portal-brand small{display:block;font-size:clamp(10px,1.2vw,16px);letter-spacing:.18em}
-        .golden-portal h1{font:700 clamp(26px,4vw,56px)/1.15 Georgia,serif;margin:12px 0;color:white}
-        .portal-pillars{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;color:#ffe4a0;font-weight:700}
-        .portal-pillars span{border:1px solid #b99a5c;background:#061525b8;padding:10px 18px;border-radius:5px}
-        .portal-motto{font-size:clamp(10px,1.2vw,15px);letter-spacing:.15em;margin:24px 0;color:#ffe6a3}
-        .portal-enter{display:inline-block;padding:15px 40px;border:1px solid #ffe4a0;border-radius:6px;background:#efd18b;color:#081321!important;text-shadow:none;font-weight:900;letter-spacing:.12em;text-decoration:none}
-        .portal-destinations{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:24px}
-        .portal-destinations a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:100px;padding:12px 8px;border:1px solid #b99a5c;border-radius:8px;background:rgba(4,19,36,.65);color:#fff;text-decoration:none;transition:background .2s,transform .2s}
-.portal-destinations a.portal-world-tile{background:linear-gradient(180deg,rgba(0,14,34,.03),rgba(0,14,34,.88)),url("/Golden%20Futuristic%20Waterfall%20Metropolis.png") center 42%/cover no-repeat;border-color:#ffdc83;min-height:clamp(110px,19vh,190px);justify-content:flex-end}
-.portal-destinations a:nth-child(2){background-image:linear-gradient(transparent,#061525ed),url("/Futuristic%20Portal%20Overlooking%20a%20Golden%20Utopia.png")}
-.portal-destinations a:nth-child(3){background-image:linear-gradient(transparent,#061525ed),url("/Futuristic%20Earth%20Observation%20Plaza.png")}
-.portal-destinations a:nth-child(4){background-image:linear-gradient(transparent,#061525ed),url("/Golden%20Portal%20Over%20a%20Futuristic%20Earth%20City.png")}
-.portal-destinations a:nth-child(5){background-image:linear-gradient(transparent,#061525ed),url("/Futuristic%20Eco-City%20Waterfall%20Sanctuary.png")}
-.portal-destinations a:nth-child(6){background-image:linear-gradient(transparent,#061525ed),url("/Futuristic%20Earth%20Observation%20Plaza.png")}
-.portal-destinations a:nth-child(7){background-image:linear-gradient(transparent,#061525ed),url("/Futuristic%20Earth%20Observatory%20at%20Golden%20Hour.png")}
-        .portal-destinations a:hover,.portal-destinations a:focus-visible{filter:brightness(1.15);transform:translateY(-3px);outline:2px solid #ffe4a0}
-        .portal-destinations a span{font-size:28px;color:#f9dda0}.portal-destinations strong{font-size:15px;color:#ffe4a0}.portal-destinations small{font-size:12px;line-height:1.4;color:#e0e9f3}
-        .portal-side{position:absolute;top:22%;font-size:clamp(20px,3vw,38px);line-height:2.1;color:#f9dda0;text-shadow:0 0 16px #e3b65d}.portal-left{left:2%}.portal-right{right:2%}
-        @media(prefers-reduced-motion:reduce){.portal-destinations a{transition:none}}
-        @media(max-width:1000px){.portal-destinations{grid-template-columns:repeat(3,minmax(0,1fr))}.portal-side{display:none}}
-        @media(max-width:600px){.golden-portal{align-items:flex-start;padding:20px 14px;background-position:center}.portal-destinations{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px}.portal-pillars{gap:6px}.portal-pillars span{font-size:12px;padding:7px}.portal-destinations a{min-height:125px}}
-      `}</style>
-    </>
-  );
+  return <main className="ta14-front" aria-labelledby="institution-heading">
+    <h1 id="institution-heading" className="ta14-screenreader">TA-14 Authority Governance Institution — Does this consequence have the right to become reality?</h1>
+    <div className="ta14-front__scene" role="img" aria-label="TA-14 Authority Governance Institution futuristic headquarters with Earth, an AI robot, polished steel architecture, and the governing question: Does this consequence have the right to become reality?"/>
+    <div className="ta14-front__actions">
+      <p className="ta14-front__overline">EXPLORE THE SEVEN WORLDS OF TA-14</p>
+      <nav aria-label="TA-14 flagship destinations" className="ta14-front__doors">
+        {worlds.map(world=><a key={world.href} href={world.href} className="ta14-front__door">
+          <span className="ta14-front__door-icon" aria-hidden="true">{world.icon}</span>
+          <strong>{world.name}</strong>
+          <small>{world.description}</small>
+        </a>)}
+      </nav>
+    </div>
+    <style>{`
+      html:has(.ta14-front), body:has(.ta14-front){margin:0}
+      body:has(.ta14-front) .ta14-front{position:fixed;inset:0;z-index:2147483000}
+      .ta14-front{background:#061320;color:#fff;overflow:auto;isolation:isolate}
+      .ta14-screenreader{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+      .ta14-front__scene{position:absolute;inset:0;z-index:-2;background:#061320 url('/TA-14%20Authority%20Governance%20Lobby.png') center center/cover no-repeat}
+      .ta14-front:after{content:'';pointer-events:none;position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,transparent 50%,rgba(1,10,20,.14) 70%,rgba(1,10,20,.75) 100%)}
+      .ta14-front__actions{position:relative;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;padding:20px clamp(15px,3vw,55px) clamp(18px,3vh,36px)}
+      .ta14-front__overline{color:#ffe1a1;text-align:center;font-size:clamp(10px,1.1vw,14px);font-weight:700;letter-spacing:.18em;margin:0 0 12px;text-shadow:0 2px 8px #000}
+      .ta14-front__doors{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,.7vw,12px);width:100%;max-width:1800px;margin:0 auto}
+      .ta14-front__door{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:clamp(92px,13vh,144px);padding:12px 7px;background:linear-gradient(155deg,rgba(13,40,57,.94),rgba(2,13,26,.93));border:1px solid #e8bd68;border-radius:8px;box-shadow:0 0 12px rgba(244,180,69,.27);color:#fce7b8;text-align:center;text-decoration:none;backdrop-filter:blur(5px);transition:transform .2s,background .2s}
+      .ta14-front__door:hover,.ta14-front__door:focus-visible{transform:translateY(-5px);background:#17364c;outline:2px solid #ffe4aa;outline-offset:2px}
+      .ta14-front__door-icon{font-size:clamp(17px,2vw,27px);line-height:1}
+      .ta14-front__door strong{font-size:clamp(11px,1.05vw,15px);line-height:1.2}
+      .ta14-front__door small{font-size:clamp(9px,.8vw,12px);color:#dce7ee;line-height:1.25}
+      @media (max-width:1000px){
+        body:has(.ta14-front) .ta14-front{position:relative;min-height:100svh}
+        .ta14-front__scene{background-size:100% auto;background-position:center top;background-color:#061320}
+        .ta14-front__actions{min-height:100svh;padding-top:min(60vw,520px)}
+        .ta14-front__doors{grid-template-columns:repeat(3,minmax(0,1fr))}
+        .ta14-front__door{min-height:100px}
+      }
+      @media (max-width:600px){
+        .ta14-front__actions{padding-top:55vw;justify-content:flex-start}
+        .ta14-front__doors{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+        .ta14-front__door{min-height:98px}
+      }
+      @media (prefers-reduced-motion:reduce){.ta14-front__door{transition:none}}
+    `}</style>
+  </main>;
 }
