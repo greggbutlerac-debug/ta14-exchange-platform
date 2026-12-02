@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import {useState} from 'react';
+import {useState,useEffect,useRef} from 'react';
 import styles from './page.module.css';
 
 type Disposition = 'ALLOW'|'HOLD'|'DENY'|'ESCALATE';
@@ -18,6 +18,8 @@ const exhibits = [
   {title:'Governed Continuity',image:'08-governed-continuity.png',detail:'Changed conditions, authority, equipment or software can invalidate an earlier readiness determination.'},
   {title:'The Intended Outcome',image:'09-intended-outcome.png',detail:'A governed building is an examination goal, not an independently verified achievement of this proposed framework.'}
 ] as const;
+
+const lessons = [["Why commissioning must examine the right to act, not only equipment performance.","A working actuator and a capable controller do not establish permission to change a building. Governance commissioning examines the proposed consequence before execution."],["How three distinct commissioning layers answer different questions.","Physical performance establishes capability within an examined envelope. Autonomous capability establishes decision competence. Governance examines whether a particular action may proceed."],["How measurements become admissible evidence.","A sensor reading alone is insufficient. Attribution, calibration, uncertainty, continuity and freshness must support the specific proposed action. Missing evidence may require HOLD."],["Why authority must remain applicable at execution.","Permission is bounded by asset, action, conditions and time. Revocation or an action outside the authorized scope can require DENY even when the proposed action appears beneficial."],["Why identity and access are not established standing.","A recognized operator or service may have technical access without entitlement to this consequence. Standing must be established for the actor, role and action."],["How readiness brings the prerequisites together.","Readiness connects the physical baseline, autonomous capability, consequence assessment and execution-time evidence, authority and standing. An earlier examination does not guarantee present admissibility."],["How to distinguish a command from its physical consequence.","A command acknowledgement does not prove the damper moved or the intended environmental result occurred. Attributable outcome observations and independent verification are needed."],["How governance survives changes in conditions and responsibility.","Changes to equipment, software, evidence, authority or stewardship may invalidate earlier determinations. Continuity requires reassessment and preservation of obligations."],["What fully governed building autonomy is intended to achieve.","The objective is bounded, attributable execution with verifiable consequences and maintained governance. This proposed framework has not independently demonstrated that objective."]] as const;
 
 const tests = [
   ['T01','Valid prerequisites'],['T02','Stale evidence'],['T03','Revoked authority'],['T04','Invalid standing'],
@@ -36,7 +38,32 @@ function evaluate(age:number,authority:boolean,standing:boolean,conflict:boolean
 }
 
 export default function ABGCShowroom(){
-  const [active,setActive]=useState(0);
+  const [narrating,setNarrating]=useState<string|null>(null);
+  const [paused,setPaused]=useState(false);
+  const [voiceStatus,setVoiceStatus]=useState('');
+  const speech=useRef<SpeechSynthesisUtterance|null>(null);
+  useEffect(()=>()=>{if(typeof window!=='undefined')window.speechSynthesis?.cancel();},[]);
+  const stopNarration=()=>{speech.current=null;window.speechSynthesis?.cancel();setNarrating(null);setPaused(false);};
+  const narration=(id:string,text:string)=>{
+    if(!('speechSynthesis' in window)){setVoiceStatus('Narration is unavailable in this browser.');return;}
+    stopNarration();
+    const engine=window.speechSynthesis;
+    const u=new SpeechSynthesisUtterance(text.replace(/\bAE\b/g,'admissible evidence').replace(/\bAA\b/g,'applicable authority').replace(/\bES\b/g,'established standing'));
+    const voices=engine.getVoices();
+    const voice=voices.find(v=>v.name==='Samantha')||voices.find(v=>v.lang==='en-US');
+    if(voice)u.voice=voice;
+    u.lang='en-US';u.rate=.82;u.pitch=.95;
+    setVoiceStatus(voice?.name==='Samantha'?'Samantha voice selected.':'Samantha unavailable; using an available English voice.');
+    speech.current=u;
+    u.onend=()=>{if(speech.current===u){speech.current=null;setNarrating(null);setPaused(false);}};
+    u.onerror=()=>{if(speech.current===u){speech.current=null;setNarrating(null);setPaused(false);setVoiceStatus('Narration could not play. Please try again.');}};
+    setNarrating(id);engine.speak(u);
+  };
+  const player=(id:string,text:string)=><div role="group" aria-label={'Narration: '+id} style={{display:'flex',gap:8,flexWrap:'wrap',margin:'16px 0'}}>
+    <button type="button" style={{padding:12,border:"1px solid #418598",borderRadius:8,background:"#0d2938",color:"#e5f9fc",cursor:"pointer"}} onClick={()=>narration(id,text)}>▶ Listen · Samantha</button>
+    {narrating===id&&<><button type="button" style={{padding:12,border:"1px solid #418598",borderRadius:8,background:"#0d2938",color:"#e5f9fc",cursor:"pointer"}} onClick={()=>{if(paused)window.speechSynthesis.resume();else window.speechSynthesis.pause();setPaused(!paused);}}>{paused?'Resume':'Pause'}</button><button type="button" style={{padding:12,border:"1px solid #418598",borderRadius:8,background:"#0d2938",color:"#e5f9fc",cursor:"pointer"}} onClick={stopNarration}>Stop</button></>}
+  </div>;
+
   const [age,setAge]=useState(2);
   const [position,setPosition]=useState(50);
   const [authority,setAuthority]=useState(true);
@@ -49,7 +76,7 @@ export default function ABGCShowroom(){
   return <main className={styles.page}>
     <div className={styles.shell}>
       <nav className={styles.nav}><Link href="/showrooms">← SHOWROOM LIBRARY</Link><span>TA-14 EXCHANGE / ABGC-001</span><Link href="/showrooms/governance-commissioning">GC-01 ↗</Link></nav>
-      <header className={styles.hero}>
+      <header className={styles.hero} style={{gridTemplateColumns:"1fr"}}>
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>TA-14 AUTHORITY GOVERNANCE INSTITUTION · EXAMINATION FRAMEWORK</p>
           <h1>Autonomous Building <em>Governance Commissioning</em></h1>
@@ -57,7 +84,6 @@ export default function ABGCShowroom(){
           <p className={styles.intro}>ABGC-001 is a proposed discipline for examining physical performance, autonomous capability, and whether consequential execution is supported by admissible evidence, applicable authority and established standing.</p>
           <div className={styles.actions}><a href="#exhibits" className={styles.primary}>EXPLORE NINE EXHIBITS ↓</a><a href="#examination">TRY THE SYNTHETIC EXAMINATION</a><a href="/ABGC-001-v1.0.pdf" target="_blank" rel="noopener noreferrer">READ THE 24-PAGE PDF ↗</a></div>
         </div>
-        <div className={styles.heroImage}><img src="/01-hero.png" width="1648" height="928" alt="ABGC exhibition introductory architectural illustration" /></div>
       </header>
       <div className={styles.notice}><strong>PROPOSED · HOLD / NOT EXAMINED</strong><span>Illustrative graphics and synthetic inputs only. No independent qualification, certification, field validation, real actuator connection or permission to operate is represented.</span></div>
       <section className={styles.layers} aria-label="Three commissioning disciplines">
@@ -66,12 +92,15 @@ export default function ABGCShowroom(){
         <article><span>03 / AUTHORITY</span><h2>Governance</h2><p>May it legitimately execute that action—and can the consequence be verified?</p></article>
       </section>
       <section className={styles.exhibits} id="exhibits">
-        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>THE EXHIBITION</p><h2>Nine connected examinations</h2><p>Read the images as a proposed architectural sequence, not as completed examination findings.</p></div><span>{String(active+1).padStart(2,'0')} / 09</span></div>
-        <div className={styles.gallery}>
-          <div className={styles.galleryImage}><img key={exhibits[active].image} src={'/'+exhibits[active].image} width="1648" height="928" alt={exhibits[active].title+' — ABGC conceptual illustration'} /></div>
-          <div className={styles.galleryBottom}><div><span>EXHIBIT {String(active+1).padStart(2,'0')}</span><h3>{exhibits[active].title}</h3><p>{exhibits[active].detail}</p></div><div className={styles.galleryActions}><button onClick={()=>setActive((active+8)%9)}>← PREVIOUS</button><button onClick={()=>setActive((active+1)%9)}>NEXT →</button></div></div>
-        </div>
-        <div className={styles.thumbnails}>{exhibits.map((x,i)=><button key={x.image} className={active===i?styles.selected:''} aria-label={'Open exhibit '+(i+1)+': '+x.title} aria-pressed={active===i} onClick={()=>setActive(i)}><img src={'/'+x.image} width="1648" height="928" alt="" loading="lazy" /><span>{String(i+1).padStart(2,'0')}</span></button>)}</div>
+        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>SAMANTHA · YOUR EDUCATIONAL GUIDE</p><h2>Nine connected examinations</h2><p>Welcome to ABGC-001. Follow each exhibit in order to examine the difference between capability and permission. These illustrations are not completed examination findings.</p>{player('Introduction','Welcome to Autonomous Building Governance Commissioning. I am Samantha, your educational guide. Together we will examine nine connected principles, from physical capability to governed continuity. This is a proposed educational framework, not a certification.') }<p role="status">{voiceStatus}</p></div></div>
+        {exhibits.map((e,i)=><article key={e.image} id={'exhibit-'+(i+1)} style={{marginBottom:64,scrollMarginTop:24}}>
+          <div style={{padding:'22px 0'}}><p className={styles.eyebrow}>WHAT WE ARE ABOUT TO LEARN</p><p className={styles.intro}>{lessons[i][0]}</p></div>
+          <p className={styles.eyebrow}>EXHIBIT {String(i+1).padStart(2,'0')} / 09</p><h2>{e.title}</h2>
+          <div className={styles.galleryImage}><img src={'/'+e.image} width="1648" height="928" alt={e.title+' — ABGC conceptual illustration'} loading={i===0?'eager':'lazy'}/></div>
+          {player('Exhibit '+(i+1), 'Exhibit '+(i+1)+'. '+e.title+'. What we are about to learn. '+lessons[i][0]+' '+e.detail+' What we just learned. '+lessons[i][1])}
+          <div style={{padding:24,border:'1px solid #2e5362',borderRadius:12,background:'#081a25'}}><p className={styles.eyebrow}>WHAT WE JUST LEARNED</p><p className={styles.intro}>{lessons[i][1]}</p></div>
+        </article>)}
+        <div><p className={styles.eyebrow}>WHAT WE ARE ABOUT TO LEARN</p><p className={styles.intro}>Apply these principles to a synthetic intake-damper proposal. Compare all four illustrative dispositions without issuing any physical command.</p>{player('Synthetic examination','Now apply these principles to a synthetic intake damper proposal. Compare allow, hold, deny and escalate. No physical command will be issued.')}</div>
       </section>
       <section className={styles.examination} id="examination">
         <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>INTERACTIVE / SYNTHETIC ONLY</p><h2>One damper. One proposed action.</h2><p>Explore the ALLOW / HOLD / DENY / ESCALATE boundary using stipulated conditions. No physical actuation occurs.</p></div></div>
