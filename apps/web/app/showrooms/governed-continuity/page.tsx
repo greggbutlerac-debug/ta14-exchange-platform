@@ -4,6 +4,8 @@ import Link from 'next/link';
 import {useEffect, useRef, useState} from 'react';
 import './showroom.css';
 
+const exhibitImages = ["Founder Dependency_ Governed Continuity Exhibit.png","Succession Risk_ Governed Continuity.png","Buyer Examination_ Governed Continuity.png","TA-14 Exhibit 04_ Evidence Architecture.png","Authority Architecture_ Governed Continuity.png","AuthorityGate_ Governed Continuity Exhibit 06.png","Ownership Transition_ Governed Continuity.png","Governed Enterprise at Sunrise.png"] as const;
+
 const exhibits = [
   {
     title: 'Founder Dependency',
@@ -145,7 +147,7 @@ export default function GovernedContinuityShowroom() {
           <div className="gc-section-top"><span>EXHIBIT {String(index+1).padStart(2,'0')} / 08</span><span>{exhibit.kicker}</span></div>
           <h2>{exhibit.title}</h2>
           <p className="gc-exhibit-text">{exhibit.text}</p>
-          <div className="gc-image" style={{padding:"2rem",display:"grid",gap:"1rem"}}><strong>TA-14 · EXHIBIT {String(index+1).padStart(2,"0")}</strong><h2>{exhibit.title}</h2><div style={{display:"flex",flexWrap:"wrap",gap:"1rem"}}>{["Evidence","Authority","Standing","Execution","Observed consequence"].map((stage)=><span key={stage} style={{border:"1px solid currentColor",padding:"0.6rem"}}>{stage}</span>)}</div></div>
+          <div className="gc-image"><img src={'/'+encodeURIComponent(exhibitImages[index])} alt={exhibit.title+' — conceptual educational illustration'} style={{display:"block",width:"100%",height:"auto",objectFit:"contain"}} loading={index===0?"eager":"lazy"}/></div>
           <div className="gc-controls"><button type="button" onClick={()=>play(index)} disabled={!voiceAvailable}>{speaking===index?'■ Stop narration':'▶ Play narration'}</button><button type="button" onClick={()=>setShowTranscripts(x=>!x)}>{showTranscripts?'Hide transcripts':'Show transcripts'}</button><span>{voiceAvailable?'Samantha voice when available; otherwise the browser’s English voice.':'Narration unavailable in this browser.'}</span></div>
           {showTranscripts&&<p className="gc-transcript"><strong>Narration transcript: </strong>{exhibit.narration}</p>}
           
