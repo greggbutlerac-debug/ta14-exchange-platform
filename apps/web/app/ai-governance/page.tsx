@@ -104,7 +104,7 @@ const exchangeEntrances = [
 ];
 
 function laneHref(laneId: string): string {
-  return laneId === "runtime-execution" ? "/ai-governance/playground/runtime-execution" : "/ai-governance/library";
+  return "/workspace/ai-governance/playground/specialized/" + (laneId === "model-evaluation" ? "model" : laneId);
 }
 
 export default function AiGovernancePage() {
@@ -144,7 +144,7 @@ export default function AiGovernancePage() {
         </div>
 
         <div className="relative mx-auto max-w-7xl">
-          <Link href="/worlds/ai-governance" className="ag-back">← AI Governance lobby</Link><p className="mb-6 text-xs font-semibold uppercase tracking-[0.36em] text-cyan-300">
+          <Link href="/workspace/ai-governance" className="ag-back">← AI Governance world</Link><p className="mb-6 text-xs font-semibold uppercase tracking-[0.36em] text-cyan-300">
             TA-14 AI Governance Exchange
           </p>
 
@@ -263,7 +263,7 @@ export default function AiGovernancePage() {
 
                 <p className="mt-4 text-sm leading-6 text-white/58">
                   {architecture.description}
-                </p><p>{architecture.laneId === "runtime-execution" ? "Enter runtime laboratory →" : "Explore architecture library →"}</p>
+                </p><p>{"Enter specialized laboratory →"}</p>
               </Link>
             ))}
           </div>
