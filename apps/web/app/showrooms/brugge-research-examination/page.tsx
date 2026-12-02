@@ -5,13 +5,13 @@ import SamanthaNarration from '../../components/SamanthaNarration';
 import BruggeAcademyChallenge from './BruggeAcademyChallenge';
 import './showroom.css';
 
-const documentPdf = '/' + encodeURIComponent('TA14_Brugge_Research_Examination_v4_Editorial_Corrected (2).pdf');
+const documentPdf = '/' + encodeURIComponent('TA14_Brugge_Research_Examination_v4_Editorial_Corrected_3 (1).pdf');
 
 const studies = [
   {
     title: 'Developing Community-Level Policy and Practice to Reduce Traffic-Related Air Pollution Exposure',
     year: '2015', journal: 'Environmental Justice', doi: '10.1089/env.2015.0007',
-    image: 'Reducing Traffic Pollution Exposure.png', method: 'Planning synthesis and multidisciplinary charrette',
+    image: 'Traffic Pollution and Community Solutions.png', method: 'Planning synthesis and multidisciplinary charrette',
     finding: 'Explores community-level options for near-roadway exposure: filtration, air-intake siting, buffers, and related land-use strategies.',
     boundary: 'Discussing an intervention option is not proof that it was installed or achieved a specified exposure or clinical benefit.',
     question: 'What installation, operation, maintenance, and monitoring records would demonstrate that one chosen intervention worked?',
@@ -21,17 +21,17 @@ const studies = [
   {
     title: 'Visualizing Air Pollution: Communication of Environmental Health Information in a Chinese Immigrant Community',
     year: '2019', journal: 'Journal of Health Communication', doi: '10.1080/10810730.2019.1597949',
-    image: 'TA-14 Air Pollution Communication Exhibit.png', method: 'Community communication evaluation',
+    image: 'Visualizing Air Pollution in Chinatown.png', method: 'Community communication evaluation',
     finding: 'Examines visual and bilingual approaches to making near-roadway pollution information accessible to a Chinese immigrant community.',
     boundary: 'Understanding and engagement do not demonstrate measured exposure reduction or improvement in health.',
     question: 'Can a community-facing visualization show when, where, how and with what uncertainty the underlying data were produced?',
     narration: 'Lesson two changes the problem from technical control to understanding. A map or graphic may be scientifically grounded and still fail to reach the people most affected by the issue. This paper examines communication in a Chinese immigrant community through visual and bilingual approaches. The relevant outcome is communication, not an independently demonstrated improvement in air quality. A TA-14 research extension would ask whether each displayed measurement can be traced to its time, place, method and uncertainty. Better presentation is valuable; it is not the same as proven intervention performance.',
-    caution: 'The display’s Moderate air-quality reading is illustrative, not a documented observation in the paper. The PLAY SAMANTHA graphic printed in the image is not interactive; use the actual narration button beneath the image. Full source and artwork review remains open.'
+    caution: 'Any depicted air-quality readings are illustrative unless verified against the paper. Use the actual narration button beneath the image. Full source and artwork review remains open.'
   },
   {
     title: 'Two communities, one highway and the fight for clean air: the role of political history in shaping community engagement and environmental health research translation',
     year: '2020', journal: 'BMC Public Health', doi: '10.1186/s12889-020-09751-w',
-    image: 'Two Communities, One Highway.png', method: 'Qualitative instrumental case study',
+    image: 'Two Communities, One Highway (1).png', method: 'Qualitative instrumental case study',
     finding: 'Examines Boston Chinatown and Somerville through interviews, observation and document review, with attention to their distinct political histories.',
     boundary: 'The qualitative comparison does not estimate a causal pollution reduction or establish one universally transferable organizing strategy.',
     question: 'How can a future decision record recognize meaningful community standing without conflating participation with statutory authority?',
@@ -41,7 +41,7 @@ const studies = [
   {
     title: 'CBPR Partnerships and Near-Roadway Pollution: A Promising Strategy to Influence the Translation of Research into Practice',
     year: '2020', journal: 'Environments', doi: '10.3390/environments7060044',
-    image: 'CBPR Partnerships for Cleaner Roadways.png', method: 'Thirteen key-informant interviews',
+    image: 'Community Research Near-Roadway Pollution Monitoring.png', method: 'Thirteen key-informant interviews',
     finding: 'Reports how community-based participatory research partnerships may influence planning, attention and research translation.',
     boundary: 'Perceived influence is distinct from enacted policy, verified installation or observed reduction in pollution.',
     question: 'Which record would distinguish advice, a formal authorization, an intervention and its measured outcome?',
@@ -51,7 +51,7 @@ const studies = [
   {
     title: 'An Evaluation of an Environmental Health Infographic in Community Settings',
     year: '2021', journal: 'INQUIRY', doi: '10.1177/00469580211059290',
-    image: 'Traffic Air Pollution Health Infographic.png', method: 'One focus group, four interviews and 74 anonymous surveys',
+    image: 'Environmental Health Infographic Evaluation.png', method: 'One focus group, four interviews and 74 anonymous surveys',
     finding: 'Evaluates the understanding and usability of an environmental-health infographic about traffic-related ultrafine particles.',
     boundary: 'Favorable feedback about information is not evidence of a change in behavior, exposure or a clinical endpoint.',
     question: 'Would a future intervention separately measure information comprehension and physical performance?',
@@ -61,7 +61,7 @@ const studies = [
   {
     title: 'Particulate Policy: An argument for a regulatory approach to transportation-related ultrafine particle exposure',
     year: '2021', journal: 'Metropolitan Area Planning Council · institutional policy report (21 June 2021)', doi: '',
-    image: 'Particulate Policy_ Ultrafine Particle Exposure.png', method: 'Policy argument and synthesis',
+    image: 'Particulate Policy_ Exhibit 06.png', method: 'Policy argument and synthesis',
     finding: 'Douglas Brugge and Sharon Ron argue for regulatory attention to transportation-related ultrafine particle exposure.',
     boundary: 'Policy recommendation is not legislative enactment, enforcement or independently measured improvement.',
     question: 'How should a record distinguish proposal, adopted requirement, enforced action and resulting environmental benefit?',
@@ -71,37 +71,37 @@ const studies = [
   {
     title: 'Advancing Environmental Justice in the Community Using Charrette: A Case Study in Boston Chinatown',
     year: '2023', journal: 'Environmental Justice', doi: '10.1089/env.2022.0001',
-    image: 'Boston Chinatown Community Charrette Infographic.png', method: 'Participatory planning case study',
+    image: 'Community Charrette in Boston Chinatown.png', method: 'Participatory planning case study',
     finding: 'Documents a Boston Chinatown charrette linking community concerns and priorities to possible environmental planning responses.',
     boundary: 'A workshop and its resulting proposals do not establish that controls were installed or that exposure fell.',
     question: 'Could a future reviewer trace a resident-identified priority to a specific approved and verified action?',
     narration: 'Lesson seven returns to Boston Chinatown, this time at a charrette: a collaborative design process that translates lived concerns into potential planning ideas. The important result is the documented participatory process and the proposals it generated. An imagined completed project should not be substituted for those actual findings. The next governance question is about continuity of community intent. If one of these proposals were ever pursued, could participants later see who approved it, what was built and whether it addressed their original concern?',
-    caution: 'The DOI printed in the uploaded artwork is wrong. The corrected citation is below.'
+    caution: 'Verify the replacement artwork DOI against the source citation.'
   },
   {
     title: 'Communities catalyzing change with data to mitigate an invisible menace, traffic-related air pollution',
     year: '2024', journal: 'BMC Public Health', doi: '10.1186/s12889-024-17864-9',
-    image: 'Communities Taking Action on Air Quality.png', method: 'Qualitative community process study: 24 interviews, ten observed meetings and documentary records',
+    image: 'Community Data for Cleaner Air.png', method: 'Qualitative community process study: 24 interviews, ten observed meetings and documentary records',
     finding: 'Examines how people in Boston Chinatown and Somerville used evidence, relationships and organizing in research translation.',
     boundary: 'Documented engagement and pathways toward action do not prove a causal clinical effect or quantified exposure reduction.',
     question: 'What evidence would distinguish a promising community process from a completed and verified intervention?',
     narration: 'Lesson eight asks what happens when communities can engage with evidence about an otherwise hard-to-see hazard. The study draws on twenty-four interviews, observations of ten meetings and records covering several years. It examines organizing and research translation in Boston Chinatown and Somerville. The contribution is a documented account of social processes, not a field experiment demonstrating a specified change in pollutant concentration. TA-14 asks a separate follow-on question: when a community action is proposed, which actions can be independently verified, and where are unsuccessful or incomplete actions recorded?',
-    caution: 'The DOI shown inside the artwork is inaccurate. The corrected source citation appears below.'
+    caution: 'Verify the replacement artwork DOI against the source citation.'
   },
   {
     title: 'Effect of HEPA Filtration Air Purifiers on Blood Pressure: A Pragmatic Randomized Crossover Trial',
     year: '2025', journal: 'Journal of the American College of Cardiology (JACC)', doi: '10.1016/j.jacc.2025.06.037',
-    image: 'HEPA Filtration and Blood Pressure Trial.png', method: 'Pragmatic randomized crossover trial; 154 analyzed participants',
+    image: 'HEPA Filtration and Blood Pressure Study (1).png', method: 'Pragmatic randomized crossover trial; 154 analyzed participants',
     finding: 'In participants with baseline systolic blood pressure of at least 120 mm Hg, the reported HEPA-versus-sham systolic contrast favored HEPA by 3.0 mm Hg (p = .04).',
     boundary: 'This subgroup result is not a significant benefit for every participant; no significant diastolic benefit was reported. Confidence intervals and model details remain under review.',
     question: 'Can filter operation, measured particle change and measured blood pressure each be audited as distinct endpoints?',
     narration: 'Lesson nine is a clinical trial, and its interpretation needs special care. In a randomized crossover study of portable HEPA versus sham filtration, one hundred fifty-four participants were analyzed. The reported subgroup with elevated baseline systolic pressure showed a three millimeter of mercury between-condition difference favoring HEPA. That does not mean the entire study population experienced a statistically significant blood-pressure benefit. The distinction between exposure, treatment adherence and clinical response must remain visible. A proposed TA-14 record could track those domains separately, but this trial did not test TA-14.',
-    caution: 'The image includes unverified absolute blood-pressure chart values (approximately 133.2 and 130.2 mm Hg). These must not be presented as observed group means. Verify every embedded label against the source, including HEPA-versus-sham control, subgroup definition, 3.0 mm Hg contrast, citation and uncertainty.'
+    caution: 'Do not interpret illustrative blood-pressure monitor or chart values as observed study measurements. Verify every embedded label against the source, including HEPA-versus-sham control, subgroup definition, 3.0 mm Hg contrast, citation and uncertainty.'
   },
   {
     title: 'Effect of HEPA filtration air purifiers on cognitive function from a secondary outcome analysis of a pragmatic randomized crossover trial',
     year: '2026', journal: 'Scientific Reports', doi: '10.1038/s41598-026-48063-8',
-    image: 'HEPA Filtration and Cognitive Function.png', method: 'Secondary cognitive outcome analysis; 119 participants',
+    image: 'HEPA Filtration and Cognitive Function (1).png', method: 'Secondary cognitive outcome analysis; 119 participants',
     finding: 'No statistically significant overall cognitive effect; an age-related subgroup signal was reported for Trail Making Test B among participants aged 40 or older.',
     boundary: 'A secondary subgroup pattern is not a general cognitive benefit; multiplicity, precision and prespecification require review.',
     question: 'Can an evidence record display the overall null comparison alongside the exploratory subgroup finding without favoring only the positive result?',
@@ -111,7 +111,7 @@ const studies = [
   {
     title: 'Pro-inflammatory cytokines moderated by visceral adiposity from a pragmatic randomized crossover trial of portable HEPA air purifiers',
     year: '2026 online / 2027 volume', journal: 'American Journal of Preventive Cardiology', doi: '10.1016/j.ajpc.2026.101775',
-    image: 'HEPA Filtration Study_ Inflammatory Marker Findings.png', method: 'Secondary biomarker analysis; 116 participants',
+    image: 'Exhibit 11_ HEPA Filtration Study Results.png', method: 'Secondary biomarker analysis; 116 participants',
     finding: 'No overall IL-1β effect was reported; a high-visceral-adiposity subgroup of 12 participants showed a reported IL-1β reduction.',
     boundary: 'This is not evidence that visceral fat was reduced. A small subgroup cannot justify generalized anti-inflammatory claims; precision and multiplicity require checking.',
     question: 'How can an exploratory biomarker signal be presented without converting it into a clinical treatment claim?',
@@ -121,7 +121,7 @@ const studies = [
   {
     title: 'Proposed TA-14 evidence-to-action boundary',
     year: 'Research proposal', journal: 'TA-14 Authority Governance Institution · not a paper by Dr. Brugge', doi: '',
-    image: 'From Research Evidence to Justified Action.png', method: 'Prospective governance framework, not validated by these eleven publications',
+    image: 'TA-14 Evidence-to-Action Governance Proposal.png', method: 'Prospective governance framework, not validated by these eleven publications',
     finding: 'Proposes traceable baseline evidence, applicable authority, established standing, bounded ALLOW / HOLD / DENY / ESCALATE decisions, and independent post-action verification.',
     boundary: 'No Brugge publication in this examination studied, tested, approved or validated TA-14. The proposal must be tested separately.',
     question: 'Would a prospectively registered comparison show more complete, reproducible and contestable intervention records than ordinary documentation?',
@@ -139,11 +139,11 @@ export default function BruggeIndependentExamination(){
       <div className="be-kicker">TA-14 AUTHORITY GOVERNANCE INSTITUTION · INDEPENDENT EDUCATIONAL EXAMINATION</div>
       <h1>From air-pollution research<br/><em>to accountable action.</em></h1>
       <p>Eleven distinct publications associated with Dr. Douglas Brugge, followed by a separate TA-14 research proposal. Twelve visual lessons, source-specific interpretation boundaries, and individual Samantha narrations.</p>
-      <div className="be-actions"><a href="#lessons">EXPLORE ALL 12 LESSONS ↓</a><a href={documentPdf} target="_blank" rel="noopener noreferrer">OPEN SCIENTIFIC REVIEW PDF ↗</a></div>
+      <figure className="be-figure"><img src={'/'+encodeURIComponent('Golden-Hour Boston Urban Research Cover.png')} alt="Conceptual Boston urban research landscape"/></figure><div className="be-actions"><a href="#lessons">EXPLORE ALL 12 LESSONS ↓</a><a href={documentPdf} target="_blank" rel="noopener noreferrer">OPEN SCIENTIFIC REVIEW PDF ↗</a></div>
     </header>
     <section className="be-alert" aria-label="Scientific release notice">
       <strong>SCIENTIFIC REVIEW HOLD — NOT APPROVED FOR PUBLIC RELEASE</strong>
-      <p>The uploaded artwork contains known citation and scientific-description errors. The accompanying source descriptions identify review-stage corrections, but do not make the illustrations scientifically accurate. Do not use or redistribute the images as verified scientific evidence; embedded labels must not be relied upon. The accompanying PDF is also a review draft. Independent verification of source metadata, methods, estimates and authorship remains open.</p>
+      <p>Replacement artwork has been prepared to address earlier citation and scientific-description errors. Its embedded labels and scientific claims remain subject to verification. Do not use or redistribute the images as verified scientific evidence; embedded labels must not be relied upon. The accompanying PDF is also a review draft. Independent verification of source metadata, methods, estimates and authorship remains open.</p>
       <p>No study cited here tested TA-14. No authorship, partnership, endorsement, approval or peer review by Dr. Brugge or collaborators is implied. This is not a systematic review or an independent statistical replication.</p>
     </section>
     <section className="be-guide"><h2>Read each exhibit in four steps</h2><div className="be-guide-grid"><div><b>01 · SOURCE</b><p>Identify the actual study and its method.</p></div><div><b>02 · CONTRIBUTION</b><p>State what the evidence supports.</p></div><div><b>03 · BOUNDARY</b><p>Do not promote association, opinions or subgroups into unsupported proof.</p></div><div><b>04 · SEPARATE QUESTION</b><p>Ask what a future governed intervention would need to establish.</p></div></div></section>
