@@ -195,7 +195,7 @@ export default function AiGovernancePage() {
                 href={item.href}
                 className="group min-h-[300px] rounded-3xl border border-white/10 bg-white/[0.035] p-8 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/60 hover:bg-cyan-300/[0.05]"
               >
-                <img className="ag-art" loading="lazy" alt="" src={"/"+encodeURIComponent(["The Architecture of Governance.png","Execution Boundary_ TA-14 Governance Atlas.png","Structured AI Governance Workflow.png","Evidence Provenance and IAQ Continuity.png"][index])}/><div className="flex items-start justify-between gap-5">
+                <img className="ag-art" loading="lazy" alt="" src={"/"+encodeURIComponent(["AI Governance Library Atrium.png","TA-14 AI Governance Playground.png","Goberned Route Builder Command Center.png","My Governed Routes Archive.png"][index])}/><div className="flex items-start justify-between gap-5">
                   <span className="text-xs font-black uppercase tracking-[0.28em] text-cyan-300">
                     {String(index + 1).padStart(2, "0")}
                   </span>
