@@ -1,11 +1,11 @@
 const worlds = [
   {href:'/worlds/authoritygate',icon:'⚖',name:'AuthorityGate™',description:'Execution & Enforcement'},
-  {href:'/showrooms/fully-governed-autonomy-institute',icon:'◎',name:'Fully Governed Autonomy',description:'Capability to Permission'},
-  {href:'/ai-governance',icon:'◇',name:'AI Governance',description:'Governed Interoperability'},
-  {href:'/built-environment',icon:'▥',name:'Intelligent Buildings',description:'Governed Automation'},
-  {href:'/showrooms/environmental-atmospheric',icon:'♧',name:'Environmental & Atmospheric',description:'Measurement to Intervention'},
-  {href:'/academy/hvac',icon:'⚙',name:'TA-14 Academy HVAC',description:'Evidence & Commissioning'},
-  {href:'/global-institutional-engagement',icon:'◉',name:'Global Engagement',description:'Standards & Partnerships'}
+  {href:'/worlds/fully-governed-autonomy',icon:'◎',name:'Fully Governed Autonomy',description:'Capability to Permission'},
+  {href:'/worlds/ai-governance',icon:'◇',name:'AI Governance',description:'Governed Interoperability'},
+  {href:'/worlds/intelligent-buildings',icon:'▥',name:'Intelligent Buildings',description:'Governed Automation'},
+  {href:'/worlds/environmental-atmospheric',icon:'♧',name:'Environmental & Atmospheric',description:'Measurement to Intervention'},
+  {href:'/worlds/academy-hvac',icon:'⚙',name:'TA-14 Academy HVAC',description:'Evidence & Commissioning'},
+  {href:'/worlds/global-engagement',icon:'◉',name:'Global Engagement',description:'Standards & Partnerships'}
 ];
 
 export default function HomePage() {

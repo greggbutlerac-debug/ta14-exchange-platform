@@ -1,0 +1,3 @@
+import WorldLobby from '../WorldLobby';
+export const metadata={title:"AI Governance & Interoperability | TA-14 Exchange"};
+export default function Page(){return <WorldLobby title={"AI Governance & Interoperability"} image={"AI Governance Interoperability Hub.png"} links={[["AI governance exchange","/ai-governance"],["Architecture library","/ai-governance/library"],["Runtime execution lab","/ai-governance/playground/runtime-execution"],["New execution route","/ai-governance/playground/runtime-execution/new"],["Governed interoperability","/habits-ta14-interoperability"],["Preserved records","/ai-governance/playground/runtime-execution/preserved"]]} side="bottom"/>}
