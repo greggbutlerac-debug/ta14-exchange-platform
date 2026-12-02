@@ -211,7 +211,7 @@ export default function RouteLibraryPage() {
   }
 
   return (
-    <main className="page">
+    <main className="page"><figure style={{margin:"0 auto 24px",width:"min(100%,1280px)",padding:"12px",boxSizing:"border-box"}}><img src="/Evidence%20Provenance%20and%20IAQ%20Continuity.png" alt="TA-14 conceptual governance illustration" style={{display:"block",width:"100%",height:"auto",maxHeight:"460px",objectFit:"contain",background:"#081c2b",border:"1px solid #c8a565",borderRadius:"16px",boxShadow:"0 8px 24px #0005"}}/></figure>
       <header className="topbar">
         <div>
           <p className="eyebrow">

@@ -10,29 +10,29 @@ const primaryEntrances = [
   {
     title: "Architecture Library",
     description:
-      "Explore every registered AI governance architecture, including runtime execution, model evaluation, data provenance, agent tools, human oversight, policy controls, risk, decision, compliance, security, and outcome assurance.",
-    href: "/ai-governance/library",
+      "Explore laws, standards, frameworks, governance disciplines, policies, testing and assurance in the institutional library.",
+    href: "/workspace/ai-governance/library",
     label: "Open library",
   },
   {
-    title: "Runtime Execution Playground",
+    title: "Governance Playground",
     description:
       "Test a governance route against evidence, authority, scope, controls, dependencies, intervention, execution, outcome, and replay requirements.",
-    href: "/ai-governance/playground/runtime-execution",
+    href: "/workspace/ai-governance/playground",
     label: "Enter playground",
   },
   {
     title: "Build a Route",
     description:
-      "Create a bounded runtime execution route before execution and preserve the exact claim, evidence, authority, controls, determinations, and conditions.",
-    href: "/ai-governance/playground/runtime-execution/new",
+      "Create a bounded governance route before execution and preserve the exact claim, evidence, authority, controls, determinations, and conditions.",
+    href: "/workspace/routes/new",
     label: "Build a route",
   },
   {
-    title: "Preserved Runtime Routes",
+    title: "My Governed Routes",
     description:
-      "Inspect preserved runtime execution routes and their recorded determinations.",
-    href: "/ai-governance/playground/runtime-execution/preserved",
+      "Access your saved governed routes, reopen them in the builder, and manage preserved route records.",
+    href: "/workspace/routes",
     label: "View my routes",
   },
 ];
@@ -161,14 +161,14 @@ export default function AiGovernancePage() {
 
           <div className="mt-10 flex flex-wrap gap-4">
             <Link
-              href="/ai-governance/library"
+              href="/workspace/ai-governance/library"
               className="rounded-full border border-cyan-300 bg-cyan-300 px-7 py-3.5 text-sm font-black uppercase tracking-[0.18em] text-black transition hover:bg-white"
             >
               Open Architecture Library
             </Link>
 
             <Link
-              href="/ai-governance/playground/runtime-execution"
+              href="/workspace/ai-governance/playground"
               className="rounded-full border border-white/20 px-7 py-3.5 text-sm font-black uppercase tracking-[0.18em] text-white transition hover:border-cyan-300 hover:text-cyan-300"
             >
               Enter Playground
@@ -234,7 +234,7 @@ export default function AiGovernancePage() {
             </div>
 
             <Link
-              href="/ai-governance/library"
+              href="/workspace/ai-governance/library"
               className="text-sm font-black uppercase tracking-[0.18em] text-white/65 transition hover:text-cyan-300"
             >
               View every architecture →
@@ -304,7 +304,7 @@ export default function AiGovernancePage() {
               </h2>
 
               <Link
-                href="/ai-governance/playground/runtime-execution/new"
+                href="/workspace/routes/new"
                 className="mt-8 inline-flex rounded-full border border-white/15 px-6 py-3 text-xs font-black uppercase tracking-[0.2em] transition hover:border-cyan-300 hover:bg-cyan-300 hover:text-black"
               >
                 Build a governed route

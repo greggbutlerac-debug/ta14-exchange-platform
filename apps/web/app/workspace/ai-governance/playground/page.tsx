@@ -20,7 +20,7 @@ const lanes = [
 
 export default function AIGovernancePage() {
   return (
-    <main className="aiPage">
+    <main className="aiPage"><figure style={{margin:"0 auto 24px",width:"min(100%,1280px)",padding:"12px",boxSizing:"border-box"}}><img src="/Execution%20Boundary_%20TA-14%20Governance%20Atlas.png" alt="TA-14 conceptual governance illustration" style={{display:"block",width:"100%",height:"auto",maxHeight:"460px",objectFit:"contain",background:"#081c2b",border:"1px solid #c8a565",borderRadius:"16px",boxShadow:"0 8px 24px #0005"}}/></figure>
       <section className="shell">
         <div className="topbar">
           <Link href="/" className="button quiet">← Return to Exchange</Link>

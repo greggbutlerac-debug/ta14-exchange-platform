@@ -118,7 +118,7 @@ const chain = ["Learn", "Determine", "Map", "Build", "Test", "Preserve", "Review
 
 export default function GovernanceLibraryPage() {
   return (
-    <main>
+    <main><figure style={{margin:"0 auto 24px",width:"min(100%,1280px)",padding:"12px",boxSizing:"border-box"}}><img src="/The%20Architecture%20of%20Governance.png" alt="TA-14 conceptual governance illustration" style={{display:"block",width:"100%",height:"auto",maxHeight:"460px",objectFit:"contain",background:"#081c2b",border:"1px solid #c8a565",borderRadius:"16px",boxShadow:"0 8px 24px #0005"}}/></figure>
       <div className="stars starsOne" />
       <div className="stars starsTwo" />
       <div className="orb orbOne" />
