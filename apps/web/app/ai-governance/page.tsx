@@ -15,24 +15,24 @@ const primaryEntrances = [
     label: "Open library",
   },
   {
-    title: "Governance Playground",
+    title: "Runtime Execution Playground",
     description:
       "Test a governance route against evidence, authority, scope, controls, dependencies, intervention, execution, outcome, and replay requirements.",
-    href: "/ai-governance/playground",
+    href: "/ai-governance/playground/runtime-execution",
     label: "Enter playground",
   },
   {
     title: "Build a Route",
     description:
-      "Create a bounded governance route before execution and preserve the exact claim, evidence, authority, controls, determinations, and conditions.",
-    href: "/ai-governance/build-a-route",
+      "Create a bounded runtime execution route before execution and preserve the exact claim, evidence, authority, controls, determinations, and conditions.",
+    href: "/ai-governance/playground/runtime-execution/new",
     label: "Build a route",
   },
   {
-    title: "My AI Routes",
+    title: "Preserved Runtime Routes",
     description:
-      "Return to saved governance routes, preserved runs, replay packages, determinations, and continuing-validity records.",
-    href: "/ai-governance/my-routes",
+      "Inspect preserved runtime execution routes and their recorded determinations.",
+    href: "/ai-governance/playground/runtime-execution/preserved",
     label: "View my routes",
   },
 ];
@@ -104,20 +104,47 @@ const exchangeEntrances = [
 ];
 
 function laneHref(laneId: string): string {
-  return `/ai-governance/playground?lane=${encodeURIComponent(laneId)}`;
+  return laneId === "runtime-execution" ? "/ai-governance/playground/runtime-execution" : "/ai-governance/library";
 }
 
 export default function AiGovernancePage() {
   return (
-    <main className="min-h-screen bg-[#05070b] text-white">
-      <section className="relative overflow-hidden border-b border-white/10 px-6 py-20 sm:px-10 lg:px-16 lg:py-28">
+    <main className="ag-exchange min-h-screen">
+<style>{`
+.ag-exchange{background:radial-gradient(ellipse at top,#173d53,#081c2b 45%,#061320);color:#edf4f8;font-family:system-ui,sans-serif}
+.ag-exchange *{box-sizing:border-box}
+.ag-exchange section{padding:clamp(28px,4vw,64px) clamp(18px,5vw,80px);border-bottom:1px solid #b99a5f35}
+.ag-exchange section>div:not(.pointer-events-none){max-width:1280px;margin:auto}
+.ag-exchange h1{font-size:clamp(38px,6vw,86px);line-height:1.04;letter-spacing:-.045em;margin:14px 0;color:#fff3d6;text-transform:none}
+.ag-exchange h1 span{display:block;color:#e9c77f}
+.ag-exchange h2{font-size:clamp(25px,3vw,42px);line-height:1.15;margin:12px 0 20px;color:#ffe6b2;text-transform:none;letter-spacing:-.025em}
+.ag-exchange h3{font-size:clamp(18px,2vw,25px);line-height:1.2;margin:12px 0;color:#fff0d2;text-transform:none}
+.ag-exchange p{line-height:1.65;color:#d6e5ee}
+.ag-exchange p[class*="tracking-"]{color:#e8c782;font-size:12px;font-weight:700;letter-spacing:.12em}
+.ag-exchange .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.ag-exchange .grid>a,.ag-exchange .grid>div{display:block;min-height:0;padding:24px;border:1px solid #bfa26988;border-radius:16px;background:linear-gradient(150deg,#24485d,#102b3e 60%,#0a2031);box-shadow:inset 0 1px 0 #ffffff25,0 6px 20px #0004;text-decoration:none;color:#f5e4bd;transition:transform .2s,box-shadow .2s}
+.ag-exchange .grid>a:hover{transform:translateY(-3px);box-shadow:0 0 22px #e8bd6840;border-color:#f3d18c}
+.ag-exchange a:not(.grid>a){color:#ffe3a6}
+.ag-exchange a[class*="rounded-full"],.ag-exchange .ag-back{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;min-height:46px;border:1px solid #e8bd68;border-radius:10px;background:linear-gradient(145deg,#42677c,#143247);color:#fff1d1;font-size:13px;font-weight:750;text-decoration:none;letter-spacing:.04em;box-shadow:inset 0 1px 0 #ffffff55,0 4px 12px #0005}
+.ag-exchange a:focus-visible{outline:2px solid #ffe6aa;outline-offset:4px}
+.ag-exchange .ag-hero{position:relative;isolation:isolate;min-height:420px;display:flex;align-items:center;background:linear-gradient(90deg,#061320f5 0%,#061320cc 45%,#06132022 100%),url('/AI%20Governance%20Interoperability%20Hub.png') center/cover no-repeat}
+.ag-exchange .ag-hero>div{width:100%}
+.ag-exchange .ag-hero .pointer-events-none{display:none}
+.ag-exchange .ag-hero p{max-width:680px}
+.ag-exchange .ag-hero .flex,.ag-exchange .flex.flex-wrap{display:flex;flex-wrap:wrap;gap:12px}
+.ag-exchange .ag-hero a[class*="bg-cyan"]{background:linear-gradient(145deg,#ffe6a9,#c39b50);color:#102536}
+.ag-exchange .ag-art{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid #c6a96b66;margin-bottom:14px;display:block}
+@media(max-width:650px){.ag-exchange .ag-hero{min-height:0;background:linear-gradient(90deg,#061320e8,#06132099),url('/AI%20Governance%20Interoperability%20Hub.png') center/cover}.ag-exchange .grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ag-exchange *{transition:none!important}}
+`}</style>
+      <section className="ag-hero relative overflow-hidden border-b border-white/10 px-6 py-20 sm:px-10 lg:px-16 lg:py-28">
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/2 top-[-22rem] h-[44rem] w-[44rem] -translate-x-1/2 rounded-full bg-cyan-300/10 blur-3xl" />
           <div className="absolute right-[-14rem] top-32 h-[32rem] w-[32rem] rounded-full bg-blue-500/10 blur-3xl" />
         </div>
 
         <div className="relative mx-auto max-w-7xl">
-          <p className="mb-6 text-xs font-semibold uppercase tracking-[0.36em] text-cyan-300">
+          <Link href="/worlds/ai-governance" className="ag-back">← AI Governance lobby</Link><p className="mb-6 text-xs font-semibold uppercase tracking-[0.36em] text-cyan-300">
             TA-14 AI Governance Exchange
           </p>
 
@@ -141,7 +168,7 @@ export default function AiGovernancePage() {
             </Link>
 
             <Link
-              href="/ai-governance/playground"
+              href="/ai-governance/playground/runtime-execution"
               className="rounded-full border border-white/20 px-7 py-3.5 text-sm font-black uppercase tracking-[0.18em] text-white transition hover:border-cyan-300 hover:text-cyan-300"
             >
               Enter Playground
@@ -168,7 +195,7 @@ export default function AiGovernancePage() {
                 href={item.href}
                 className="group min-h-[300px] rounded-3xl border border-white/10 bg-white/[0.035] p-8 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/60 hover:bg-cyan-300/[0.05]"
               >
-                <div className="flex items-start justify-between gap-5">
+                <img className="ag-art" loading="lazy" alt="" src={"/"+encodeURIComponent(["The Architecture of Governance.png","Execution Boundary_ TA-14 Governance Atlas.png","Structured AI Governance Workflow.png","Evidence Provenance and IAQ Continuity.png"][index])}/><div className="flex items-start justify-between gap-5">
                   <span className="text-xs font-black uppercase tracking-[0.28em] text-cyan-300">
                     {String(index + 1).padStart(2, "0")}
                   </span>
@@ -236,7 +263,7 @@ export default function AiGovernancePage() {
 
                 <p className="mt-4 text-sm leading-6 text-white/58">
                   {architecture.description}
-                </p>
+                </p><p>{architecture.laneId === "runtime-execution" ? "Enter runtime laboratory →" : "Explore architecture library →"}</p>
               </Link>
             ))}
           </div>
@@ -277,7 +304,7 @@ export default function AiGovernancePage() {
               </h2>
 
               <Link
-                href="/ai-governance/build-a-route"
+                href="/ai-governance/playground/runtime-execution/new"
                 className="mt-8 inline-flex rounded-full border border-white/15 px-6 py-3 text-xs font-black uppercase tracking-[0.2em] transition hover:border-cyan-300 hover:bg-cyan-300 hover:text-black"
               >
                 Build a governed route
