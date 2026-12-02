@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import './executionproof.css';
+import Samantha, { TeachingTransition } from './Samantha';
+const narration = [["Welcome to ExecutionProof. This editorial examination introduces the distinction between a proposed action and permission to proceed. The artwork is conceptual, and the research results are author reported. Independent reproduction is outside this edition.","We have established the purpose and limits of this examination. A proposed action and permission to execute are distinct.","Next, we examine Proof Before Power and the separation between a request, authorization and downstream invocation."],["Proof Before Power describes pre-execution authorization. A technically valid request is not necessarily permitted. The payment example is hypothetical. Allow, hold and deny describe the documented educational vocabulary, not a live authorization.","We learned that a request, authorization decision and downstream invocation are distinct events.","Next, we examine signed ProofRecords and their correspondence with separate Agent Action Receipts."],["ExecutionProof and ProofRecord describe signed authorization evidence and cross-record verification. Authenticity, correspondence and conformance are separate questions. The illustrated signature is decorative, and the demonstration key is not a production trust anchor. Neither verification mode was rerun for this edition.","We learned that a cryptographic match alone does not establish legitimate real-world authority or an observed effect.","Next, we examine the author-reported experimental results, including failures and corrected retests."],["The selected ARK experiments preserve negative results as well as corrected retests. ARK 445 failed and 445 b passed. ARK 448 reports gate stop. ARK 455 failed and 455 b passed. These are author-reported verdicts, not independently reproduced results. No aggregate pass rate is claimed.","We learned why failures and corrected retests must remain visible, and why reported results differ from independent verification.","Next, we examine open research questions about current authority, enforcement, outcomes and recovery."],["The future of governed execution raises four distinct questions: current authority, effective refusal at the protected endpoint, independent observation of outcomes, and separate authorization of recovery. The artwork is aspirational and does not establish production assurance.","We learned that permission, invocation, consequence and recovery require distinct examination.","Next, review the technical reference, attribution and approval conditions. The educational challenge that follows is hypothetical and does not issue real-world authorization."]];
 
 export const metadata: Metadata = {
   title: 'ExecutionProof™ — Private Editorial Review | TA-14 Exchange',
@@ -81,6 +83,8 @@ export default function ExecutionProofReview() {
           <img src={file('ExecutionProof_ Portal of Authority.png')} alt="Conceptual ExecutionProof authorization gateway separating proposed action from permission to proceed" />
           <figcaption>Editorial concept artwork, not an implementation schematic.</figcaption>
         </figure>
+        <Samantha label="Introduction" text={narration[0][0]} />
+        <TeachingTransition learned={narration[0][1]} next={narration[0][2]} />
       </div>
     </header>
 
@@ -95,13 +99,14 @@ export default function ExecutionProofReview() {
 
     <section className="epShell epExhibits" id="exhibits" aria-label="Four illustrated exhibits">
       <div className="epSectionIntro"><p className="epEyebrow">FOUR ILLUSTRATED EXHIBITS</p><h2>Permission, proof and the boundaries of what is known.</h2></div>
-      {exhibits.map(exhibit => <article className="epExhibit" id={'exhibit-' + exhibit.number} key={exhibit.number}>
+      {exhibits.map((exhibit, index) => <article className="epExhibit" id={'exhibit-' + exhibit.number} key={exhibit.number}>
         <div className="epExhibitHeader">
           <p className="epEyebrow">EXHIBIT {exhibit.number} / 04 · {exhibit.label}</p>
           <h3>{exhibit.title}</h3>
           <p>{exhibit.introduction}</p>
         </div>
         <figure><img src={file(exhibit.art)} alt={exhibit.title + ': conceptual educational illustration'} loading="lazy" /><figcaption>{exhibit.context}</figcaption></figure>
+        <Samantha label={exhibit.title} text={narration[index+1][0]} />
 
         {exhibit.number === '01' && <div className="epDetail">
           <h4>Architectural distinction</h4>
@@ -126,6 +131,7 @@ export default function ExecutionProofReview() {
           <div className="epQuestions">{boundaries.map(([title,question])=><div key={title}><b>{title}</b><p>{question}</p></div>)}</div>
           <p>The assessed documentation does not demonstrate universal production enforcement or independent outcome verification. These are research boundaries, not findings of a defect.</p>
         </div>}
+        <TeachingTransition learned={narration[index+1][1]} next={narration[index+1][2]} />
       </article>)}
     </section>
 
