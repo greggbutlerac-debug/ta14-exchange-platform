@@ -1,63 +1,28 @@
 import Link from 'next/link';
-import './authoritygate-world.css';
 
-const scenes = [
-  {
-    image: '/Golden%20Futuristic%20Waterfall%20Metropolis.png',
-    alt: 'Golden Citadel of Authority rising above rivers, bridges and cascading waterfalls',
-    name: 'THE CITADEL',
-    title: 'Capability is not permission.',
-    description: 'Enter the world where consequential action must establish its right to occur.',
-  },
-  {
-    image: '/Futuristic%20Earth%20Observation%20Plaza.png',
-    alt: 'Futuristic global observation plaza beside a river, waterfall and engineering facilities',
-    name: 'THE OBSERVATORY',
-    title: 'Evidence. Authority. Standing.',
-    description: 'Every attempted consequence meets a live boundary: ALLOW, HOLD, DENY or ESCALATE.',
-  },
-  {
-    image: '/Futuristic%20Eco-City%20Waterfall%20Sanctuary.png',
-    alt: 'The living foundation of a futuristic eco-city with clean infrastructure and natural landscapes',
-    name: 'THE FOUNDATION',
-    title: 'Governance continues after execution.',
-    description: 'The observable outcome, adverse effects and changed conditions become the next record.',
-  },
+const destinations = [
+ {id:'citadel',name:'THE CITADEL',title:'TA-14 AuthorityGate™',image:'/Golden%20Futuristic%20Waterfall%20Metropolis.png',description:'The authority between decision and consequence. Standalone execution-governance software designed to enforce the right to act at a protected execution boundary.',details:'Admissible Evidence · Applicable Authority · Established Standing. Execution-time verification, cryptographic authorization, action binding, revocation and governed halt.',links:[['Execution boundary architecture','/execution-authority-boundary-architecture'],['Protected execution infrastructure','/execution-authority-infrastructure']]},
+ {id:'laboratory',name:'THE LABORATORY',title:'Challenge the right to execute.',image:'/Futuristic%20Earth%20Observation%20Plaza.png',description:'The Governance Qualification Laboratory examines whether governance capabilities are actually enforced. AuthorityGate enforces; the laboratory examines.',details:'Explore ALLOW, HOLD, DENY and ESCALATE, replay, bypass, revocation and interrupted execution. Educational demonstrations are not product qualification. Corrective laboratory acceptance is pending.',links:[['Governance exploration','/ai-governance'],['Execution map','/execution-map']]},
+ {id:'vault',name:'THE VAULT',title:'Evidence before claims.',image:'/Futuristic%20Eco-City%20Waterfall%20Sanctuary.png',description:'Technical architecture, cryptographic commitments, key custody, governed continuity and qualification evidence.',details:'Execution acknowledgement is not independent outcome verification. Qualification records must identify the tested release, operating conditions and residual limitations. Corrective release evidence remains under review.',links:[['Technical artifacts','/artifacts'],['Governed continuity','/showrooms/governed-continuity'],['Governance commissioning','/showrooms/governance-commissioning']]},
+ {id:'exchange',name:'THE EXCHANGE',title:'Integrate AuthorityGate.',image:'/Golden%20Futuristic%20Waterfall%20Metropolis.png',description:'Intelligence proposes. AuthorityGate governs. The destination executes. Independent evidence establishes what actually happened.',details:'Explore supervised integration through documented APIs, command-line interfaces and containerized deployment. Customer-specific security, physical equipment qualification and bypass prevention require verification. Unrestricted production readiness is not represented.',links:[['Governed interoperability','/habits-ta14-interoperability'],['Institutional engagement','/global-institutional-engagement']]}
 ];
 
-const rooms = [["Software Introduction","What AuthorityGate enforces","A proposed action is not permission. AuthorityGate is designed to enforce an independent execution boundary before a consequence-bearing command is released.","/execution-authority-boundary-architecture"],["Architecture Chamber","Protected execution","Separate the proposing system, authority determination and destination enforcement. Examine evidence, authority and standing at the boundary.","/execution-authority-infrastructure"],["Demonstration Laboratory","Explore decision dispositions","Explore ALLOW, HOLD, DENY and ESCALATE through the existing governance playground. Educational simulation is not a live software qualification.","/ai-governance/playground"],["Adversarial Laboratory","Challenge the boundary","Examine revocation, replay, bypass and stale authority as qualification scenarios. A successful normal-path demonstration alone is insufficient.","/execution-authority-boundary-architecture"],["Qualification Laboratory","Evidence before claims","Qualification requires attributable test records, explicit operating conditions and documented residual limitations. Product-specific results will be added after source review.","/execution-authority-boundary-architecture"],["Cryptographic Security Vault","Protect the commitment","Examine signing identity, key custody, single-use authorization and commitment verification as security requirements.","/execution-authority-boundary-architecture"],["Governed Continuity","After execution","Execution does not end governance. Changed conditions, outcomes and compensating actions require their own justification.","/showrooms/governed-continuity"],["Integration Center","Governed interoperability","Examine the boundary between source systems, adapters and consequence-bearing destinations. Integration does not itself establish authority.","/habits-ta14-interoperability"],["Technical Library","Architecture and artifacts","Explore the institutional artifact collection and technical architecture records.","/artifacts"],["Commercial Engagement","Assess authority exposure","Identify consequential actions, existing controls and the evidence needed to establish an enforceable boundary.","/global-institutional-engagement"]];
-
 export default function AuthorityGateWorld() {
-  return (
-    <main className="ag-world" aria-label="TA-14 AuthorityGate world">
-      <nav className="ag-world__nav" aria-label="World navigation">
-        <Link href="/" aria-label="Return to the TA-14 front door">← TA-14</Link>
-        <span>WORLD 01 / AUTHORITYGATE™</span>
-        <Link href="/execution-authority-boundary-architecture">TECHNICAL SHOWROOM ↗</Link>
-      </nav>
-      <div className="ag-world__landscape">
-        {scenes.map((scene, index) => (
-          <section className={"ag-world__scene ag-world__scene--" + (index + 1)} key={scene.name} aria-label={scene.name}>
-            <img src={scene.image} alt={scene.alt} loading={index === 0 ? 'eager' : 'lazy'} />
-            <div className="ag-world__message">
-              <p>{String(index + 1).padStart(2,'0')} / {scene.name}</p>
-              <h1>{scene.title}</h1>
-              <span>{scene.description}</span>
-              {index === 2 && <Link className="ag-world__entrance" href="#authoritygate-rooms">ENTER THE AUTHORITYGATE EXHIBITION →</Link>}
-            </div>
-          </section>
-        ))}
-      </div>
-      <section id="authoritygate-rooms" aria-labelledby="rooms-title" style={{position:'relative',background:'#061321',color:'#f5e5bb',padding:'clamp(24px,5vw,80px)',scrollMarginTop:80}}>
-        <p style={{letterSpacing:3}}>WORLD 01 / SOFTWARE EXHIBITION</p>
-        <h2 id="rooms-title" style={{fontFamily:'Georgia,serif',fontSize:'clamp(32px,5vw,64px)'}}>The Citadel of Authority</h2>
-        <p>Ten chambers of architecture, software, qualification and integration.</p>
-        <nav aria-label="Exhibition rooms" style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,240px),1fr))',gap:16,margin:'32px 0'}}>
-          {rooms.map(([name,subtitle],i)=><a key={name} href={'#room-'+(i+1)} style={{display:'block',padding:24,border:'1px solid #b89a57',borderRadius:12,background:'linear-gradient(145deg,#193447,#071321)',color:'#ffe4a0',textDecoration:'none'}}><small>ROOM {String(i+1).padStart(2,'0')}</small><h3>{name}</h3><p>{subtitle}</p><span>ENTER ROOM →</span></a>)}
-        </nav>
-        {rooms.map(([name,subtitle,description,href],i)=><article key={name} id={'room-'+(i+1)} style={{scrollMarginTop:90,padding:'32px 24px',margin:'24px 0',border:'1px solid #78663e',borderRadius:12,background:'#0d2232'}}><p>ROOM {String(i+1).padStart(2,'0')} / {subtitle}</p><h2>{name}</h2><p style={{maxWidth:760,lineHeight:1.7}}>{description}</p><Link href={href} style={{color:'#ffe4a0',textDecoration:'underline'}}>Explore related technical resources →</Link><p><a href="#authoritygate-rooms" style={{color:'#c6d7e5'}}>← Room directory</a></p></article>)}
-      </section>
-      <a className="ag-world__skip" href="/execution-authority-boundary-architecture">Skip to technical showroom →</a>
-    </main>
-  );
+ return <main aria-label="TA-14 AuthorityGate world" style={{background:'#07131c',color:'#fff0cb',position:'relative'}}>
+ <nav aria-label="World navigation" style={{position:'sticky',top:0,zIndex:30,display:'flex',flexWrap:'wrap',alignItems:'center',justifyContent:'center',gap:'12px 24px',padding:'16px',background:'#07131cf5',borderBottom:'1px solid #a98c49'}}>
+ <Link href="/" style={{color:'#ffe1a0'}}>← TA-14</Link>
+ {destinations.map(d=><a key={d.id} href={'#'+d.id} style={{color:'#ffe1a0',fontSize:12,letterSpacing:1}}>{d.name}</a>)}
+ </nav>
+ {destinations.map((d,i)=><section key={d.id} id={d.id} aria-labelledby={d.id+'-title'} style={{position:'relative',minHeight:'95svh',display:'flex',alignItems:'flex-end',isolation:'isolate',scrollMarginTop:100,overflow:'hidden'}}>
+ <img src={d.image} alt="" loading={i===0?'eager':'lazy'} style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',objectPosition:i===3?'center bottom':'center',zIndex:-2}}/>
+ <div aria-hidden="true" style={{position:'absolute',inset:0,background:'linear-gradient(180deg,rgba(7,19,28,.06) 15%,rgba(7,19,28,.25) 40%,rgba(7,19,28,.97) 100%)',zIndex:-1}}/>
+ <div style={{padding:'clamp(24px,6vw,96px)',maxWidth:1000}}>
+ <p style={{letterSpacing:3,fontSize:13}}>WORLD 01 · {String(i+1).padStart(2,'0')} / {d.name}</p>
+ {i===0?<h1 id={d.id+'-title'} style={{fontFamily:'Georgia,serif',fontSize:'clamp(36px,6vw,84px)',lineHeight:1.05}}>{d.title}</h1>:<h2 id={d.id+'-title'} style={{fontFamily:'Georgia,serif',fontSize:'clamp(36px,6vw,84px)',lineHeight:1.05}}>{d.title}</h2>}
+ <p style={{fontSize:'clamp(16px,2vw,22px)',lineHeight:1.6,maxWidth:760}}>{d.description}</p>
+ <p style={{lineHeight:1.7,maxWidth:760}}>{d.details}</p>
+ <div style={{display:'flex',flexWrap:'wrap',gap:12,marginTop:24}}>{d.links.map(([label,href])=><Link key={href} href={href} style={{border:'1px solid #e6c579',background:'#07131cbb',color:'#ffe6ad',padding:'14px 20px',textDecoration:'none'}}>{label} ↗</Link>)}</div>
+ {i<destinations.length-1&&<a href={'#'+destinations[i+1].id} style={{display:'inline-block',marginTop:32,color:'#ffe6ad',letterSpacing:2}}>CONTINUE TO {destinations[i+1].name} ↓</a>}
+ </div></section>)}
+ </main>;
 }
