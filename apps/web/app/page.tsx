@@ -33,6 +33,7 @@ export default function HomePage() {
       .ta14-front__overline{color:#ffe1a1;text-align:center;font-size:clamp(10px,1.1vw,14px);font-weight:700;letter-spacing:.18em;margin:0 0 12px;text-shadow:0 2px 8px #000}
       .ta14-front__doors{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,.7vw,12px);width:100%;max-width:1800px;margin:0 auto}
       .ta14-front__door{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:clamp(92px,13vh,144px);padding:12px 7px;background:linear-gradient(155deg,rgba(13,40,57,.94),rgba(2,13,26,.93));border:1px solid #e8bd68;border-radius:8px;box-shadow:0 0 12px rgba(244,180,69,.27);color:#fce7b8;text-align:center;text-decoration:none;backdrop-filter:blur(5px);transition:transform .2s,background .2s}
+      .ta14-front__door:nth-child(2){background:linear-gradient(180deg,rgba(2,13,26,.07) 5%,rgba(2,13,26,.68) 62%,rgba(2,13,26,.94) 100%),url('/Futuristic%20Governed%20Autonomy%20Architecture.png') center 47%/cover no-repeat;text-shadow:0 2px 7px #000;}
       .ta14-front__door:hover,.ta14-front__door:focus-visible{transform:translateY(-5px);background:#17364c;outline:2px solid #ffe4aa;outline-offset:2px}
       .ta14-front__door-icon{font-size:clamp(17px,2vw,27px);line-height:1}
       .ta14-front__door strong{font-size:clamp(11px,1.05vw,15px);line-height:1.2}
