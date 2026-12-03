@@ -76,7 +76,7 @@ const demonstrations = [
 export default function AIGovernanceDemonstrationsPage() {
   return (
     <>
-      <style>{`
+      <style>{`.ta14ImageEntrance{position:relative;width:100%;margin:24px auto 32px;overflow:hidden;border:1px solid rgba(125,212,245,.42);border-radius:18px;background:#05111d;box-shadow:0 14px 46px #0009}.ta14ImageEntrance img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}.ta14ImageActions{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:16px 20px;background:linear-gradient(135deg,#061927,#0b2335);border-top:1px solid #d9b86f5f}.ta14ImageActions a{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;min-height:46px;border:1px solid #d9b86f;border-radius:10px;color:#fff0ca;background:linear-gradient(145deg,#3e6b87,#0d263b);box-shadow:inset 0 1px #fff5,0 7px 17px #0008;text-decoration:none;font:800 13px system-ui,sans-serif;transition:transform .2s,filter .2s}.ta14ImageActions a:hover{filter:brightness(1.2);transform:translateY(-2px)}.ta14ImageActions a:focus-visible{outline:2px solid #fff;outline-offset:3px}@media(max-width:700px){.ta14ImageActions a{flex:1 1 100%}}
         :root {
           --demo-bg: #030712;
           --demo-panel: rgba(8, 17, 31, 0.84);
@@ -501,6 +501,7 @@ export default function AIGovernanceDemonstrationsPage() {
             </Link>
           </header>
 
+          <section className="ta14ImageEntrance" aria-label="TA-14 AI Governance Demonstrations Command Center"><img src="/TA-14%20AI%20Governance%20Command%20Center.png" alt="TA-14 AI Governance Demonstrations Command Center" /><nav className="ta14ImageActions" aria-label="Explore this room"><Link href="#demonstrations">Explore Demonstrations →</Link><Link href="/workspace/ai-governance">Open Governance Playground →</Link></nav></section>
           <section className="demo-hero">
             <div className="demo-kicker">AI Governance Demonstrations</div>
 
@@ -536,7 +537,7 @@ export default function AIGovernanceDemonstrationsPage() {
             </div>
           </section>
 
-          <section className="demo-section">
+          <section className="demo-section" id="demonstrations">
             <div className="demo-section-head">
               <div>
                 <div className="demo-eyebrow">Current demonstration library</div>
