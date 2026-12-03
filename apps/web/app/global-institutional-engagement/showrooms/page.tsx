@@ -29,7 +29,9 @@ const countries=[
 {code:'ME',flag:'🇲🇪',country:'MONTENEGRO',institution:'Environmental Protection Agency of Montenegro',status:'MINISTERIAL REFERRAL · TECHNICAL BOUNDARY IDENTIFIED',language:'MONTENEGRIN + ENGLISH',href:'/global-institutional-engagement/montenegro'},
 {code:'NO',flag:'🇳🇴',country:'KINGDOM OF NORWAY',institution:'Norwegian Environment Agency · Miljødirektoratet',status:'OFFICIAL WEB-FORM ROUTE REQUIRED',language:'NORWEGIAN + ENGLISH',href:'/global-institutional-engagement/norway'},
 {code:'SG',flag:'🇸🇬',country:'REPUBLIC OF SINGAPORE',institution:'National Environment Agency · Environment Health Institute',status:'SUBSTANTIVE NEA ENGAGEMENT',language:'ENGLISH',href:'/global-institutional-engagement/singapore'},
-{code:'FR',flag:'🇫🇷',country:'FRANCE',institution:'Bruno Tudal · TA-14 Ambassador · Environmental Health & IAQ',status:'NATIONAL AMBASSADOR SHOWROOM',language:'FRENCH + ENGLISH',href:'/global-institutional-engagement/france'}
+{code:'FR',flag:'🇫🇷',country:'FRANCE',institution:'Bruno Tudal · TA-14 Ambassador · Environmental Health & IAQ',status:'NATIONAL AMBASSADOR SHOWROOM',language:'FRENCH + ENGLISH',href:'/global-institutional-engagement/france'},
+{code:'IQ',flag:'🇮🇶',country:'REPUBLIC OF IRAQ',institution:'Ministry of Environment',status:'TECHNICAL MEETING SCHEDULED · 9 DEC 2026 · INDEPENDENT EDUCATIONAL SHOWROOM',language:'ARABIC + ENGLISH',href:'/showrooms/iraq-ministry-environment'},
+{code:'MW',flag:'🇲🇼',country:'REPUBLIC OF MALAWI',institution:'Independent TA-14 clean-air governance examination',status:'INDEPENDENT PRE-EXAMINATION · NO INSTITUTIONAL ENDORSEMENT',language:'ENGLISH',href:'/showrooms/malawi-clean-air-governance'}
 
 ];
 
