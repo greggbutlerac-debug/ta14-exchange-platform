@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Samantha from '../evidence-governed-hvac/Samantha';
-export const metadata: Metadata = { title: 'Sandy Clarity | Michigan | TA-14 Review', robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: 'Sandrea (Sandy) West | Michigan | TA-14 Review', robots: { index: false, follow: false } };
 const exhibits = [
   [
     "Stewardship Beyond the Founder.png",
-    "Meet Sandy Clarity",
+    "Meet Sandrea (Sandy) West",
     "Meet Sandy and distinguish her independent professional identity from the honorary ambassador role.",
-    "Sandy Clarity is the founder of The Infinite Knowledge Group. Her stated focus is succession readiness, founder dependency and operational continuity. The honorary ambassador relationship does not transfer authority to bind TA-14.",
+    "Sandrea (Sandy) West is the founder of The Infinite Knowledge Group. She describes her approach as Governed Enterprise Continuity (GEC): helping HVAC and plumbing owners move from profitable but founder-dependent operations toward transferable enterprises. The honorary ambassador relationship does not transfer authority to bind TA-14.",
     "Professional identity, institutional standing and authority are separate."
   ],
   [
@@ -20,7 +20,7 @@ const exhibits = [
     "The Infinite Knowledge Group Michigan Ambassador.png",
     "The Infinite Knowledge Group",
     "Understand the boundary between IKG and TA-14.",
-    "IKG remains an independent business. Its methods, intellectual property, services and client relationships remain its own. This introduction does not create a joint commercial offering.",
+    "IKG remains an independent business. Its stated approach emphasizes diagnosing founder dependency before prescribing changes to operations. Its methods, intellectual property, services and client relationships remain its own. This introduction does not create a joint commercial offering.",
     "Collaboration does not require surrendering intellectual property or professional independence."
   ],
   [
@@ -41,14 +41,14 @@ const exhibits = [
     "HVAC and Plumbing Exit Readiness Exhibit.png",
     "HVAC and Plumbing Exit Readiness",
     "Apply stewardship principles to technical service enterprises.",
-    "Equipment histories, documented service practices and clear responsibilities help successors understand how a service business functions. IKG addresses succession readiness for owners preparing for transition. No joint pilot, certification or demonstrated commercial outcome is claimed.",
+    "Pricing, dispatch, technical approvals and payroll can depend on a founder. Documented service practices, delegated responsibilities and accessible operational knowledge can help successors understand how a service business functions. IKG addresses succession readiness for owners preparing for transition. No joint pilot, certification or demonstrated commercial outcome is claimed.",
     "Technical service continuity depends on transferable operational knowledge and clear responsibilities."
   ],
   [
     "Michigan Ambassador_ Succession Readiness.png",
     "Independent Succession Readiness Services",
     "Distinguish independent assessment services from institutional governance.",
-    "IKG describes its assessment as intended to identify operational and succession-readiness gaps. It is not a formal valuation or tax opinion. IKG retains responsibility for its methods and clients; TA-14 does not sell or co-provide these services.",
+    "Sandy describes her independent 48-Hour Exit Readiness Diagnostic as a paid assessment using eleven questions and a one-page report intended to identify founder dependency and priorities for improvement. Delivery and service terms are provider-stated, not independently verified by TA-14. It is not a formal valuation or tax opinion. IKG retains responsibility for its methods and clients; TA-14 does not sell or co-provide these services.",
     "An independent assessment is not an institutional endorsement or a guarantee."
   ],
   [
@@ -60,4 +60,4 @@ const exhibits = [
   ]
 ];
 const panel = {padding:24,border:'1px solid #426477',borderRadius:14,margin:'20px 0',background:'#102733',color:'#f1f5f7'};
-export default function Page() { return <main style={{maxWidth:1100,margin:'auto',padding:'32px 20px',lineHeight:1.65}}><header><p>TA-14 AUTHORITY GOVERNANCE INSTITUTION · REVIEW CANDIDATE</p><h1>Sandy Clarity · Michigan</h1><h2>Stewardship Beyond the Founder</h2><p>Unlisted review candidate, subject to Sandy Clarity’s approval. Unlisted does not mean access-controlled. This page does not establish a new appointment, endorsement, commercial arrangement or institutional adoption.</p><p><a href="/TA14_MI_Ambassador_Sandy_Clarity_v0.2_Private_Review.pdf">Read the ten-page private review PDF (v0.2)</a></p><p>Eight guided exhibits. Read the introduction, explore the visual, listen to Samantha and review the lesson before moving forward.</p></header>{exhibits.map(([file,title,preview,narration,lesson],i)=><section key={file} style={{margin:'48px 0'}}><div style={panel}><p>EXHIBIT {String(i+1).padStart(2,'0')} / 08 · WHAT WE ARE ABOUT TO LEARN</p><h2>{title}</h2><p>{preview}</p></div><img src={'/'+encodeURIComponent(file)} alt={title+' — illustrative exhibit'} style={{width:'100%',height:'auto',borderRadius:12,display:'block'}}/><p>Illustrative review material.</p><Samantha text={'Exhibit '+(i+1)+'. '+title+'. '+narration+' What we just learned: '+lesson}/><p>{narration}</p><div style={panel}><h3>What we just learned</h3><p>{lesson}</p>{i<exhibits.length-1?<><h3>Coming next</h3><p>{exhibits[i+1][1]}</p></>:<><h3>Next: Independent review challenge</h3><p>Apply evidence, authority and standing to hypothetical decisions.</p></>}</div></section>)}<footer>Review status: HOLD — subject approval pending.</footer></main>; }
+export default function Page() { return <main style={{maxWidth:1100,margin:'auto',padding:'32px 20px',lineHeight:1.65}}><header><p>TA-14 AUTHORITY GOVERNANCE INSTITUTION · REVIEW CANDIDATE</p><h1>Sandrea (Sandy) West · Michigan</h1><h2>Governed Enterprise Continuity — Protecting Crew, Value and Legacy</h2><p>Unlisted review candidate, subject to Sandrea (Sandy) West’s approval. Unlisted does not mean access-controlled. This page does not establish a new appointment, endorsement, commercial arrangement or institutional adoption.</p><p>Companion PDF temporarily withheld pending professional name and content alignment.</p><p>Eight guided exhibits. Read the introduction, explore the visual, listen to Samantha and review the lesson before moving forward.</p></header>{exhibits.map(([file,title,preview,narration,lesson],i)=><section key={file} style={{margin:'48px 0'}}><div style={panel}><p>EXHIBIT {String(i+1).padStart(2,'0')} / 08 · WHAT WE ARE ABOUT TO LEARN</p><h2>{title}</h2><p>{preview}</p></div><img src={'/'+encodeURIComponent(file)} alt={title+' — illustrative exhibit'} style={{width:'100%',height:'auto',borderRadius:12,display:'block'}}/><p>Illustrative review material.</p><Samantha text={'Exhibit '+(i+1)+'. '+title+'. '+narration+' What we just learned: '+lesson}/><p>{narration}</p><div style={panel}><h3>What we just learned</h3><p>{lesson}</p>{i<exhibits.length-1?<><h3>Coming next</h3><p>{exhibits[i+1][1]}</p></>:<><h3>Next: Independent review challenge</h3><p>Apply evidence, authority and standing to hypothetical decisions.</p></>}</div></section>)}<section style={panel}><h2>Connect with Sandrea (Sandy) West</h2><p>Founder, The Infinite Knowledge Group · Governed Enterprise Continuity (GEC)</p><p><a style={{color:'#8ee5ff'}} href="https://infinite-knowledge-group.lovable.app/" target="_blank" rel="noopener noreferrer">The Infinite Knowledge Group — website</a></p><p><a style={{color:'#8ee5ff'}} href="https://www.linkedin.com/in/sandrea-w-b9925a2a7" target="_blank" rel="noopener noreferrer">Sandrea (Sandy) West — LinkedIn</a></p><p><a style={{color:'#8ee5ff'}} href="https://buy.stripe.com/7sY5kCbbr6oE6AMdQwcfK09" target="_blank" rel="noopener noreferrer">48-Hour Exit Readiness Diagnostic — independent paid service (external checkout)</a></p><p>External resources are subject to Sandy’s review. TA-14 does not sell, administer or endorse this independent service.</p></section><footer>Review status: HOLD — subject approval pending.</footer></main>; }
