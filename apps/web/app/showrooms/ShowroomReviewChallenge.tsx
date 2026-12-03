@@ -83,7 +83,7 @@ export default function ShowroomReviewChallenge({embedded=false}:{embedded?:bool
  const slug=path.split('/').filter(Boolean).slice(1).join('/');
  const [answers,setAnswers]=useState<Record<number,string>>({});
  const [reveal,setReveal]=useState(false);
- if(!slug||slug==='maria-neira-air-health-humanity'||excluded.some(x=>slug.startsWith(x))||(!embedded&&slug==='radon-governed-protection'))return null;
+ if(!slug||slug==='brugge-research-examination'||slug==='maria-neira-air-health-humanity'||excluded.some(x=>slug.startsWith(x))||(!embedded&&slug==='radon-governed-protection'))return null;
  const subject=topicFor(path);
  const iraq=slug==='iraq-ministry-environment';
  const cases=iraq?iraqCases:casesFor(slug,subject);
