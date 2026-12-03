@@ -861,7 +861,13 @@ export default function ExecutionArtifactsLibraryPage() {
         </nav>
       </header>
 
-      <section className="hero">
+      <div className="ta14-approved-artwork" style={{position:"relative",width:"100%",maxWidth:1600,margin:"20px auto",overflow:"hidden",borderRadius:20,aspectRatio:"1648 / 928"}}>
+<img src="/Execution%20Artifacts%20Vault%20Interface.png" alt="artifacts workspace illustration" style={{display:"block",width:"100%",height:"100%",objectFit:"contain"}} />
+<button type="button" aria-label="Inspect the first twelve" style={{position:"absolute",left:"3%",top:"86%",width:"32%",height:"9.5%",display:"block",borderRadius:12,background:"transparent",border:0,cursor:"pointer",padding:0,zIndex:2}} onClick={() => navigateToView("library")}/>
+<button type="button" aria-label="Verify a record" style={{position:"absolute",left:"37%",top:"86%",width:"28%",height:"9.5%",display:"block",borderRadius:12,background:"transparent",border:0,cursor:"pointer",padding:0,zIndex:2}} onClick={() => navigateToView("verification")}/>
+<button type="button" aria-label="See the five-step path" style={{position:"absolute",left:"67%",top:"86%",width:"30%",height:"9.5%",display:"block",borderRadius:12,background:"transparent",border:0,cursor:"pointer",padding:0,zIndex:2}} onClick={() => navigateToView("guide")}/>
+</div>
+<section className="hero">
         <div className="hero-copy">
           <div className="door-label"><span>08</span> Seventh major door of the TA-14 AI Governance Exchange</div>
           <h1>Execution<br/><em>Artifacts.</em></h1>
