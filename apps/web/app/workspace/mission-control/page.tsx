@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import RoomArtwork from "@/components/workspace/room-artwork";
 import { useEffect, useMemo, useState } from "react";
 import { createBrowserClient } from "@supabase/ssr";
 
@@ -604,7 +605,8 @@ export default function MissionControlPage() {
         </div>
       </section>
 
-      <section className="heroSection">
+      <RoomArtwork src="/TA-14%20Mission%20Control%20Vista.png" alt="Institutional Mission Control artwork showing a moon base, a ringed planet, galaxy, and TA-14 operations" note="Concept illustration only. Use the live workspace below for current records, controls, and authoritative status." actions={[{"label":"Identity","href":"/workspace/ai-governance/institutional-authority","x":77,"y":19,"w":21,"h":9},{"label":"Authority","href":"/workspace/ai-governance/institutional-authority/registration-package","x":77,"y":29,"w":21,"h":9},{"label":"Required Actions","href":"#requires-action","x":74,"y":49,"w":24,"h":9},{"label":"Records","href":"/workspace/ai-governance/registry","x":73,"y":59,"w":25,"h":9},{"label":"Continuity","href":"/workspace/ai-governance/registry/institutional-continuation","x":73,"y":69,"w":25,"h":9}]} />
+<section className="heroSection">
         <div className="heroCopy">
           <p className="eyebrow">GOVERNANCE OF GOVERNANCE</p>
           <h2>

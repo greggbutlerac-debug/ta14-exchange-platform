@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import RoomArtwork from "@/components/workspace/room-artwork";
 import { useEffect, useMemo, useState } from "react";
 
 type Draft = {
@@ -67,11 +68,8 @@ export default function EntityReviewPage() {
   return <main>
     <header><div><b>TA-14 AUTHORITY GOVERNANCE INSTITUTION</b><small>Entity Review · Preparation Workspace</small></div><nav><Link href="/">Institution Home</Link><Link href="/workspace/ai-governance">AI Governance Exchange</Link></nav></header>
 
-    <div className="ta14-approved-artwork" style={{position:"relative",width:"100%",maxWidth:1600,margin:"20px auto",overflow:"hidden",borderRadius:20,aspectRatio:"1648 / 928"}}>
-<img src="/TA-14%20Entity%20Review%20Workspace.png" alt="entity review workspace illustration" style={{display:"block",width:"100%",height:"100%",objectFit:"contain"}} />
-<Link aria-label="Start Entity Review" style={{position:"absolute",left:"55%",top:"81%",width:"20%",height:"13%",display:"block",borderRadius:12,background:"transparent",border:0,cursor:"pointer",padding:0,zIndex:2}} href="#entity-review-fields"/>
-<Link aria-label="Open a Draft Package" style={{position:"absolute",left:"77%",top:"81%",width:"21%",height:"13%",display:"block",borderRadius:12,background:"transparent",border:0,cursor:"pointer",padding:0,zIndex:2}} href="#entity-review-fields"/>
-</div>
+    <RoomArtwork src="/TA-14%20Entity%20Review%20Control%20Room.png" alt="Entity Review concept showing a holographic entity model and identity, authority and standing checkpoints" note="Illustrative concept only. The pictured verification marks do not indicate real standing, approval, or submission. Use the local draft controls and actual status below." actions={[{"label":"Start local entity review","href":"#entity-review-fields","x":79,"y":15,"w":20,"h":11},{"label":"View and prepare entity attributes","href":"#entity-review-fields","x":79,"y":28,"w":20,"h":11}]} />
+
 <section className="hero"><p className="eyebrow">ENTITY REVIEW · GOVERNED INTAKE</p><h1>Build the package locally. <em>Cross the institutional boundary only through authoritative submission.</em></h1><p>This workspace prepares a bounded Entity Review package. Browser storage can preserve a draft, but it cannot submit, register, freeze, publish, or create institutional standing.</p><div className="rule"><strong>NO AUTHORITATIVE RECORD · NO AUTHORITATIVE STATUS</strong><span>A TA-14 submission receipt, Registry identifier, finalization timestamp, or publication state must come from server-side institutional state.</span></div></section>
 
     <section className="status"><article><span>LOCAL READINESS</span><strong>{score}%</strong><p>{ready ? "READY TO SUBMIT THROUGH AUTHORITATIVE INTAKE" : "DRAFT IN PROGRESS"}</p></article><article><span>CURRENT STANDING</span><strong>LOCAL ONLY</strong><p>Not submitted · Not registered · Not frozen</p></article><article><span>PUBLICATION</span><strong>SEPARATE</strong><p>Registration never implies publication.</p></article></section>
