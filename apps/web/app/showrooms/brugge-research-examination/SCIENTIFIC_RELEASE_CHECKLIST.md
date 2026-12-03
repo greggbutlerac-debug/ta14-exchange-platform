@@ -13,31 +13,33 @@ Status: **HOLD — internal review only**. Prepared 18 November 2026.
 
 ## Source-of-truth rules
 1. The 11 publication-specific exhibit entries in the 28-page review PDF are review material, not a systematic review or independent statistical replication.
-2. The twelve uploaded PNGs are **conceptual artwork**, not published scientific figures. Several contain inaccurate embedded text. The showroom's corrected body citations do not remove that text. Correct the actual PNGs before public release.
+2. The twelve replacement PNGs are **conceptual artwork**, not published scientific figures. Earlier versions contained inaccurate embedded text. Verify the replacement pixels before public release.
 3. Dr. Douglas Brugge and coauthors have not authored, endorsed, partnered on, independently reviewed, approved or validated the TA-14 showroom or architecture merely by corresponding with TA-14.
 4. Exhibit 12 is a distinct TA-14 proposal, not a conclusion from the 11 publications.
 5. Do not invent figures, participant counts, effects, confidence intervals, journal titles or DOI identifiers; verify all nontrivial claims against originals.
 
-## Consolidated asset inventory (18 November 2026)
+## Current implementation asset inventory (3 December 2026)
 
-The following twelve source-to-artwork links are currently wired into `page.tsx`. They are distinct exhibit slots, not twelve approved scientific figures. The PDF and two separate overview concepts are also retained in the repository.
+The following twelve replacement source-to-artwork links are currently wired into `page.tsx`. Earlier artwork defects remain historical review targets, not verified defects in the replacements. They are distinct exhibit slots, not twelve approved scientific figures. The PDF and two separate overview concepts are also retained in the repository.
 
 | Exhibit | Current asset |
 |---|---|
-| 01 | Reducing Traffic Pollution Exposure.png |
-| 02 | TA-14 Air Pollution Communication Exhibit.png |
-| 03 | Two Communities, One Highway.png |
-| 04 | CBPR Partnerships for Cleaner Roadways.png |
-| 05 | Traffic Air Pollution Health Infographic.png |
-| 06 | Particulate Policy_ Ultrafine Particle Exposure.png |
-| 07 | Boston Chinatown Community Charrette Infographic.png |
-| 08 | Communities Taking Action on Air Quality.png |
-| 09 | HEPA Filtration and Blood Pressure Trial.png |
-| 10 | HEPA Filtration and Cognitive Function.png |
-| 11 | HEPA Filtration Study_ Inflammatory Marker Findings.png |
-| 12 | From Research Evidence to Justified Action.png |
+| 01 | Traffic Pollution and Community Solutions.png |
+| 02 | Visualizing Air Pollution in Chinatown.png |
+| 03 | Two Communities, One Highway (1).png |
+| 04 | Community Research Near-Roadway Pollution Monitoring.png |
+| 05 | Environmental Health Infographic Evaluation.png |
+| 06 | Particulate Policy_ Exhibit 06.png |
+| 07 | Community Charrette in Boston Chinatown.png |
+| 08 | Community Data for Cleaner Air.png |
+| 09 | HEPA Filtration and Blood Pressure Study (1).png |
+| 10 | HEPA Filtration and Cognitive Function (1).png |
+| 11 | Exhibit 11_ HEPA Filtration Study Results.png |
+| 12 | TA-14 Evidence-to-Action Governance Proposal.png |
 
-Companion PDF: `TA14_Brugge_Research_Examination_v4_Editorial_Corrected (2).pdf`.
+Companion PDF: `TA14_Brugge_Research_Examination_v4_Editorial_Corrected_3 (1).pdf`.
+
+Cover: `Golden-Hour Boston Urban Research Cover.png`.
 
 Separate editorial overview concepts (not counted as exhibits): `TA-14 Air Pollution Accountability Exhibition-2.png`; `TA-14 Air Quality Evidence to Action-1.png`. Do not replace an exhibit with these or add them as additional numbered lessons by accident.
 
@@ -62,7 +64,7 @@ Artwork and document release is still HOLD; the verified GitHub file references 
 | 12 | Separate proposed TA-14 governance framework | Label **PROPOSED TA-14 SYSTEM — NOT TESTED IN CITED STUDIES**. No suggestion of Brugge validation/endorsement; validate the runtime/execution claims independently. |
 
 ## PDF correction
-- The uploaded review master `TA14_Brugge_Research_Examination_v4_Editorial_Corrected (2).pdf` has duplicate `scripts` on page 27 in the Evidence Status paragraph. Fix in a revised PDF, then point showroom at the revised asset.
+- The earlier review master had duplicate `scripts` on page 27. The showroom now references `TA14_Brugge_Research_Examination_v4_Editorial_Corrected_3 (1).pdf`; verify the correction in the actual PDF before closing this item.
 - Source controls still pending: DOI landing pages; all complete coauthor lists (particularly 2025 JACC); 2021 MAPC stable link; clinical methods/tables/intervals/prespecification and multiplicity; community contributor attribution preferences.
 
 ## Academy challenge — gap confirmed in page source
@@ -74,7 +76,7 @@ Artwork and document release is still HOLD; the verified GitHub file references 
 - [ ] Confirm each image file path and the PDF path return 200 on preview, including spaces, underscores, parentheses.
 - [ ] Ensure Samantha playback beneath every one of twelve images works on target browsers; accurately describe fallback behavior if no Samantha voice is installed.
 - [ ] Check responsive layout and keyboard controls.
-- [ ] Run typecheck, tests and production build. Recheck checks after final revisions.
+- [x] Typecheck, automated tests and production build passed on synchronized commit `e4ab42403d640ff7a60990559fe06f98327837fb` (Verify run 47143186375). Recheck after final revisions.
 - [ ] Keep the page out of public showroom index and `noindex` while HOLD.
 - [ ] Remove HOLD only after a fresh, dated scientific fact check of image pixels, narration, text and PDF; then separately decide about public registration/merge.
 
