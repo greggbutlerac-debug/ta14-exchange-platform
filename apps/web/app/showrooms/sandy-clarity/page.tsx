@@ -1,4 +1,63 @@
 import type { Metadata } from 'next';
+import Samantha from '../evidence-governed-hvac/Samantha';
 export const metadata: Metadata = { title: 'Sandy Clarity | Michigan | TA-14 Review', robots: { index: false, follow: false } };
-const exhibits = [["Stewardship Beyond the Founder.png","Meet Sandy Clarity","A review candidate exploring stewardship beyond the founder."],["Michigan_ A Legacy of Enterprise.png","Michigan: A Legacy of Enterprise","The importance of preserving enterprise capability across generations."],["The Infinite Knowledge Group Michigan Ambassador.png","The Infinite Knowledge Group","An introduction to the organization and its proposed place in this review."],["Stewardship and Business Succession.png","Stewardship and Business Succession","Continuity of responsibility through ownership transition."],["Preserving Institutional Knowledge.png","Preserving Institutional Knowledge","Preserving operational knowledge and accountable records."],["HVAC and Plumbing Exit Readiness Exhibit.png","HVAC and Plumbing Exit Readiness","Preparing service businesses for continuity beyond their founders."],["Michigan Ambassador_ Succession Readiness.png","Independent Succession Readiness Services","Distinguishing independent services from TA-14 institutional governance."],["Michigan and Global Governance Community.png","Michigan and the Global Governance Community","Exploring local enterprise stewardship within a wider governance community."]];
-export default function Page() { return <main style={{maxWidth:1100,margin:'auto',padding:'32px 20px'}}><header><p>TA-14 AUTHORITY GOVERNANCE INSTITUTION · REVIEW CANDIDATE</p><h1>Sandy Clarity · Michigan</h1><h2>Stewardship Beyond the Founder</h2><p>Unlisted review candidate, subject to Sandy Clarity’s approval. No appointment, endorsement, commercial arrangement or institutional adoption is asserted by this page. Unlisted does not mean access-controlled.</p><p><a href="/TA14_MI_Ambassador_Sandy_Clarity_v0.2_Private_Review.pdf">Read the ten-page private review PDF (v0.2)</a></p></header>{exhibits.map(([file,title,copy],i)=><section key={file} style={{margin:'48px 0'}}><p>EXHIBIT {String(i+1).padStart(2,'0')} / 08</p><h2>{title}</h2><p>{copy}</p><img src={'/'+encodeURIComponent(file)} alt={title+' — illustrative exhibit'} style={{width:'100%',height:'auto',borderRadius:12}}/><p>Illustrative review material.</p></section>)}<footer>Review status: HOLD — subject approval pending.</footer></main>; }
+const exhibits = [
+  [
+    "Stewardship Beyond the Founder.png",
+    "Meet Sandy Clarity",
+    "Meet Sandy and distinguish her independent professional identity from the honorary ambassador role.",
+    "Sandy Clarity is the founder of The Infinite Knowledge Group. Her stated focus is succession readiness, founder dependency and operational continuity. The honorary ambassador relationship does not transfer authority to bind TA-14.",
+    "Professional identity, institutional standing and authority are separate."
+  ],
+  [
+    "Michigan_ A Legacy of Enterprise.png",
+    "Michigan: A Legacy of Enterprise",
+    "Explore why Michigan’s industrial heritage provides a setting for enterprise stewardship.",
+    "Michigan’s manufacturing heritage provides a backdrop for transferring skills, responsibilities and operational knowledge across generations. The regional designation does not imply a government appointment or exclusive territory.",
+    "Regional identity can connect professionals without creating governmental or exclusive authority."
+  ],
+  [
+    "The Infinite Knowledge Group Michigan Ambassador.png",
+    "The Infinite Knowledge Group",
+    "Understand the boundary between IKG and TA-14.",
+    "IKG remains an independent business. Its methods, intellectual property, services and client relationships remain its own. This introduction does not create a joint commercial offering.",
+    "Collaboration does not require surrendering intellectual property or professional independence."
+  ],
+  [
+    "Stewardship and Business Succession.png",
+    "Stewardship and Business Succession",
+    "Consider what must survive a change in ownership.",
+    "Succession is more than a transaction. Responsibilities, operational knowledge and customer service must continue when founders leave daily operations. IKG and TA-14 address distinct disciplines; neither a valuation nor a successful transition is guaranteed.",
+    "Ownership transfer and operational continuity are different questions."
+  ],
+  [
+    "Preserving Institutional Knowledge.png",
+    "Preserving Institutional Knowledge",
+    "Examine how records can make knowledge transferable.",
+    "Records allow decisions and technical knowledge to be examined beyond the person who created them. TA-14 distinguishes evidence, authority and standing at execution, and distinguishes a recorded decision from verification of the resulting outcome.",
+    "Preserved knowledge supports continuity; records of decisions alone do not prove outcomes."
+  ],
+  [
+    "HVAC and Plumbing Exit Readiness Exhibit.png",
+    "HVAC and Plumbing Exit Readiness",
+    "Apply stewardship principles to technical service enterprises.",
+    "Equipment histories, documented service practices and clear responsibilities help successors understand how a service business functions. IKG addresses succession readiness for owners preparing for transition. No joint pilot, certification or demonstrated commercial outcome is claimed.",
+    "Technical service continuity depends on transferable operational knowledge and clear responsibilities."
+  ],
+  [
+    "Michigan Ambassador_ Succession Readiness.png",
+    "Independent Succession Readiness Services",
+    "Distinguish independent assessment services from institutional governance.",
+    "IKG describes its assessment as intended to identify operational and succession-readiness gaps. It is not a formal valuation or tax opinion. IKG retains responsibility for its methods and clients; TA-14 does not sell or co-provide these services.",
+    "An independent assessment is not an institutional endorsement or a guarantee."
+  ],
+  [
+    "Michigan and Global Governance Community.png",
+    "Michigan and the Global Governance Community",
+    "Explore voluntary participation without transferred authority.",
+    "Independent professionals can contribute to a shared educational conversation while retaining their identity. The honorary relationship is voluntary, with no mandatory time or financial obligations. Official commitments require prior authorization; any paid engagement would be separately agreed.",
+    "Shared learning can coexist with independent standing and explicit authority boundaries."
+  ]
+];
+const panel = {padding:24,border:'1px solid #426477',borderRadius:14,margin:'20px 0',background:'#102733',color:'#f1f5f7'};
+export default function Page() { return <main style={{maxWidth:1100,margin:'auto',padding:'32px 20px',lineHeight:1.65}}><header><p>TA-14 AUTHORITY GOVERNANCE INSTITUTION · REVIEW CANDIDATE</p><h1>Sandy Clarity · Michigan</h1><h2>Stewardship Beyond the Founder</h2><p>Unlisted review candidate, subject to Sandy Clarity’s approval. Unlisted does not mean access-controlled. This page does not establish a new appointment, endorsement, commercial arrangement or institutional adoption.</p><p><a href="/TA14_MI_Ambassador_Sandy_Clarity_v0.2_Private_Review.pdf">Read the ten-page private review PDF (v0.2)</a></p><p>Eight guided exhibits. Read the introduction, explore the visual, listen to Samantha and review the lesson before moving forward.</p></header>{exhibits.map(([file,title,preview,narration,lesson],i)=><section key={file} style={{margin:'48px 0'}}><div style={panel}><p>EXHIBIT {String(i+1).padStart(2,'0')} / 08 · WHAT WE ARE ABOUT TO LEARN</p><h2>{title}</h2><p>{preview}</p></div><img src={'/'+encodeURIComponent(file)} alt={title+' — illustrative exhibit'} style={{width:'100%',height:'auto',borderRadius:12,display:'block'}}/><p>Illustrative review material.</p><Samantha text={'Exhibit '+(i+1)+'. '+title+'. '+narration+' What we just learned: '+lesson}/><p>{narration}</p><div style={panel}><h3>What we just learned</h3><p>{lesson}</p>{i<exhibits.length-1?<><h3>Coming next</h3><p>{exhibits[i+1][1]}</p></>:<><h3>Next: Independent review challenge</h3><p>Apply evidence, authority and standing to hypothetical decisions.</p></>}</div></section>)}<footer>Review status: HOLD — subject approval pending.</footer></main>; }
