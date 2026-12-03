@@ -50,6 +50,21 @@ export const CORPUS_CATEGORY_LABELS: Record<CorpusCategory, string> = {
 
 export const TA14_PUBLIC_CORPUS: CorpusRecord[] = [
   {
+    id: 'zenodo-authoritygate-ta14-ag-001',
+    category: 'ZENODO',
+    title: 'TA-14 AuthorityGate: The Authority Between Decision and Consequence',
+    date: '2026-12-02',
+    year: 2026,
+    author: 'Greggory Don Butler',
+    platform: 'Zenodo',
+    status: 'PUBLISHED',
+    identifier: '10.5281/zenodo.24748624',
+    href: 'https://doi.org/10.5281/zenodo.24748624',
+    description: 'TA14-AG-001, version 1.0. Execution-boundary architecture under simulation-based qualification; independent technical acceptance and production readiness are not asserted.',
+    relationship: 'Dedicated public technical report for AuthorityGate within Admissible Execution Architecture.',
+    tags: ['AuthorityGate', 'Admissible Execution Architecture', 'Consequence Governance', 'execution authority'],
+  },
+  {
     id: 'book-transparent-air-sop',
     category: 'BOOK',
     title: "Transparent Air's S.O.P. of Residential Air Conditioning",
