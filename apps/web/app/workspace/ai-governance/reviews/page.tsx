@@ -1,14 +1,14 @@
 import Link from 'next/link';
 
 const pathways = [
-  ['Participant Review', 'Preserve an attributable review from the steward, architect, owner, or authorized participant associated with a governed record.'],
-  ['Participant Response', 'Respond to a TA-14 finding, artifact, challenge, review, or other governed record without rewriting the underlying record.'],
-  ['Independent Review', 'Submit attributable independent analysis of a registered governance, demonstration, finding, artifact, evidence package, or methodology.'],
-  ['Evidence Challenge', 'Challenge a specific claim, evidence basis, execution artifact, or finding while preserving the original record.'],
-  ['Factual Correction', 'Request correction of an objective record error such as an identifier, version, timestamp, hash, description, or attribution.'],
-  ['Technical Comment', 'Add substantive technical analysis that remains attributable and separate from TA-14 findings.'],
-  ['Replication / Demonstration Request', 'Request reproducible examination or a new bounded demonstration against a registered governance record.'],
-  ['External Publication', 'Attach an attributable outside publication to the relevant governed record without converting it into a TA-14 finding.'],
+  ['PARTICIPANT_REVIEW', 'Participant Review', 'Preserve an attributable review from the steward, architect, owner, or authorized participant associated with a governed record.'],
+  ['PARTICIPANT_RESPONSE', 'Participant Response', 'Respond to a TA-14 finding, artifact, challenge, review, or other governed record without rewriting the underlying record.'],
+  ['INDEPENDENT_REVIEW', 'Independent Review', 'Submit attributable independent analysis of a registered governance, demonstration, finding, artifact, evidence package, or methodology.'],
+  ['EVIDENCE_CHALLENGE', 'Evidence Challenge', 'Challenge a specific claim, evidence basis, execution artifact, or finding while preserving the original record.'],
+  ['FACTUAL_CORRECTION', 'Factual Correction', 'Request correction of an objective record error such as an identifier, version, timestamp, hash, description, or attribution.'],
+  ['TECHNICAL_COMMENT', 'Technical Comment', 'Add substantive technical analysis that remains attributable and separate from TA-14 findings.'],
+  ['REPLICATION_REQUEST', 'Replication / Demonstration Request', 'Request reproducible examination or a new bounded demonstration against a registered governance record.'],
+  ['EXTERNAL_PUBLICATION', 'External Publication', 'Attach an attributable outside publication to the relevant governed record without converting it into a TA-14 finding.'],
 ];
 
 export default function ReviewsResponsesPage() {
@@ -52,6 +52,7 @@ export default function ReviewsResponsesPage() {
         .section-note { max-width:560px; color:#9fa9bf; line-height:1.55; }
         .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
         .card { padding:24px; border-radius:20px; border:1px solid rgba(255,255,255,.10); background:rgba(255,255,255,.035); }
+        .card:hover, .card:focus-visible { border-color:rgba(222,180,79,.65); background:rgba(255,255,255,.065); outline-offset:3px; }
         .card h3 { margin:0 0 10px; font-size:19px; }
         .card p { margin:0; color:#aeb7ca; line-height:1.58; }
         .featured { display:grid; grid-template-columns:1.25fr .75fr; gap:18px; margin-top:20px; }
@@ -115,8 +116,8 @@ export default function ReviewsResponsesPage() {
             <p className="section-note">The Exchange preserves separate voices because review, disagreement, correction, replication, and publication are different institutional acts.</p>
           </div>
           <div className="grid">
-            {pathways.map(([title, description]) => (
-              <article className="card" key={title}><h3>{title}</h3><p>{description}</p></article>
+            {pathways.map(([intent, title, description]) => (
+              <Link className="card" key={intent} href={`/workspace/ai-governance/reviews/submit?intent=${encodeURIComponent(intent)}`} style={{textDecoration:'none',color:'inherit',display:'block'}}><h3>{title}</h3><p>{description}</p></Link>
             ))}
           </div>
         </section>

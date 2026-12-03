@@ -487,6 +487,8 @@ export default function ReviewsResponsesSubmitPage() {
   ]);
 
   useEffect(() => {
+    const requestedIntent = new URLSearchParams(window.location.search).get('intent');
+    const validIntent = intentDefinitions.find((item) => item.value === requestedIntent);
     try {
       const stored = window.localStorage.getItem(DRAFT_KEY);
       if (stored) {
@@ -497,6 +499,9 @@ export default function ReviewsResponsesSubmitPage() {
         if (parsed.form) setForm({ ...initialForm, ...parsed.form });
         if (Array.isArray(parsed.links)) setLinks(parsed.links.slice(0, MAX_LINKS));
         setMessage('A local governed-submission draft was restored on this device.');
+      }
+      if (validIntent) {
+        setForm((current) => ({ ...current, intent: validIntent.value, subject: (!current.subject.trim() || intentDefinitions.some((item) => current.subject.startsWith(item.subjectPrefix))) ? validIntent.subjectPrefix : current.subject }));
       }
     } catch {
       window.localStorage.removeItem(DRAFT_KEY);
@@ -574,7 +579,7 @@ export default function ReviewsResponsesSubmitPage() {
       case 0:
         return Boolean(form.intent);
       case 1:
-        return nonEmpty(form.submitterName);
+        return nonEmpty(form.submitterName) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.submitterEmail.trim());
       case 2:
         return !selectedIntent.recordBound || recordContextCount > 0;
       case 3:
@@ -612,6 +617,7 @@ export default function ReviewsResponsesSubmitPage() {
     const nextErrors: string[] = [];
 
     if (!nonEmpty(form.submitterName)) nextErrors.push('Submitter name is required.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.submitterEmail.trim())) nextErrors.push('A valid contact email is required.');
 
     if (!nonEmpty(form.subject)) {
       nextErrors.push('Subject is required.');
@@ -1016,7 +1022,7 @@ export default function ReviewsResponsesSubmitPage() {
                 </label>
 
                 <label>
-                  Submitter email
+                  Submitter email <em>Required</em>
                   <input
                     type="email"
                     value={form.submitterEmail}
