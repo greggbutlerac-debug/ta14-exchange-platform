@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import IllustratedExhibits from './IllustratedExhibits';
 import { useMemo, useState } from 'react';
 
 type State = 'established' | 'missing' | 'changed';
@@ -100,6 +101,8 @@ export default function HumanPerformanceStackShowroom(){
       <h2>Does this proposed consequence have sufficient <em>Admissible Evidence</em>, <em>Applicable Authority</em>, and <em>Established Standing</em> to become reality <u>NOW</u>?</h2>
       <p>HPS applies that question at the human edge. It does not remove judgment. It makes the pre-action moment inspectable enough that assistance does not silently become authority.</p>
     </section>
+
+    <IllustratedExhibits/>
 
     <section className="chain"><p className="eyebrow">THE HUMAN PERFORMANCE EXECUTION CHAIN</p><div className="chainGrid">{moments.map(([n,t,c])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{c}</p></article>)}</div></section>
 

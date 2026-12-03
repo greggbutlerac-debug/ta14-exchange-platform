@@ -72,7 +72,12 @@ export default function GovernedRecordsPage() {
         </nav>
       </header>
 
-      <section className="hero shell">
+      <div className="ta14-approved-artwork" style={{position:"relative",width:"100%",maxWidth:1600,margin:"20px auto",overflow:"hidden",borderRadius:20,aspectRatio:"1648 / 928"}}>
+<img src="/Governed%20Records%20Vault%20Interface.png" alt="governed records workspace illustration" style={{display:"block",width:"100%",height:"100%",objectFit:"contain"}} />
+<Link aria-label="Create a Governed Record" style={{position:"absolute",left:"13%",top:"81%",width:"39.5%",height:"12.5%",display:"block",borderRadius:12,background:"transparent",border:0,cursor:"pointer",padding:0,zIndex:2}} href="/workspace/governed-records/builder"/>
+<Link aria-label="Interpret a Record" style={{position:"absolute",left:"55.7%",top:"81%",width:"31.5%",height:"12.5%",display:"block",borderRadius:12,background:"transparent",border:0,cursor:"pointer",padding:0,zIndex:2}} href="/workspace/governed-records/interpreter"/>
+</div>
+<section className="hero shell">
         <div className="heroCopy">
           <p className="eyebrow">GOVERNED RECORDS WORKSPACE</p>
           <h1>Preserve the record before anyone interprets the claim.</h1>

@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import RoomArtwork from "@/components/workspace/room-artwork";
+
 import { useEffect, useMemo, useState, type ChangeEvent, type CSSProperties } from "react";
 import { SECOND_CORPUS_ARTIFACTS } from "./second-corpus-artifacts";
 import { EVIDENCE_HARDENING_ARTIFACTS } from "./evidence-hardening-artifacts";
@@ -1853,6 +1855,8 @@ export default function ExecutionArtifactRegistryPage() {
           <button type="button" className="header-action" onClick={() => changeView("register")}>Register an artifact</button>
         </div>
       </header>
+
+      <RoomArtwork src="/Execution%20Artifact%20Registry%20Campus.png" alt="TA-14 Execution Artifact Registry: a futuristic research and learning campus beneath Earth, moons and glowing galaxies" note="Concept artwork only. The illustrated checkmarks are not live registry determinations; use the real registration, import and inspection controls below." />
 
       <section className="hero">
         <div className="hero-copy">

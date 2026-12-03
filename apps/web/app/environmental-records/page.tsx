@@ -89,6 +89,13 @@ export default function EnvironmentalRecordsIntroductionPage() {
           </nav>
         </header>
 
+        <section className="visualEntrance" aria-label="Environmental Records Observatory">
+          <img src="/Environmental%20Records%20Observatory.png" alt="Environmental Records Observatory: a luminous Earth hologram within a futuristic environmental research atrium, connecting air, water, land, buildings, HVAC, and laboratory evidence" />
+          <nav className="visualActions" aria-label="Environmental Records entrances">
+            <Link href="/workspace/environmental-records">Explore Environmental Records →</Link>
+            <a href="#purpose">Learn How Records Work ↓</a>
+          </nav>
+        </section>
         <section className="hero">
           <div className="heroCopy">
             <p className="eyebrow">Environmental Records Introduction</p>
@@ -300,6 +307,14 @@ export default function EnvironmentalRecordsIntroductionPage() {
       </section>
 
       <style>{`
+        .recordsIntro .visualEntrance{position:relative;width:100%;margin:18px 0 28px;border:1px solid rgba(98,239,185,.34);border-radius:24px;overflow:hidden;background:#041614;box-shadow:0 14px 40px #0008}
+        .recordsIntro .visualEntrance img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+        .recordsIntro .visualActions{position:absolute;bottom:0;left:0;right:0;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;padding:clamp(14px,3vw,32px);background:linear-gradient(0deg,rgba(2,12,21,.91),rgba(2,12,21,.4) 75%,transparent)}
+        .recordsIntro .visualActions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 19px;border:1px solid #e5c57d;border-radius:11px;background:linear-gradient(145deg,#426d88,#132d43);box-shadow:inset 0 1px #fff5,0 5px 20px #0008;color:#fff4d5;font:700 13px system-ui,sans-serif;text-decoration:none;transition:filter .2s,transform .2s}
+        .recordsIntro .visualActions a:hover{filter:brightness(1.2);transform:translateY(-2px)}
+        .recordsIntro .visualActions a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+        @media(max-width:720px){.recordsIntro .visualEntrance{border-radius:15px}.recordsIntro .visualActions{position:relative;background:#061b25}.recordsIntro .visualActions a{flex:1 1 100%}}
+
         .recordsIntro {
           --teal: #62efb9;
           --cyan: #68e5ff;

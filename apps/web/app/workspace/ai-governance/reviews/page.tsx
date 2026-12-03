@@ -86,7 +86,12 @@ export default function ReviewsResponsesPage() {
           </nav>
         </header>
 
-        <section className="hero">
+        <div className="ta14-approved-artwork" style={{position:"relative",width:"100%",maxWidth:1600,margin:"20px auto",overflow:"hidden",borderRadius:20,aspectRatio:"1648 / 928"}}>
+<img src="/TA-14%20Reviews%20%26%20Responses%20Chamber.png" alt="reviews workspace illustration" style={{display:"block",width:"100%",height:"100%",objectFit:"contain"}} />
+<Link aria-label="Submit Review or Response" style={{position:"absolute",left:"10.5%",top:"84.4%",width:"38.5%",height:"10.7%",display:"block",borderRadius:12,background:"transparent",border:0,cursor:"pointer",padding:0,zIndex:2}} href="/workspace/ai-governance/reviews/submit"/>
+<Link aria-label="Inspect Execution Artifacts" style={{position:"absolute",left:"51%",top:"84.4%",width:"38.5%",height:"10.7%",display:"block",borderRadius:12,background:"transparent",border:0,cursor:"pointer",padding:0,zIndex:2}} href="/artifacts"/>
+</div>
+<section className="hero">
           <div className="eyebrow">Governed public record</div>
           <h1>Independent voices. Preserved chronology.</h1>
           <p className="lede">

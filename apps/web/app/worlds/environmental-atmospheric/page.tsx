@@ -1,0 +1,3 @@
+import WorldLobby from '../WorldLobby';
+export const metadata={title:"Environmental & Atmospheric | TA-14 Exchange"};
+export default function Page(){return <WorldLobby title={"Environmental & Atmospheric"} image={"Environmental Atmospheric Monitoring Landscape.png"} links={[["Environmental showroom library","/showrooms/environmental-atmospheric"],["Environmental integrity governance","/environmental-integrity-governance"],["Atmospheric & environmental records","/environmental-records"],["Measurement to governed evidence","/showrooms/air-measurement-governed-evidence"],["Climate governance","/showrooms/cop31"]]} side="bottom"/>}

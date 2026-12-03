@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import RoomArtwork from "@/components/workspace/room-artwork";
+
 import { useMemo, useRef, useState, type ReactNode } from "react";
 
 type View =
@@ -1300,6 +1302,8 @@ export default function Artifact000001Page() {
           <Link href="/artifacts" className="ea-link-button">All artifacts</Link>
         </div>
       </header>
+
+      <RoomArtwork src="/TA-14%20Verified%20Release%20Control%20Room.png" alt="TA-14 Authorized Release with Verified Outcome illustrated as an orbital control room with Earthrise and an authority-to-outcome chain" note="Illustration of the published case, not a live execution signal. Inspect the canonical artifact, verification record and actual execution receipts below." />
 
       <section className="ea-hero">
         <div className="ea-hero-copy">

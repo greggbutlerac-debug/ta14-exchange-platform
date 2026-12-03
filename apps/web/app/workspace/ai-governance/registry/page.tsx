@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import RoomArtwork from "@/components/workspace/room-artwork";
 import { useMemo, useState } from 'react';
 
 type RegistryStatus =
@@ -179,7 +180,8 @@ export default function AiGovernanceRegistryPage() {
         </PolishedLink>
       </header>
 
-      <section className="hero">
+      <RoomArtwork src="/TA-14%20AI%20Governance%20Registry%20Control%20Room.png" alt="AI Governance Registry concept with an AI librarian, orbital archive, Earth and galaxy" note="Concept illustration only. Use the live workspace below for current records, controls, and authoritative status." actions={[{"label":"Browse governance registry","href":"/workspace/ai-governance/registry/directory","x":80,"y":16,"w":19,"h":11},{"label":"Search registry records","href":"/workspace/ai-governance/registry/directory","x":80,"y":29,"w":19,"h":11},{"label":"View governance profiles","href":"/workspace/ai-governance/registry/profiles","x":80,"y":42,"w":19,"h":11},{"label":"Inspect integrity controls","href":"#integrity","x":80,"y":55,"w":19,"h":11},{"label":"Review institutional history","href":"/workspace/ai-governance/registry/institutional-continuation","x":80,"y":68,"w":19,"h":11}]} />
+<section className="hero">
         <div className="hero-seal" aria-hidden="true">
           <div className="seal-ring seal-ring-a" />
           <div className="seal-ring seal-ring-b" />

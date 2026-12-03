@@ -14,6 +14,7 @@
 "use client";
 
 import Link from "next/link";
+import RoomArtwork from "@/components/workspace/room-artwork";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 type PathwayId =
@@ -694,7 +695,8 @@ export default function AiGovernancePricingPage() {
         </nav>
       </header>
 
-      <section className="hero shell">
+      <RoomArtwork src="/TA-14%20Futuristic%20Pricing%20Command%20Center.png" alt="TA-14 pricing concept illustration showing a spaceport, AI operator and holographic service pathways" note="Concept illustration only. The illustrated tier names and feature lists are not binding offers or current prices; the live governance pathways, scopes, and checkout below control." actions={[]} />
+<section className="hero shell">
         <div className="heroCopy">
           <p className="eyebrow">GOVERNANCE OF GOVERNANCE</p>
           <h1>Register your governance free. Engage the institution when governed work begins.</h1>

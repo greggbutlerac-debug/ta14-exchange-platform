@@ -4987,7 +4987,11 @@ function StudioPage() {
   return (
     <main className="studio-shell" onDragOver={(e) => { e.preventDefault(); setDragActive(true); }} onDragLeave={() => setDragActive(false)} onDrop={onDrop}>
       <header className="topbar"><div><Link href="/artifacts" className="brand">TA-14 <span>Execution Artifact Studio</span></Link><span className="engine">Studio {ARTIFACT_ENGINE_VERSION}</span></div><div className="top-actions"><input id="studio-search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search templates and controls /" /><button onClick={undo} disabled={!history.length}>Undo</button><button onClick={() => importRef.current?.click()}>Import</button><button onClick={exportJson}>Export</button><button className="primary" onClick={() => setShowJson(true)}>Inspect JSON</button></div></header>
-      <div className="workspace">
+      <div className="ta14-approved-artwork" style={{position:"relative",width:"100%",maxWidth:1600,margin:"20px auto",overflow:"hidden",borderRadius:20,aspectRatio:"1648 / 928"}}>
+<img src="/Execution%20Artifact%20Studio%20Control%20Room.png" alt="studio workspace illustration" style={{display:"block",width:"100%",height:"100%",objectFit:"contain"}} />
+
+</div>
+<div className="workspace">
         <aside><div className="door-mark"><span>DOOR</span><strong>08</strong><p>Build the record. Prove the effect.</p></div><nav>{navItems.map((item) => <button key={item.id} className={tab === item.id ? "active" : ""} onClick={() => setTab(item.id)}><span>{item.eyebrow}</span>{item.label}</button>)}</nav><div className="aside-footer"><div className="readiness"><span>Publication readiness</span><strong>{score}%</strong><i><b style={{ width: `${score}%` }} /></i></div><button onClick={resetWorkspace}>Reset workspace</button><Link href="/artifacts/verify">Verification Center</Link></div></aside>
         <div className="content"><div className="record-header"><div><span>{artifactId}</span><h1>{snapshot.scenario.title}</h1><p>{snapshot.scenario.proposedAction}</p></div><div><Badge tone={snapshot.determination.toLowerCase()}>{snapshot.determination}</Badge><Badge tone={snapshot.publicationState === "PUBLISHED" ? "pass" : "neutral"}>{snapshot.publicationState}</Badge></div></div>{notice ? <button className="notice" onClick={() => setNotice("")}>{notice}<span>Dismiss</span></button> : null}{renderActive()}</div>
       </div>
