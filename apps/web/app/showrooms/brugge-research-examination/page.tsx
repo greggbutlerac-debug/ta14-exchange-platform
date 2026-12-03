@@ -154,7 +154,7 @@ export default function BruggeIndependentExamination(){
         <p className="be-citation"><strong>{s.year}</strong> · {s.journal}{s.doi&&<> · DOI: <a href={'https://doi.org/'+s.doi} target="_blank" rel="noopener noreferrer">{s.doi}</a></>}</p>
         <figure className="be-figure"><img loading={i<2?'eager':'lazy'} src={'/'+encodeURIComponent(s.image)} alt={'Illustrative educational artwork for exhibit '+(i+1)+': '+s.title+'. Refer to corrected study description beneath the image.'}/><figcaption>Conceptual educational artwork · not a study figure or a reproduction of measured results. Embedded claims and bibliographic labels have not completed fact-checking.</figcaption></figure>
         <div className="be-narrate"><SamanthaNarration lessons={lessons} lessonIndex={i} script={s.narration}/></div>
-        {s.caution&&<p className="be-correction"><strong>ARTWORK CORRECTION REQUIRED:</strong> {s.caution}</p>}
+        {s.caution&&<p className="be-correction"><strong>ARTWORK VERIFICATION PENDING:</strong> {s.caution}</p>}
         <div className="be-details"><section><h3>Study design</h3><p>{s.method}</p></section><section><h3>What the source contributes</h3><p>{s.finding}</p></section><section><h3>Interpretation boundary</h3><p>{s.boundary}</p></section><section><h3>TA-14 research question — proposed, not studied</h3><p>{s.question}</p></section></div>
         <div className="be-next">{i<studies.length-1?<a href={'#exhibit-'+String(i+2).padStart(2,'0')}>NEXT EXHIBIT · {String(i+2).padStart(2,'0')} ↓</a>:<a href="#verification">CONTINUE TO RELEASE CONTROL ↓</a>}</div>
       </article>)}
