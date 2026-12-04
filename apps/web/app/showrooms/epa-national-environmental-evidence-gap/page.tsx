@@ -3,7 +3,7 @@ import {useEffect,useRef,useState} from 'react';
 const exhibits=[
   {
     "name": "The National Evidence Gap",
-    "image": "National Monitoring and Institutional Remit.png",
+    "image": "The National Evidence Gap Exhibit.png",
     "question": "What can the ROE indicators establish, and what remains unobserved?",
     "requirement": "Distinguish national indicators, local observations and individual exposure. Preserve sampling frame, inclusion probabilities and missingness.",
     "boundary": "A convenience sample cannot establish national prevalence. AIR is not a sampling network."
