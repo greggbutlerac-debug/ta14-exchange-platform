@@ -184,6 +184,7 @@ export const showroomRooms=[
 ['School Atmospheric Integrity Demonstration','/showrooms/school-atmospheric-integrity','ENVIRONMENT & ATMOSPHERIC INTEGRITY','schools indoor air atmospheric integrity evidence authority authorized intervention outcome'],
 ['What Does Proof Authorize?','/showrooms/what-does-proof-authorize','EXAMINATIONS & DEMONSTRATIONS','proof evidence authority standing consequence authorization examination'],
 ['The Consequence Wars · Episode 1','/showrooms/the-consequence-wars','AI & MACHINE INTELLIGENCE','cinematic interactive fictional governance AEA execution boundary evidence authority standing'],
+['Recursive Consequence Governance · RCG-001','/showrooms/recursive-consequence-governance','GOVERNANCE & ARCHITECTURES','Twelve educational exhibits PDF narration synthetic recursive consequence examination right to act again unresolved obligations revocation continuity'],
 ] as const;
 
 export const showroomCount = showroomRooms.length;
