@@ -10,11 +10,11 @@ const worlds = [
 
 export default function HomePage() {
   return <main className="ta14-front" aria-labelledby="institution-heading">
-    <h1 id="institution-heading" className="ta14-screenreader">TA-14 Authority Governance Institution — Does this consequence have the right to become reality?</h1>
-    <div className="ta14-front__scene" role="img" aria-label="TA-14 Authority Governance Institution futuristic headquarters with Earth, an AI robot, polished steel architecture, and the governing question: Does this consequence have the right to become reality?"/>
-    <nav className="ta14-front__utility" aria-label="Institutional resources"><a href="/foundation">Institution &amp; research</a><a href="/showrooms">Showroom library</a><a href="/work-with-ta14">Contact &amp; engagement</a></nav>
+    <h1 id="institution-heading" className="ta14-screenreader">TA-14 Authority Governance Institution — Does this proposed consequence have the right to become reality?</h1>
+    <div className="ta14-front__scene" role="img" aria-label="TA-14 Authority Governance Institution futuristic headquarters with Earth, an AI robot, polished steel architecture, and the governing question: Does this proposed consequence have the right to become reality?"/>
+    <nav className="ta14-front__utility" aria-label="Institutional resources"><a href="/foundation">Institution &amp; research</a><a href="/showrooms">Showroom library</a><a href="/connect">Contact &amp; engagement</a></nav>
     <div className="ta14-front__actions">
-      <section className="ta14-front__orientation" aria-label="Discover TA-14"><p>Governing the transition from intelligence to consequence.</p><span>Evidence establishes what is known. Authority establishes what may occur.</span><nav aria-label="Start here"><a href="/what-is-ta14">Discover TA-14 <b aria-hidden="true">↗</b></a><a href="mailto:ta14admissibleexecution@gmail.com?subject=TA-14%20Evaluation%20Request&amp;body=Hello%20TA-14%2C%0A%0AI%20would%20like%20to%20request%20an%20evaluation.%0A%0AName%3A%0AOrganization%3A%0ARole%3A%0ASystem%20or%20process%20to%20evaluate%3A%0AWhat%20action%2C%20decision%2C%20or%20consequence%20are%20you%20concerned%20about%3F%0AWhat%20would%20you%20like%20the%20evaluation%20to%20establish%3F%0ADesired%20timing%3A%0A%0APlease%20let%20me%20know%20the%20appropriate%20next%20steps.%0A" className="ta14-front__primary">Request an evaluation <b aria-hidden="true">↗</b></a><a href="/global-institutional-engagement">Institutional partnerships <b aria-hidden="true">↗</b></a></nav></section>
+      <section className="ta14-front__orientation" aria-label="Discover TA-14"><p>Governing the transition from intelligence to consequence.</p><span>Evidence establishes what is known. Authority establishes what may occur.</span><nav aria-label="Start here"><a href="/discover-ta14">Discover TA-14 <b aria-hidden="true">↗</b></a><a href="/connect" className="ta14-front__primary">Request an evaluation <b aria-hidden="true">↗</b></a><a href="/global-institutional-engagement">Institutional partnerships <b aria-hidden="true">↗</b></a></nav></section>
       <p className="ta14-front__overline">EXPLORE THE SEVEN WORLDS OF TA-14</p>
       <nav aria-label="TA-14 flagship destinations" className="ta14-front__doors">
         {worlds.map(world=><a key={world.href} href={world.href} className="ta14-front__door">
@@ -29,7 +29,7 @@ export default function HomePage() {
       body:has(.ta14-front) .ta14-front{position:fixed;inset:0;z-index:2147483000}
       .ta14-front{background:#061320;color:#fff;overflow:auto;isolation:isolate}
       .ta14-screenreader{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-      .ta14-front__scene{position:absolute;inset:0;z-index:-2;background:#061320 url('/TA-14%20Authority%20Governance%20Lobby.png') center center/cover no-repeat}
+      .ta14-front__scene{position:absolute;inset:0;z-index:-2;background:#061320 url('/TA-14%20Authority%20Governance%20Entrance.png') center center/cover no-repeat}
       .ta14-front:after{content:'';pointer-events:none;position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,transparent 50%,rgba(1,10,20,.14) 70%,rgba(1,10,20,.75) 100%)}
       .ta14-front__actions{position:relative;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;padding:20px clamp(15px,3vw,55px) clamp(18px,3vh,36px)}
       .ta14-front__utility{position:absolute;z-index:3;top:14px;right:clamp(15px,3vw,55px);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;font:600 12px system-ui,sans-serif}

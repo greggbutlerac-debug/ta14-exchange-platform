@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import RoomArtwork from "@/components/workspace/room-artwork";
 import { RegistryNotificationDeliveryMount } from '@/components/workspace/registry-notification-delivery-mount';
 import { RegistryRegistrationJourneyPanel } from '@/components/workspace/registry-registration-journey-panel';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -366,7 +367,8 @@ export default function RegistryAdministrationInboxPage() {
         </div>
       </header>
 
-      <section className="hero">
+      <RoomArtwork src="/Registry%20Inbox_%20Futuristic%20Workflow%20Control.png" alt="Registry Inbox artwork with an AI operator, orbiting Earth and an illustrative workflow" note="Illustrative workflow only. The sample submission IDs and statuses in the image are fictional; use the actual live inbox counts and records below." actions={[{"label":"Open submission queue","href":"#registry-inbox-summary","x":77,"y":21,"w":22,"h":11},{"label":"Open reviewer assignment","href":"/workspace/ai-governance/registry/review","x":77,"y":33,"w":22,"h":11},{"label":"Track inbox status","href":"#registry-inbox-summary","x":77,"y":45,"w":22,"h":11}]} />
+<section className="hero">
         <div className="heroCopy">
           <p className="eyebrow">TA-14 REGISTRY ADMINISTRATION</p>
           <div className="heroTitleRow">
@@ -406,7 +408,7 @@ export default function RegistryAdministrationInboxPage() {
         </aside>
       </section>
 
-      <section className="summaryGrid" aria-label="Registry inbox summary">
+      <section id="registry-inbox-summary" className="summaryGrid" aria-label="Registry inbox summary">
         <button
           type="button"
           className={`summaryCard ${stateFilter === 'unread' ? 'summaryCardActive' : ''}`}

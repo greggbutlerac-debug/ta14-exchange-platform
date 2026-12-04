@@ -15,7 +15,7 @@ export const metadata = {
 const panel: React.CSSProperties = { border: "1px solid rgba(148,163,184,.28)", borderRadius: 18, padding: 24, background: "rgba(15,23,42,.58)" };
 
 export default function ExaminationEnginePage() {
-  return <main style={{ maxWidth: 1180, margin: "0 auto", padding: "44px 24px 80px", color: "#e5e7eb" }}>
+  return <main style={{ maxWidth: 1180, margin: "0 auto", padding: "44px 24px 80px", color: "#e5e7eb" }}><figure style={{margin:"20px auto",width:"100%",maxWidth:1180,position:"relative",zIndex:1}}><img src="/Consequence%20Examination%20Engine.png" alt="Consequence Examination Engine — illustrative artwork" style={{display:"block",width:"100%",height:"auto",borderRadius:16}}/><figcaption style={{fontSize:12,color:"#91a9ba",marginTop:6}}>Illustrative artwork · live controls and records below.</figcaption></figure>
     <header style={{ marginBottom: 34 }}>
       <p style={{ letterSpacing: ".16em", textTransform: "uppercase", color: "#94a3b8", fontSize: 12 }}>TA-14 Exchange · Executable Examination Infrastructure</p>
       <h1 style={{ fontSize: "clamp(2.2rem, 5vw, 4.5rem)", lineHeight: 1.02, margin: "10px 0 18px" }}>Consequence Examination Engine</h1>
@@ -25,7 +25,7 @@ export default function ExaminationEnginePage() {
         <Link href="/artifacts/founding-demonstrations" style={{ color: "#fff" }}>Founding Demonstrations →</Link>
         <Link href="/artifacts/interoperability-examinations" style={{ color: "#fff" }}>Interoperability Examinations →</Link>
       </div>
-    </header>
+    </header><figure style={{margin:"20px auto",width:"100%",maxWidth:1180,position:"relative",zIndex:1}}><img src="/Consequence%20Examination%20Engine%20Interface.png" alt="Consequence Examination Engine Interface — illustrative artwork" style={{display:"block",width:"100%",height:"auto",borderRadius:16}}/><figcaption style={{fontSize:12,color:"#91a9ba",marginTop:6}}>Illustrative artwork · live controls and records below.</figcaption></figure>
 
     <section style={{ ...panel, marginBottom: 24, borderColor: "rgba(251,191,36,.35)" }}>
       <p style={{ color: "#fbbf24", marginTop: 0, fontWeight: 800 }}>FIRST COMMON EXAMINATION INSTRUMENT · PRE-FREEZE</p>

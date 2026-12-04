@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import RoomArtwork from "@/components/workspace/room-artwork";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 
 type Determination = "ALLOW" | "HOLD" | "DENY" | "ESCALATE";
@@ -428,6 +430,8 @@ export default function ArtifactVerificationCenterPage() {
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
       <div className="grid-floor" />
+      <RoomArtwork src="/TA-14%20Lunar%20Verification%20Center.png" alt="TA-14 Execution Artifact Verification Center seen from a cratered moon, with Earthrise, brilliant stars and nebulae" note="Concept artwork only. The pictured verification marks are illustrations—not evidence of a completed inspection. Resolve artifacts and run verification using the live controls below." />
+
       <section className="hero">
         <div className="hero-copy">
           <p className="eyebrow">TA-14 Authority · Door Eight · Public verification surface</p>

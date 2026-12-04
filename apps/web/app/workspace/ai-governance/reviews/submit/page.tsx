@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import RoomArtwork from "@/components/workspace/room-artwork";
+
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 
 type MessageCategory =
@@ -811,6 +813,8 @@ export default function ReviewsResponsesSubmitPage() {
           </Link>
         </nav>
       </header>
+
+      <RoomArtwork src="/Governed%20Messaging%20Intake%20in%20Deep%20Space.png" alt="TA-14 Governed Messaging Intake in deep space, with an Earthrise, galaxies, holographic messages and review pathways" note="Illustrative intake workflow only. Submission receipts, publication permissions and review status must come from the actual governed form and server records below." />
 
       <section className="hero">
         <div className="eyebrow">

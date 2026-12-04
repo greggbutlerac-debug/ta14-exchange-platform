@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import RoomArtwork from "@/components/workspace/room-artwork";
 
 type Partner = {
   name: string;
@@ -140,7 +141,8 @@ export default function PartnerReviewNetworkWorkspacePage() {
       `}</style>
 
       <div className="prn-shell">
-        <section className="prn-hero">
+        <RoomArtwork src="/Partner%20Review%20Network%20Command%20Center.png" alt="Partner Review Network concept showing independent reviewers collaborating around an orbital Earth display" note="Concept illustration only. The individuals and collaboration screens are not claims about actual reviewers or active partner engagements. Current pathways appear below." actions={[{"label":"Explore current review network","href":"#network","x":79,"y":19,"w":20,"h":10},{"label":"Explore review methodologies","href":"#architecture","x":79,"y":42,"w":20,"h":10}]} />
+<section className="prn-hero">
           <div className="prn-kicker">Independent Governance Network</div>
           <h1 className="prn-title">TA-14 <span>Partner Review Network</span></h1>
           <p className="prn-lead">

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import RoomArtwork from "@/components/workspace/room-artwork";
 import { useEffect, useMemo, useState } from "react";
 
 type Draft = {
@@ -67,11 +68,13 @@ export default function EntityReviewPage() {
   return <main>
     <header><div><b>TA-14 AUTHORITY GOVERNANCE INSTITUTION</b><small>Entity Review · Preparation Workspace</small></div><nav><Link href="/">Institution Home</Link><Link href="/workspace/ai-governance">AI Governance Exchange</Link></nav></header>
 
-    <section className="hero"><p className="eyebrow">ENTITY REVIEW · GOVERNED INTAKE</p><h1>Build the package locally. <em>Cross the institutional boundary only through authoritative submission.</em></h1><p>This workspace prepares a bounded Entity Review package. Browser storage can preserve a draft, but it cannot submit, register, freeze, publish, or create institutional standing.</p><div className="rule"><strong>NO AUTHORITATIVE RECORD · NO AUTHORITATIVE STATUS</strong><span>A TA-14 submission receipt, Registry identifier, finalization timestamp, or publication state must come from server-side institutional state.</span></div></section>
+    <RoomArtwork src="/TA-14%20Entity%20Review%20Control%20Room.png" alt="Entity Review concept showing a holographic entity model and identity, authority and standing checkpoints" note="Illustrative concept only. The pictured verification marks do not indicate real standing, approval, or submission. Use the local draft controls and actual status below." actions={[{"label":"Start local entity review","href":"#entity-review-fields","x":79,"y":15,"w":20,"h":11},{"label":"View and prepare entity attributes","href":"#entity-review-fields","x":79,"y":28,"w":20,"h":11}]} />
+
+<section className="hero"><p className="eyebrow">ENTITY REVIEW · GOVERNED INTAKE</p><h1>Build the package locally. <em>Cross the institutional boundary only through authoritative submission.</em></h1><p>This workspace prepares a bounded Entity Review package. Browser storage can preserve a draft, but it cannot submit, register, freeze, publish, or create institutional standing.</p><div className="rule"><strong>NO AUTHORITATIVE RECORD · NO AUTHORITATIVE STATUS</strong><span>A TA-14 submission receipt, Registry identifier, finalization timestamp, or publication state must come from server-side institutional state.</span></div></section>
 
     <section className="status"><article><span>LOCAL READINESS</span><strong>{score}%</strong><p>{ready ? "READY TO SUBMIT THROUGH AUTHORITATIVE INTAKE" : "DRAFT IN PROGRESS"}</p></article><article><span>CURRENT STANDING</span><strong>LOCAL ONLY</strong><p>Not submitted · Not registered · Not frozen</p></article><article><span>PUBLICATION</span><strong>SEPARATE</strong><p>Registration never implies publication.</p></article></section>
 
-    <section className="workspace"><div className="notice"><b>Institutional boundary</b><p>This page intentionally does not manufacture a “submitted” state or local submission receipt. When an authoritative submission endpoint is connected, the server response—not localStorage—must supply the submission identifier and timestamp.</p></div><div className="grid">
+    <section id="entity-review-fields" className="workspace"><div className="notice"><b>Institutional boundary</b><p>This page intentionally does not manufacture a “submitted” state or local submission receipt. When an authoritative submission endpoint is connected, the server response—not localStorage—must supply the submission identifier and timestamp.</p></div><div className="grid">
       {field("Entity / architecture name", "entityName")}{field("Responsible contact email", "contactEmail")}{field("Bounded capability", "capability")}{field("Frozen version / release", "version")}{field("Exact bounded claim", "claim", 5)}{field("Explicit non-claims", "nonClaims", 5)}{field("Scope and exclusions", "scope", 5)}{field("Authority basis", "authority", 5)}{field("Evidence summary and continuity", "evidence", 6)}
       <label><span>Confidentiality boundary</span><select value={draft.confidentiality} onChange={e => set("confidentiality", e.target.value)}><option>Bounded review only</option><option>Public evidence allowed</option><option>Private review with public finding</option><option>Confidential review only</option></select></label>
       <label><span>Publication permission</span><select value={draft.publication} onChange={e => set("publication", e.target.value)}><option>No publication without separate written permission</option><option>Case study subject to mutual approval</option><option>Public case study permitted</option><option>Anonymous case study permitted</option><option>Finding only; no case study</option></select></label>

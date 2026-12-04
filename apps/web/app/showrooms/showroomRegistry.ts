@@ -13,7 +13,7 @@ export const showroomCollections=[
 ] as const;
 
 export const showroomRooms=[
-['Recursive Consequence Governance · RCG-001','/showrooms/recursive-consequence-governance','GOVERNANCE & ARCHITECTURES','Twelve educational exhibits PDF narration synthetic recursive consequence examination right to act again unresolved obligations revocation continuity'],
+['Fully Governed Building Automation (FGBA) · Proposed Architecture and Commissioning Requirements','/showrooms/fully-governed-building-automation','BUILDINGS & HVAC','TA14-FGBA-001 v1.0 publicly published Zenodo DOI 10.5281/zenodo.24787064 fourteen illustrated normative proposed requirements FGBA-R01 to R14 Samantha browser narration synthetic interactive damper scenario cross-system consequence governance FGBA-X01 Reality of Execution Records RER independent outcome verification adversarial commissioning no field examination or certification'],
 ['Beyond Air Quality Guidelines · WHO Independent Technical Proposal · TA14-WHO-001','/global-institutional-engagement/who-air-quality-guidelines','COUNTRIES & PUBLIC INSTITUTIONS','Independent non-WHO affiliated technical proposal 15-page v0.1 private review 14 guided lessons Samantha narration twelve curated illustrations two text-led lessons W01-W16 original requirements from PDF synthetic missing-hours and classroom wildfire evidence authority standing consequence verification equity scientific invitation pending independent review'],
 ['Autonomous Building Governance Commissioning · ABGC-001','/showrooms/autonomous-building-governance-commissioning','BUILDINGS & HVAC','Nine illustrated exhibits 24-page foundational proposed technical specification 33 requirements sixteen examination protocols T01 to T16 synthetic intake damper interactive ALLOW HOLD DENY ESCALATE admissible evidence applicable authority established standing execution time governance continuity independent validation outstanding not examined'],
 ['Governance Commissioning · Commissioning the Right to Act','/showrooms/governance-commissioning','BUILDINGS & HVAC','GC-01 proposed framework ten illustrative exhibits PDF synthetic eight-scenario outdoor-air intake damper commissioning examination admissible evidence applicable authority established standing bypass resistance governed continuity independent review HOLD NOT EXAMINED no field tests or certification'],
@@ -184,6 +184,7 @@ export const showroomRooms=[
 ['School Atmospheric Integrity Demonstration','/showrooms/school-atmospheric-integrity','ENVIRONMENT & ATMOSPHERIC INTEGRITY','schools indoor air atmospheric integrity evidence authority authorized intervention outcome'],
 ['What Does Proof Authorize?','/showrooms/what-does-proof-authorize','EXAMINATIONS & DEMONSTRATIONS','proof evidence authority standing consequence authorization examination'],
 ['The Consequence Wars · Episode 1','/showrooms/the-consequence-wars','AI & MACHINE INTELLIGENCE','cinematic interactive fictional governance AEA execution boundary evidence authority standing'],
+['Recursive Consequence Governance · RCG-001','/showrooms/recursive-consequence-governance','GOVERNANCE & ARCHITECTURES','Twelve educational exhibits PDF narration synthetic recursive consequence examination right to act again unresolved obligations revocation continuity'],
 ] as const;
 
 export const showroomCount = showroomRooms.length;

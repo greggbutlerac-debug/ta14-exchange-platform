@@ -77,7 +77,12 @@ export default function EnvironmentalRecordsPage() {
         </nav>
       </header>
 
-      <section className="hero shell">
+      <div className="ta14-approved-artwork" style={{position:"relative",width:"100%",maxWidth:1600,margin:"20px auto",overflow:"hidden",borderRadius:20,aspectRatio:"1648 / 928"}}>
+<img src="/Environmental%20Records%20Workspace%20at%20Sunrise.png" alt="environmental records workspace illustration" style={{display:"block",width:"100%",height:"100%",objectFit:"contain"}} />
+<Link aria-label="Open Environmental Record Interpreter" style={{position:"absolute",left:"35%",top:"81.5%",width:"30%",height:"13%",display:"block",borderRadius:12,background:"transparent",border:0,cursor:"pointer",padding:0,zIndex:2}} href="/workspace/environmental-records/interpreter"/>
+<Link aria-label="Create a Governed Record" style={{position:"absolute",left:"68.5%",top:"81.5%",width:"29.5%",height:"13%",display:"block",borderRadius:12,background:"transparent",border:0,cursor:"pointer",padding:0,zIndex:2}} href="/workspace/governed-records/builder"/>
+</div>
+<section className="hero shell">
         <div className="heroCopy">
           <p className="eyebrow">ENVIRONMENTAL RECORDS WORKSPACE</p>
           <h1>Make environmental reality governable without reducing it to a score.</h1>

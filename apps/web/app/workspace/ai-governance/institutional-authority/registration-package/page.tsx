@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import RoomArtwork from "@/components/workspace/room-artwork";
 
 const records = [
   {
@@ -57,7 +58,8 @@ export default function RegistrationPackage() {
         <Link href="/workspace/ai-governance/registry" className="registryLink">Registry →</Link>
       </header>
 
-      <section className="hero shell">
+      <RoomArtwork src="/TA-14%20Institutional%20Authority%20Control%20Room.png" alt="Institutional Authority artwork with a futuristic tribunal, AI observer, orbital Earth and authorization boundaries" note="Concept illustration only. Approval, standing, and execution permissions must be established through actual institutional records—not the pictured checks." actions={[{"label":"Review authority source","href":"/workspace/ai-governance/institutional-authority","x":80,"y":15,"w":19,"h":10},{"label":"Inspect governing records","href":"#records","x":80,"y":62,"w":19,"h":10},{"label":"Inspect institutional continuation","href":"/workspace/ai-governance/registry/institutional-continuation","x":79,"y":75,"w":20,"h":10}]} />
+<section className="hero shell">
         <div className="heroCopy">
           <div className="eyebrow">INSTITUTIONAL DUE DILIGENCE · BEFORE CONSEQUENCE-BEARING COMMITMENT</div>
           <h1>
