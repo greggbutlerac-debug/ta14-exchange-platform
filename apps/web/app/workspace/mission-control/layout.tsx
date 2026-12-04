@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { requireUser } from "../../../lib/auth/require-user";
+import { createClient } from "../../../lib/supabase/server";
+import { notFound } from "next/navigation";
 
 const linkStyle = {
   display: "inline-flex",
@@ -15,7 +16,10 @@ const linkStyle = {
 } as const;
 
 export default async function MissionControlLayout({ children }: { children: ReactNode }) {
-  await requireUser();
+  const auth = await createClient();
+  const { data: { user }, error } = await auth.auth.getUser();
+  const ownerId = (process.env.TA14_SEO_OWNER_USER_ID || process.env.TA14_REVENUE_OWNER_USER_ID || "").trim();
+  if (error || !user || !ownerId || user.id !== ownerId) notFound();
 
   return (
     <>
