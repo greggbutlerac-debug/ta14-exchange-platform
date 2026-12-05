@@ -149,6 +149,19 @@ const mobileNavigation = [
   academyNavigation[8],
 ];
 
+const academyArtwork: Record<string, string> = {
+  "/academy": "TA-14 Academy_ Governance Learning Hub.png",
+  "/academy/start": "TA-14 Academy_ Start Here.png",
+  "/academy/dashboard": "TA-14 Academy Mission Control.png",
+  "/academy/architecture-explorer": "TA-14 Academy Architecture Explorer.png",
+  "/academy/24-link-architecture": "24-Link Architecture Core.png",
+  "/academy/routes": "Route Reading Center_ Four Futures.png",
+  "/academy/simulator": "TA-14 Academy Simulation Center.png",
+  "/academy/review": "TA-14 Evidence Review Workspace.png",
+  "/academy/assessment": "TA-14 Academy Assessment Center.png",
+  "/academy/credential-dashboard": "TA-14 Academy Credential Center.png"
+};
+
 const STORAGE_KEY = 'ta14-academy-completed-lessons-v1';
 
 function readCompletedLessons(): string[] {
@@ -548,6 +561,8 @@ export default function AcademyLayout({ children }: { children: ReactNode }) {
           font-size: .57rem;
           line-height: 1.45;
         }
+
+        .academy-room-artwork { margin: 0; padding: 0; position: relative; width: 100%; overflow: hidden; }
 
         .academy-content {
           position: relative;
@@ -1008,7 +1023,15 @@ export default function AcademyLayout({ children }: { children: ReactNode }) {
         <span style={{ width: `${progress}%` }} />
       </div>
 
-      <div className="academy-content">{children}</div>
+      <div className="academy-content">
+        {academyArtwork[pathname] && (
+          <div className="academy-room-artwork">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/${encodeURIComponent(academyArtwork[pathname])}`} alt={academyNavigation.find(item => item.href === pathname)?.label ?? 'TA-14 Academy'} style={{display:'block',width:'100%',height:'auto'}} />
+          </div>
+        )}
+        {children}
+      </div>
 
       <nav className="academy-mobile-nav" aria-label="Mobile Academy navigation">
         {mobileNavigation.map((item) => {
