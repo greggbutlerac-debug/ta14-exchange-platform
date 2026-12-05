@@ -1,6 +1,5 @@
 'use client';
 
-import {useState} from 'react';
 import SamanthaNarration from '../../components/SamanthaNarration';
 
 const base='/showrooms/management-systems-to-governed-consequences';
@@ -51,14 +50,7 @@ script:'Reality of Execution Records preserve the distinction between a proposed
 ];
 
 export default function Showroom(){
- const [index,setIndex]=useState(0);
- const lesson=lessons[index];
 
- function navigate(n:number){
-   if(n<0||n>=lessons.length)return;
-   if('speechSynthesis' in window)window.speechSynthesis.cancel();
-   setIndex(n);
- }
 
  return (
  <main style={{background:'#07121f',color:'#eef4fa',minHeight:'100vh',padding:'32px 20px'}}>
@@ -75,16 +67,11 @@ export default function Showroom(){
  <a href={`${base}/TA14-ISO-HS-001_v1.2_Public_Educational_Edition.pdf`} style={{color:'#d9b86c'}}>Read the research monograph →</a>
  </header>
 
- <nav aria-label="Exhibits" style={{display:'flex',gap:10,flexWrap:'wrap',marginBottom:24}}>
- {lessons.map((l,i)=>
- <button key={i} onClick={()=>navigate(i)}
- aria-current={index===i?'step':undefined}
- style={{padding:'12px 18px',border:'1px solid #d9b86c',borderRadius:6,background:index===i?'#d9b86c':'#102438',color:index===i?'#07121f':'white',cursor:'pointer'}}>
- {String(i+1).padStart(2,'0')}
- </button>)}
+ <nav aria-label="Exhibits" style={{display:'flex',gap:10,flexWrap:'wrap',marginBottom:32}}>
+ {lessons.map((l,i)=><a key={i} href={`#exhibit-${i+1}`} style={{padding:'10px 16px',border:'1px solid #d9b86c',color:'#d9b86c',borderRadius:6}}>{String(i+1).padStart(2,'0')} · {l.title}</a>)}
  </nav>
-
- <section>
+ {lessons.map((lesson,index)=>
+ <section key={index} id={`exhibit-${index+1}`} style={{marginBottom:72,scrollMarginTop:32,borderBottom:'1px solid #53677b',paddingBottom:40}}>
  <p style={{color:'#d9b86c'}}>EXHIBIT {index+1} / 7</p>
  <h2 style={{fontSize:36}}>{lesson.title}</h2>
  <div style={{background:'#102438',padding:22,borderRadius:12,marginBottom:24}}>
@@ -93,13 +80,11 @@ export default function Showroom(){
  </div>
 
  <img src={`${base}/exhibit-${index+1}.png`}
- alt={lesson.title}
+ alt={lesson.title} loading={index===0?'eager':'lazy'}
  style={{width:'100%',height:'auto',borderRadius:12}}/>
 
  <div style={{padding:'24px 0'}}>
- <SamanthaNarration key={index}
- lessons={lessons} lessonIndex={index}
- script={lesson.script}/>
+ <SamanthaNarration key={index} lessons={lessons} lessonIndex={index} script={lesson.script}/>
  <details style={{marginTop:18}}>
  <summary>Narration transcript</summary>
  <p>{lesson.script}</p>
@@ -111,11 +96,7 @@ export default function Showroom(){
  <p>{lesson.learned}</p>
  </div>
 
- <div style={{display:'flex',justifyContent:'space-between',marginTop:28}}>
- <button disabled={index===0} onClick={()=>navigate(index-1)}>← Previous exhibit</button>
- <button disabled={index===6} onClick={()=>navigate(index+1)}>Next exhibit →</button>
- </div>
- </section>
+ </section>)}
 
  <footer style={{marginTop:60,borderTop:'1px solid #53677b',paddingTop:24,color:'#b7c9dc'}}>
  <h3>Research and institutional boundaries</h3>
