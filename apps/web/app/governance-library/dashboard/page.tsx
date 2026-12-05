@@ -1,5 +1,7 @@
 "use client";
 
+import GovernanceRoomHero from "../room-hero";
+
 import Link from "next/link";
 import {
   getGovernanceLibraryStatistics,
@@ -196,6 +198,8 @@ export default function GovernanceLibraryDashboardPage() {
             Build TA-14 Route →
           </Link>
         </div>
+
+                <GovernanceRoomHero image="TA-14 Governance Library Command Center.png" alt="Governance Library Command Center — cinematic TA-14 illustration" />
 
         <header className="hero">
           <div className="heroMark">

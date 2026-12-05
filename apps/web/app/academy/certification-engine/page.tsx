@@ -495,6 +495,7 @@ export default function CertificationEnginePage() {
 
   return (
     <main className="engine-shell">
+      <div role="note" style={{padding:"10px 20px",fontSize:"13px",color:"#a8bacb",background:"#101b2b",borderBottom:"1px solid #294052"}}>Illustrative workspace · Synthetic demonstration records; not evidence of actual enrollment, credentials, accreditation or institutional authorization.</div>
       <style>{`
         :root { color-scheme: dark; }
         * { box-sizing: border-box; }

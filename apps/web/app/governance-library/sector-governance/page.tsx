@@ -1,5 +1,7 @@
 "use client";
 
+import GovernanceRoomHero from "../room-hero";
+
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { CSSProperties } from "react";
@@ -852,6 +854,8 @@ export default function SectorGovernancePage() {
           <div className="topStatus"><span /> Institutional sector resolution</div>
           <Link href="/governance-library/applicability" className="topAction">Resolve Applicability <Arrow /></Link>
         </header>
+
+                <GovernanceRoomHero image="Sector Governance Command Center.png" alt="Sector Governance — cinematic TA-14 illustration" />
 
         <section className="hero">
           <div className="heroSeal"><span>SG</span><small>TA-14</small></div>

@@ -1,5 +1,7 @@
 "use client";
 
+import GovernanceRoomHero from "../room-hero";
+
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
@@ -1105,6 +1107,8 @@ export default function StandardsPage() {
             Open Law & Standards →
           </Link>
         </div>
+
+                <GovernanceRoomHero image="Governance Library_ Technical Modernization.png" alt="Standards Codes and Technical Modernization — cinematic TA-14 illustration" />
 
         <header className="hero">
           <div className="heroSeal">

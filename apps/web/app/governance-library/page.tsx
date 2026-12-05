@@ -1,5 +1,7 @@
 "use client";
 
+import GovernanceRoomHero from "./room-hero";
+
 import Link from "next/link";
 import { useMemo, useState, type CSSProperties } from "react";
 
@@ -389,6 +391,8 @@ export default function GovernanceLibraryPage() {
             Institutional Home →
           </Link>
         </nav>
+
+                <GovernanceRoomHero image="Authority Governance Library.png" alt="TA-14 Governance Library entrance — cinematic TA-14 illustration" />
 
         <header className="hero">
           <div className="heroContent">

@@ -488,6 +488,7 @@ export default function InstructorConsolePage() {
 
   function exportInstructorReport() {
     downloadJson("ta14-academy-instructor-report.json", {
+      recordClassification: "SYNTHETIC_DEMONSTRATION",
       generatedAt: new Date().toISOString(),
       summary: { activeLearners, averageProgress, pendingReviews: pendingCount, atRisk: atRiskCount, watch: watchCount },
       cohorts,
@@ -506,7 +507,7 @@ export default function InstructorConsolePage() {
           <span className="section-name">Instructor Console</span>
         </div>
         <div className="top-actions">
-          <span className={`save-state ${saved ? "is-saving" : ""}`}>{saved ? "Saved locally" : "Workspace current"}</span>
+          <span className={`save-state ${saved ? "is-saving" : ""}`}>{saved ? "Saved locally" : "Demo workspace current"}</span>
           <button className="button ghost" onClick={exportInstructorReport}>Export report</button>
           <Link className="button primary" href="/academy/dashboard">Learner view</Link>
         </div>
@@ -514,7 +515,7 @@ export default function InstructorConsolePage() {
 
       <section className="hero">
         <div>
-          <p className="eyebrow">FACULTY WORKSPACE · GOVERNED LEARNING OVERSIGHT</p>
+          <p className="eyebrow">ILLUSTRATIVE FACULTY WORKSPACE · GOVERNED LEARNING OVERSIGHT</p>
           <h1>Instructor Console</h1>
           <p className="hero-copy">
             Review learner evidence, identify intervention needs, preserve attributable findings, and manage Academy cohorts without confusing course completion with operational authority.
@@ -766,7 +767,7 @@ export default function InstructorConsolePage() {
       )}
 
       <footer className="academy-footer">
-        <div><strong>TA-14 Academy</strong><span>Instructor Console · Faculty workspace</span></div>
+        <div><strong>TA-14 Academy</strong><span>Instructor Console · Demonstration workspace</span></div>
         <div className="footer-links"><Link href="/academy">Academy home</Link><Link href="/academy/credential-dashboard">Credentials</Link><Link href="/academy/assessment">Assessment</Link></div>
       </footer>
 

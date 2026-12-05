@@ -1603,6 +1603,7 @@ export default function EnterpriseManagementPage() {
 
   return (
     <main className="min-h-screen bg-[#050816] text-slate-100">
+      <div role="note" style={{padding:"10px 20px",fontSize:"13px",color:"#a8bacb",background:"#101b2b",borderBottom:"1px solid #294052"}}>Illustrative workspace · Synthetic demonstration records; not evidence of actual enrollment, credentials, accreditation or institutional authorization.</div>
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <div
           className={cx(
