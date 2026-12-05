@@ -745,6 +745,7 @@ export default function AccreditationCenterPage() {
 
   return (
     <main className="page-shell">
+      <div role="note" style={{padding:"10px 20px",fontSize:"13px",color:"#a8bacb",background:"#101b2b",borderBottom:"1px solid #294052"}}>Illustrative workspace · Synthetic demonstration records; not evidence of actual enrollment, credentials, accreditation or institutional authorization.</div>
       <div className="orb orb-one" />
       <div className="orb orb-two" />
       <div className="grid-overlay" />

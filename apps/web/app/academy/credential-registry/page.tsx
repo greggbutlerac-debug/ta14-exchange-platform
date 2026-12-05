@@ -1040,6 +1040,7 @@ export default function CredentialRegistryPage() {
 
   return (
     <main className="page-shell">
+      <div role="note" style={{padding:"10px 20px",fontSize:"13px",color:"#a8bacb",background:"#101b2b",borderBottom:"1px solid #294052"}}>Illustrative workspace · Synthetic demonstration records; not evidence of actual enrollment, credentials, accreditation or institutional authorization.</div>
       <div className="stars stars-a" />
       <div className="stars stars-b" />
       <div className="orb orb-one" />
