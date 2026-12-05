@@ -517,6 +517,9 @@ export default function RiskManagementPage() {
           </Link>
         </header>
 
+        <div style={{ marginTop: "24px", borderRadius: "18px", overflow: "hidden" }}>
+          <img src="/Futuristic%20Institutional%20Risk%20Management%20Complex.png" alt="Illustration of the TA-14 institutional risk management complex" style={{ display: "block", width: "100%", height: "auto" }} />
+        </div>
         <section className="hero">
           <div className="heroCopy">
             <p className="eyebrow">TA-14 AUTHORITY GOVERNANCE INSTITUTION</p>
