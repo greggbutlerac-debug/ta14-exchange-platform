@@ -374,6 +374,10 @@ export default function AssurancePage() {
           </Link>
         </div>
 
+        <figure className="libraryEntranceArtwork" aria-label="assurance entrance artwork">
+          <img src="/AI%20Governance%20Assurance%20Control%20Center.png" alt="Conceptual TA-14 assurance governance library environment" loading="eager" decoding="async" style={{ display: "block", width: "100%", height: "auto" }} />
+        </figure>
+
         <header className="hero">
           <div className="heroSeal">
             <span>GA</span>
@@ -903,6 +907,19 @@ export default function AssurancePage() {
       </div>
 
       <style jsx>{`
+        .libraryEntranceArtwork {
+          position: relative;
+          z-index: 1;
+          width: 100%;
+          margin: 24px 0 0;
+          overflow: hidden;
+          border: 1px solid rgba(103, 218, 235, 0.27);
+          border-radius: 20px;
+          background: #051521;
+          box-shadow: 0 20px 64px rgba(0, 0, 0, 0.25);
+        }
+        .libraryEntranceArtwork img { width: 100%; height: auto; }
+
         .assurancePage {
           position: relative;
           min-height: 100vh;

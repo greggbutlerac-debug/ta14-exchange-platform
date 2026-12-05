@@ -373,6 +373,10 @@ export default function TestingPage() {
           </Link>
         </div>
 
+        <figure className="libraryEntranceArtwork" aria-label="testing entrance artwork">
+          <img src="/AI%20Governance%20Testing%20Command%20Center.png" alt="Conceptual TA-14 testing governance library environment" loading="eager" decoding="async" style={{ display: "block", width: "100%", height: "auto" }} />
+        </figure>
+
         <header className="hero">
           <div className="heroSeal">
             <span>GT</span>
@@ -902,6 +906,19 @@ export default function TestingPage() {
       </div>
 
       <style jsx>{`
+        .libraryEntranceArtwork {
+          position: relative;
+          z-index: 1;
+          width: 100%;
+          margin: 24px 0 0;
+          overflow: hidden;
+          border: 1px solid rgba(103, 218, 235, 0.27);
+          border-radius: 20px;
+          background: #051521;
+          box-shadow: 0 20px 64px rgba(0, 0, 0, 0.25);
+        }
+        .libraryEntranceArtwork img { width: 100%; height: auto; }
+
         .testingPage {
           position: relative;
           min-height: 100vh;
