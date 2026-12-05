@@ -1,5 +1,7 @@
 "use client";
 
+import GovernanceRoomHero from "../room-hero";
+
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
@@ -372,6 +374,8 @@ export default function GovernanceRouteRecommendationsPage() {
             Build a Route →
           </Link>
         </div>
+
+        <GovernanceRoomHero image="Futuristic Governance Campus at Sunrise.png" alt="TA-14 Governance Route Recommendations futuristic campus with branching pathways" />
 
         <header className="hero">
           <div className="heroSeal">
