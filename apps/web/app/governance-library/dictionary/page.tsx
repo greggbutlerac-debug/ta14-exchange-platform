@@ -1,5 +1,7 @@
 "use client";
 
+import GovernanceRoomHero from "../room-hero";
+
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
@@ -765,6 +767,8 @@ export default function GovernanceDictionaryPage() {
             Run Applicability →
           </Link>
         </div>
+
+                <GovernanceRoomHero image="AI Governance Dictionary in a Cosmic Library.png" alt="AI Governance Dictionary — cinematic TA-14 illustration" />
 
         <header className="hero">
           <div className="heroSeal">

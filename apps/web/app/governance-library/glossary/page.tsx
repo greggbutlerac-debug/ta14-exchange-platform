@@ -1,5 +1,7 @@
 "use client";
 
+import GovernanceRoomHero from "../room-hero";
+
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
@@ -194,6 +196,8 @@ export default function GovernanceLibraryGlossaryPage() {
             Open Dictionary →
           </Link>
         </div>
+
+                <GovernanceRoomHero image="TA-14 Governance Glossary Interface.png" alt="Governance Glossary — cinematic TA-14 illustration" />
 
         <header className="hero">
           <div className="heroSeal">
