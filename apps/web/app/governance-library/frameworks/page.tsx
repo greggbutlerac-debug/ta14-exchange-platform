@@ -1,5 +1,7 @@
 "use client";
 
+import GovernanceRoomHero from "../room-hero";
+
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
@@ -585,6 +587,8 @@ export default function FrameworksPage() {
             Open Crosswalks →
           </Link>
         </div>
+
+                <GovernanceRoomHero image="Institutional Governance Command Center.png" alt="Institutional Governance Frameworks — cinematic TA-14 illustration" />
 
         <header className="hero">
           <div className="heroSeal">

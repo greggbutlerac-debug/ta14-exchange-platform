@@ -1,5 +1,7 @@
 "use client";
 
+import GovernanceRoomHero from "../room-hero";
+
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
@@ -789,6 +791,8 @@ export default function GovernanceLibraryRegulationsPage() {
             Determine Applicability →
           </Link>
         </div>
+
+                <GovernanceRoomHero image="Governance Library_ Regulations & Implementation Center.png" alt="Regulations and Implementation Center — cinematic TA-14 illustration" />
 
         <header className="hero">
           <div className="heroSeal">
