@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Transparent Air | Get the Diagnosis Right',
     description:
-      'Transparent Air offers a $29 AC diagnostic service call credited toward an approved repair in eligible South Pinellas service areas, making the diagnostic trip effectively free with repair. Separate $49 second opinions are available.',
+      'Transparent Air offers a $80 AC diagnostic service call credited toward an approved repair in eligible South Pinellas service areas, making the diagnostic trip effectively free with repair. The full $80 second-opinion fee is credited toward approved repairs performed by Transparent Air.',
     url: PAGE_URL,
     type: 'website',
   },
@@ -122,9 +122,9 @@ export default function TransparentAirPage() {
         <div className="wrap heroGrid">
           <div>
             <div className="eyebrow">Transparent Air · South Pinellas County, Florida</div>
-            <h1>AC not cooling? <em>FREE service call with repair.</em></h1>
+            <h1>$80 HVAC second opinion. <em>FREE with repair.</em></h1>
             <p className="lead">
-              The $29 diagnostic service-call charge is credited toward a repair you approve and have Transparent Air perform. If you decline the repair, the $29 fee applies. We show you the evidence before you authorize work.
+              Don't replace your contractor. Verify the recommendation. Your full $80 independent second-opinion fee is credited toward an approved repair performed by Transparent Air. If you decline the repair, the $80 fee applies.
             </p>
             <div className="trustRow">
               <span className="trustPill">4.9★ Google rating</span>
@@ -132,7 +132,7 @@ export default function TransparentAirPage() {
               <span className="trustPill">Greggory Don Butler personally performs second opinions</span>
             </div>
             <div className="actions">
-              <a className="btn primary" href={PHONE_HREF}>CALL FOR FREE SERVICE CALL OFFER · {PHONE_DISPLAY}</a>
+              <a className="btn primary" href={PHONE_HREF}>BOOK YOUR $80 SECOND OPINION · {PHONE_DISPLAY}</a>
               <a className="btn light" href={GOOGLE_BUSINESS_URL} target="_blank" rel="noopener noreferrer" data-transparent-air-proof="google-transparent-air-business-profile">
                 SEE TRANSPARENT AIR ON GOOGLE ↗
               </a>
@@ -178,7 +178,7 @@ export default function TransparentAirPage() {
         <div className="wrap proofGrid">
           <div className="proofItem"><span className="proofBig">4.9★</span><span className="proofSmall">Google rating</span></div>
           <div className="proofItem"><span className="proofBig">115</span><span className="proofSmall">Google reviews</span></div>
-          <div className="proofItem"><span className="proofBig">FREE*</span><span className="proofSmall">$29 diagnostic credited toward approved repair · $29 if declined</span></div>
+          <div className="proofItem"><span className="proofBig">FREE*</span><span className="proofSmall">$80 diagnostic credited toward approved repair · $80 if declined</span></div>
           <div className="proofItem"><span className="proofBig">386-337-7215</span><span className="proofSmall">Call Transparent Air</span></div>
         </div>
       </section>
@@ -198,15 +198,15 @@ export default function TransparentAirPage() {
             </div>
           </div>
           <div className="offer">
-            <div className="eyebrow" style={{color:'#087f89'}}>The AC repair diagnostic offer</div>
-            <div className="price">$29</div>
+            <div className="eyebrow" style={{color:'#087f89'}}>Independent HVAC second opinion</div>
+            <div className="price">$80</div>
             <div className="priceSub">diagnostic service call — credited toward an approved repair.</div>
             <p>
-              We inspect your AC, explain the evidence, and show you why a repair is necessary before you decide. If you approve the recommended repair performed by Transparent Air, we credit the $29 diagnostic trip charge toward that repair — making the diagnostic service call effectively free.
+              We inspect your AC, explain the evidence, and show you why a repair is necessary before you decide. If you approve the recommended repair performed by Transparent Air, we credit the $80 diagnostic trip charge toward that repair — making the diagnostic service call effectively free.
             </p>
-            <p style={{fontSize:13,color:'#6a7d82'}}>If you decline the repair, the $29 diagnostic service-call charge applies. Repairs are quoted separately and require your approval. The independent $49 second-opinion service remains a separate option.</p>
+            <p style={{fontSize:13,color:'#6a7d82'}}>If you decline the repair, the $80 diagnostic service-call charge applies. Repairs are quoted separately and require your approval. The full diagnostic fee is credited toward repairs performed by Transparent Air.</p>
             <div className="actions">
-              <a className="btn primary" href={PHONE_HREF}>BOOK THE $29 DIAGNOSTIC · {PHONE_DISPLAY}</a>
+              <a className="btn primary" href={PHONE_HREF}>BOOK THE $80 SECOND OPINION · {PHONE_DISPLAY}</a>
               <Link className="btn outline" href="/transparent-air/second-opinion">EXPLORE SECOND OPINIONS →</Link>
             </div>
           </div>
@@ -236,7 +236,7 @@ export default function TransparentAirPage() {
             </article>
             <article className="card">
               <h3>Told You Need a New AC?</h3>
-              <p><strong>$49 to verify a decision that could cost $10,000.</strong> Protect the decision before you replace the equipment.</p>
+              <p><strong>$80 to verify a decision that could cost $10,000.</strong> Protect the decision before you replace the equipment.</p>
               <p><Link href="/transparent-air/told-you-need-new-ac">VERIFY BEFORE YOU REPLACE →</Link></p>
             </article>
           </div>
@@ -259,7 +259,7 @@ export default function TransparentAirPage() {
           <p>Call Transparent Air and tell us what the system is doing.</p>
           <div className="actions">
             <a className="btn primary" href={PHONE_HREF}>CALL {PHONE_DISPLAY}</a>
-            <Link className="btn light" href="/transparent-air/second-opinion">BOOK THE $49 SECOND OPINION →</Link>
+            <Link className="btn light" href="/transparent-air/second-opinion">BOOK THE $80 SECOND OPINION →</Link>
             <a className="btn light" href={GOOGLE_BUSINESS_URL} target="_blank" rel="noopener noreferrer">SEE 4.9★ GOOGLE REVIEWS ↗</a>
           </div>
         </div>
