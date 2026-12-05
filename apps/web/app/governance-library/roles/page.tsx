@@ -779,6 +779,10 @@ export default function RolesPage() {
           <span>TA-14 Institutional Role Resolution</span>
           <Link href="/governance-library/authorities">Open Authorities →</Link>
         </nav>
+        <figure className="libraryEntranceArtwork" aria-label="roles entrance artwork">
+          <img src="/Futuristic%20Governance%20Council%20Chamber.png" alt="Conceptual TA-14 roles governance library environment" loading="eager" decoding="async" style={{ display: "block", width: "100%", height: "auto" }} />
+        </figure>
+
         <header className="hero">
           <div className="seal"><span>RR</span><small>TA-14</small></div>
           <p className="eyebrow">ROLES · RESPONSIBILITIES · DELEGATION · ACCOUNTABILITY</p>
@@ -922,6 +926,19 @@ export default function RolesPage() {
         </section>
       </div>
       <style jsx>{`
+        .libraryEntranceArtwork {
+          position: relative;
+          z-index: 1;
+          width: 100%;
+          margin: 24px 0 0;
+          overflow: hidden;
+          border: 1px solid rgba(103, 218, 235, 0.27);
+          border-radius: 20px;
+          background: #051521;
+          box-shadow: 0 20px 64px rgba(0, 0, 0, 0.25);
+        }
+        .libraryEntranceArtwork img { width: 100%; height: auto; }
+
         :global(*) {
           box-sizing: border-box;
         }

@@ -402,6 +402,10 @@ export default function GovernanceLibraryTopicMapPage() {
           </Link>
         </div>
 
+        <figure className="libraryEntranceArtwork" aria-label="topic map entrance artwork">
+          <img src="/Institutional%20Governance%20Topic%20Map.png" alt="Conceptual TA-14 topic map governance library environment" loading="eager" decoding="async" style={{ display: "block", width: "100%", height: "auto" }} />
+        </figure>
+
         <header className="hero">
           <div className="heroSeal">
             <span>TM</span>
@@ -985,6 +989,19 @@ export default function GovernanceLibraryTopicMapPage() {
       </div>
 
       <style jsx>{`
+        .libraryEntranceArtwork {
+          position: relative;
+          z-index: 1;
+          width: 100%;
+          margin: 24px 0 0;
+          overflow: hidden;
+          border: 1px solid rgba(103, 218, 235, 0.27);
+          border-radius: 20px;
+          background: #051521;
+          box-shadow: 0 20px 64px rgba(0, 0, 0, 0.25);
+        }
+        .libraryEntranceArtwork img { width: 100%; height: auto; }
+
         :global(*) {
           box-sizing: border-box;
         }
