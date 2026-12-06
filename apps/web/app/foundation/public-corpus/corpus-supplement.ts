@@ -185,6 +185,7 @@ export const AUTOMATEDBUILDINGS_CORPUS_RECORDS: CorpusRecord[] = [
 ];
 
 export const PATENT_CORPUS_RECORDS: CorpusRecord[] = [
+  {"id":"patent-19-910709","category":"PATENT","title":"Recursive Consequence Governance and Protected Execution Enforcement","date":"2026-11-30","year":2026,"identifier":"US 19/910,709","status":"FILED","sourceClass":"Author-reported US nonprovisional application; independent filing verification pending","tags":["patent application","not a granted patent"]},
   patent('63-940392','System and Method for Standardized HVAC Diagnostic Evaluation and Electrical Integrity Assessment','US 63/940,392','Patent Family 1 — Foundational Proof-Before-Action Diagnostic Governance'),
   patent('19-427932','System and Method for Standardized HVAC Diagnostic Evaluation and Electrical Integrity Assessment','US 19/427,932','Patent Family 1 — Foundational Proof-Before-Action Diagnostic Governance'),
   patent('63-957580','Analyzer-Driven Refrigerant Governor with Automated Charging and Evidentiary Compliance Recording','US 63/957,580','Patent Family 2 — Analyzer, Refrigerant Governor, and Controlled Corrective Action'),
@@ -220,6 +221,11 @@ export const PATENT_CORPUS_RECORDS: CorpusRecord[] = [
 ];
 
 export const ZENODO_ARCHITECTURE_RECORDS: CorpusRecord[] = [
+  {"id":"zenodo-dashboard-authoritygate-v2","category":"ZENODO","title":"TA-14 AuthorityGate: The Authority Between Decision and Consequence","date":"2026-12-06","year":2026,"author":"Greggory Don Butler","platform":"Zenodo","status":"INVENTORY_PENDING","sourceClass":"Author-supplied Zenodo dashboard, December 6, 2026; open access; version v2; direct DOI pending","tags":["Zenodo","open access","version v2"]},
+  {"id":"zenodo-dashboard-amsga-v21","category":"ZENODO","title":"Admissible Machine-Speed Governance Architecture (AMSGA): Foundational Architecture for the Independent Governance of Intelligence, Authority, Execution and Consequence at Machine Speed","date":"2026-12-05","year":2026,"author":"Greggory Don Butler","platform":"Zenodo","status":"PUBLIC_RECORD","identifier":"10.5281/zenodo.24868441","href":"https://doi.org/10.5281/zenodo.24868441","sourceClass":"Author-supplied Zenodo dashboard, December 6, 2026; open access; version 2.1; supplied DOI","tags":["Zenodo","open access","version 2.1"]},
+  {"id":"zenodo-dashboard-fgba","category":"ZENODO","title":"Fully Governed Building Automation (FGBA): Proposed Architecture, Commissioning Requirements and Standards","date":"2026-12-03","year":2026,"author":"Greggory Don Butler","platform":"Zenodo","status":"INVENTORY_PENDING","sourceClass":"Author-supplied Zenodo dashboard, December 6, 2026; open access; version 1.0; direct DOI pending","tags":["Zenodo","open access","version 1.0"]},
+  {"id":"zenodo-dashboard-authoritygate-v1","category":"ZENODO","title":"TA-14 AuthorityGate: The Authority Between Decision and Consequence","date":"2026-11-27","year":2026,"author":"Greggory Don Butler","platform":"Zenodo","status":"INVENTORY_PENDING","sourceClass":"Author-supplied Zenodo dashboard, December 6, 2026; open access; version 1.0; direct DOI pending","tags":["Zenodo","open access","version 1.0"]},
+  {"id":"zenodo-dashboard-acga","category":"ZENODO","title":"TA-14 Admissible Consequence Governance Architecture (ACGA) v1.0","date":"2026-11-26","year":2026,"author":"Greggory Don Butler","platform":"Zenodo","status":"INVENTORY_PENDING","sourceClass":"Author-supplied Zenodo dashboard, December 6, 2026; open access; version 1.0; direct DOI pending","tags":["Zenodo","open access","version 1.0"]},
   // Dashboard reconciliation (47 total uploads): these ten were absent from the
   // 27 architecture + 10 standards records. Search links are intentionally
   // provisional until exact Zenodo record IDs and access status are verified.
