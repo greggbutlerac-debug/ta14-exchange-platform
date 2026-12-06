@@ -159,7 +159,13 @@ const academyArtwork: Record<string, string> = {
   "/academy/simulator": "TA-14 Academy Simulation Center.png",
   "/academy/review": "TA-14 Evidence Review Workspace.png",
   "/academy/assessment": "TA-14 Academy Assessment Center.png",
-  "/academy/credential-dashboard": "TA-14 Academy Credential Center.png"
+  "/academy/credential-dashboard": "TA-14 Academy Credential Center.png",
+  "/academy/credential-registry": "TA-14 Credential Registry Hub.png",
+  "/academy/instructor-console": "TA-14 Academy Instructor Console.png",
+  "/academy/accreditation-center": "TA-14 Academy Accreditation Center.png",
+  "/academy/hvac/schools": "TA-14 Academy HVAC Workflow.png",
+  "/academy/what-is-a-route": "TA-14 Academy_ Governance Route Summit.png",
+  "/academy/hvac": "TA-14 Academy HVAC Technician System.png"
 };
 
 const STORAGE_KEY = 'ta14-academy-completed-lessons-v1';
