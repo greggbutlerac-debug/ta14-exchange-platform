@@ -5,6 +5,19 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
 const governanceRoomArtwork: Record<string, string> = {
+  "/governance-library": "TA-14 Governance Library Overview.png",
+  "/governance-library/dashboard": "TA-14 Governance Ecosystem.png",
+  "/governance-library/dictionary": "TA-14 AI Governance Dictionary.png",
+  "/governance-library/glossary": "TA-14 Governance Glossary Library.png",
+  "/governance-library/laws": "Futuristic Laws Governance Library.png",
+  "/governance-library/regulations": "TA-14 Regulations Governance Library.png",
+  "/governance-library/standards": "TA-14 Standards Governance Library.png",
+  "/governance-library/frameworks": "TA-14 Governance Frameworks Poster.png",
+  "/governance-library/principles": "TA-14 Principles_ Path to Governed Execution.png",
+  "/governance-library/crosswalks": "Governance Crosswalk Engine.png",
+  "/governance-library/testing": "TA-14 Governed Execution Control Room.png",
+  "/governance-library/coverage": "Consequence_ Governance in Action.png",
+  "/governance-library/assurance": "TA-14 Verification Control Center.png",
   "/governance-library/topics": "TA-14 Governance Library Hub.png",
   "/governance-library/timeline": "TA-14 Governance Timeline Journey.png",
   "/governance-library/jurisdiction": "TA-14 Academy_ Global Governance Network.png"
@@ -347,7 +360,7 @@ export default function GovernanceLibraryLayout({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={`/${encodeURIComponent(governanceRoomArtwork[pathname])}`}
-              alt={pathname === "/governance-library/topics" ? "Institutional governance topics" : pathname === "/governance-library/timeline" ? "Governance timeline" : "Governance jurisdictions"}
+              alt={`${pathname.split("/").pop() || "Governance Library"} artwork`}
               style={{ display: "block", width: "100%", height: "auto" }}
             />
           </div>
