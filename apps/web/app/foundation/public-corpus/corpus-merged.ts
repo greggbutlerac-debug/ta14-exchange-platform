@@ -104,6 +104,10 @@ function publicationIdentity(record: CorpusRecord) {
   if (record.category === 'ZENODO' && record.href) return `ZENODO:url:${normalizeUrl(record.href)}`;
   if (record.category === 'BOOK' && record.identifier) return `BOOK:identifier:${normalizeIdentifier(record.identifier)}`;
   if ((record.category === 'REPOSITORY' || record.category === 'SITE' || record.category === 'IMPLEMENTATION') && record.href) return `${record.category}:url:${normalizeUrl(record.href)}`;
+  // Unlinked deposits must retain distinct dated versions until DOI reconciliation.
+  if (record.category === 'ZENODO') return `ZENODO:fallback:${normalizeTitle(record.title)}:${record.date ?? record.year}:${(record.tags ?? []).filter(tag => /^(version |v\d)/i.test(tag)).join('|')}`;
+  // Keep separate publisher records for syndicated articles.
+  if (record.category === 'ARTICLE') return `ARTICLE:fallback:${normalizeTitle(record.platform ?? '')}:${normalizeTitle(record.title)}:${record.date ?? record.year}`;
   return `${categoryNamespace}:fallback:${normalizeTitle(record.title)}:${record.year}`;
 }
 
