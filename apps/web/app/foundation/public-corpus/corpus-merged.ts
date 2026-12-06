@@ -101,7 +101,13 @@ function publicationIdentity(record: CorpusRecord) {
 
   if (record.category === 'ARTICLE' && record.href) return `ARTICLE:url:${normalizeUrl(record.href)}`;
   if ((record.category === 'PATENT' || record.category === 'ZENODO') && record.identifier) return `${record.category}:identifier:${normalizeIdentifier(record.identifier)}`;
-  if (record.category === 'ZENODO' && record.href) return `ZENODO:url:${normalizeUrl(record.href)}`;
+  if (record.category === 'ZENODO' && record.href) {
+    // Search URLs are discovery aids, not deposit identities.
+    const match = record.href.match(/^https?:\/\/(?:www\.)?zenodo\.org\/records?\/(\d+)(?:[/?#]|$)/i);
+    if (match) return `ZENODO:identifier:10.5281/zenodo.${match[1]}`;
+    const doi = record.href.match(/^https?:\/\/(?:dx\.)?doi\.org\/(10\.5281\/zenodo\.\d+)(?:[?#]|$)/i);
+    if (doi) return `ZENODO:identifier:${doi[1].toLowerCase()}`;
+  }
   if (record.category === 'BOOK' && record.identifier) return `BOOK:identifier:${normalizeIdentifier(record.identifier)}`;
   if ((record.category === 'REPOSITORY' || record.category === 'SITE' || record.category === 'IMPLEMENTATION') && record.href) return `${record.category}:url:${normalizeUrl(record.href)}`;
   // Unlinked deposits must retain distinct dated versions until DOI reconciliation.
