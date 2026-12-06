@@ -50,6 +50,8 @@ const teachingImages = [
 
 export default function IndoorAirGovernance() {
   return <main className="page">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/Global%20Indoor%20Air%20Quality%20Command%20Center.png" alt="Global Open Indoor Air Quality Governance" style={{display:"block",width:"100%",height:"auto"}} />
     <div className="shell">
       <nav aria-label="Showroom navigation"><Link href="/showrooms/environmental-atmospheric">← ENVIRONMENTAL & ATMOSPHERIC</Link><Link href="/showrooms">ALL SHOWROOMS →</Link></nav>
       <header>
