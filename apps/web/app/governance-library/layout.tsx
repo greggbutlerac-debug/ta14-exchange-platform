@@ -4,6 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
+const governanceRoomArtwork: Record<string, string> = {
+  "/governance-library/topics": "TA-14 Governance Library Hub.png",
+  "/governance-library/timeline": "TA-14 Governance Timeline Journey.png",
+  "/governance-library/jurisdiction": "TA-14 Academy_ Global Governance Network.png"
+};
+
 type GovernanceLibraryLayoutProps = {
   children: ReactNode;
 };
@@ -306,6 +312,7 @@ function GovernanceLibraryNavigation() {
 export default function GovernanceLibraryLayout({
   children,
 }: GovernanceLibraryLayoutProps) {
+  const pathname = usePathname();
   return (
     <div className="governanceLibraryLayout">
       <div className="libraryBackground" aria-hidden="true">
@@ -335,6 +342,16 @@ export default function GovernanceLibraryLayout({
           </details>
         </div>
 
+        {governanceRoomArtwork[pathname] ? (
+          <div style={{ width: "100%", overflow: "hidden", lineHeight: 0 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`/${encodeURIComponent(governanceRoomArtwork[pathname])}`}
+              alt={pathname === "/governance-library/topics" ? "Institutional governance topics" : pathname === "/governance-library/timeline" ? "Governance timeline" : "Governance jurisdictions"}
+              style={{ display: "block", width: "100%", height: "auto" }}
+            />
+          </div>
+        ) : null}
         {children}
       </div>
 
