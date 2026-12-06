@@ -312,6 +312,7 @@ function GovernanceLibraryNavigation() {
 export default function GovernanceLibraryLayout({
   children,
 }: GovernanceLibraryLayoutProps) {
+  const pathname = usePathname();
   return (
     <div className="governanceLibraryLayout">
       <div className="libraryBackground" aria-hidden="true">
