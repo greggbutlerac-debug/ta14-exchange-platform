@@ -100,7 +100,8 @@ function publicationIdentity(record: CorpusRecord) {
   const categoryNamespace = record.category === 'STANDARD' ? 'STANDARD' : record.category;
 
   if (record.category === 'ARTICLE' && record.href) return `ARTICLE:url:${normalizeUrl(record.href)}`;
-  if ((record.category === 'PATENT' || record.category === 'ZENODO') && record.identifier) return `${record.category}:identifier:${normalizeIdentifier(record.identifier)}`;
+  if (record.category === 'PATENT' && record.identifier) return `PATENT:application:${normalizeIdentifier(record.identifier).replace(/^us\s*/, '').replace(/[,\s]/g, '')}`;
+  if (record.category === 'ZENODO' && record.identifier) return `${record.category}:identifier:${normalizeIdentifier(record.identifier)}`;
   if (record.category === 'ZENODO' && record.href) {
     // Search URLs are discovery aids, not deposit identities.
     const match = record.href.match(/^https?:\/\/(?:www\.)?zenodo\.org\/records?\/(\d+)(?:[/?#]|$)/i);
