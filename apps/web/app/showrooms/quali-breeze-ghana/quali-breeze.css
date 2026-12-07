@@ -11,7 +11,7 @@
 .qb-page .qb-nav a{text-decoration:none;color:#e7c991;font-size:13px}
 .qb-page .qb-nav span{font-size:11px;letter-spacing:.06em}
 .qb-page .qb-hero{background:#071d2a;color:#fff}
-.qb-page .qb-heroimage img{width:100%;height:auto;display:block;max-height:680px;object-fit:cover}
+.qb-page .qb-heroimage img{width:100%;height:auto;display:block;max-height:none;object-fit:contain;object-position:center top}
 .qb-page .qb-herooverlay{background:linear-gradient(110deg,#071b29,#16453d);padding:48px 0 65px}
 .qb-page .qb-hero h1{font-size:clamp(40px,5.8vw,78px);letter-spacing:-.045em;margin:12px 0 18px;max-width:1040px}
 .qb-page .qb-hero h1 em{font-weight:400;color:#f0cf88}
