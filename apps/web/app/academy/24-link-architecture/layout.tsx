@@ -108,7 +108,7 @@ export default function TA1424LinkArchitectureLayout({
               <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-400">
                 Reality → Record → Continuity → Admissibility → Binding →
                 Commit → Execution → Outcome was created and publicly
-                published as the foundational Chain of Eight on May 1, 2025.
+                published as the foundational Chain of Eight on May 2, 2025.
                 The 24-link architecture is the subsequent deeper-resolution
                 expansion of that parent route.
               </p>

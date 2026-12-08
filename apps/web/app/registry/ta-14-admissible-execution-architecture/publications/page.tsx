@@ -5,11 +5,12 @@ import Link from 'next/link';
 const publications = [
   {
     year: '2025',
-    date: 'May 1, 2025',
-    title: 'The Atmospheric Integrity Network',
+    date: 'May 2, 2025',
+    title: "Transparent Air's S.O.P. of Residential Air Conditioning",
+    href: 'https://www.amazon.com/dp/B0F796ZTN2#detailBullets_feature_div',
     type: 'Book / Foundational Public Record',
     contribution:
-      'Preserved the earliest currently cited public expression of the TA-14 chain and the relationship between atmospheric evidence, continuity, governance, and execution.',
+      'Field-origin publication for TA-14’s evidence-before-intervention discipline and subsequent governance architecture.',
     status: 'FOUNDATIONAL',
   },
   {
@@ -298,6 +299,7 @@ export default function PublicationsPage() {
 
                 <h3>{item.title}</h3>
                 <p>{item.contribution}</p>
+                {item.href && <a href={item.href} target="_blank" rel="noreferrer">View hardcover on Amazon</a>}
               </div>
             </article>
           ))}

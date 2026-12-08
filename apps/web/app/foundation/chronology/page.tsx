@@ -2,9 +2,10 @@ import Link from "next/link";
 
 const chronologyEntries = [
   {
-    date: "May 1, 2025",
+    date: "May 2, 2025",
     type: "Publication",
-    title: "The Atmospheric Integrity Network",
+    title: "Transparent Air's S.O.P. of Residential Air Conditioning",
+    href: "https://www.amazon.com/dp/B0F796ZTN2#detailBullets_feature_div",
     body:
       "Earliest identified public publication of the TA-14 chain and the admissibility-centered governance direction later expanded across environmental and execution domains.",
     status: "Public record",
@@ -295,6 +296,7 @@ export default function FoundationChronologyPage() {
                   <span>{entry.status}</span>
                 </div>
                 <p>{entry.body}</p>
+                {entry.href && <a href={entry.href} target="_blank" rel="noreferrer">View hardcover on Amazon</a>}
               </div>
             </article>
           ))}

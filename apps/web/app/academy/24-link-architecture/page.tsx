@@ -1336,7 +1336,7 @@ export default function TA1424LinkExplorerPage() {
               </div>
               <h2>
                 The foundational Chain of Eight was already created and
-                publicly published May 1, 2025.
+                publicly published May 2, 2025.
               </h2>
 
               <div className="ta14x-chain8">
