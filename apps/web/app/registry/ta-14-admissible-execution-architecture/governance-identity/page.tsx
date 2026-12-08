@@ -35,7 +35,7 @@ const identityFields = [
   },
   {
     label: 'Claimed establishment date',
-    value: 'May 1, 2025',
+    value: 'May 2, 2025',
     note: 'Subject to chronology evidence, dispute, correction, and supersession.',
   },
   {

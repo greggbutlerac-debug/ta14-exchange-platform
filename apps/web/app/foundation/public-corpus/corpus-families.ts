@@ -92,7 +92,7 @@ export function recordMatchesFamily(record: CorpusRecord, familyId: CorpusFamily
 
 export const TA14_LINEAGE = [
   {
-    date: '2025-05-01',
+    date: '2025-05-02',
     era: 'FIELD ORIGIN',
     title: 'Evidence before intervention becomes public doctrine',
     detail: 'Transparent Air’s S.O.P. publicly anchors sequence, original-state record, baseline, threshold, declared diagnostic determination, intervention, and post-intervention proof.',

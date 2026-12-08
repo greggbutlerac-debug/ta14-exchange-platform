@@ -67,7 +67,7 @@ const VIEWS: readonly {
     short: "Chronology",
     code: "06",
     description:
-      "Preserve the May 1, 2025 Chain-of-Eight origin and later 24-link expansion.",
+      "Preserve the May 2, 2025 Chain-of-Eight origin and later 24-link expansion.",
   },
 ];
 
@@ -1403,7 +1403,7 @@ export default function TA14ArchitectureViewsPage() {
             <DoctrineCard
               code="04"
               title="Chronology remains preserved"
-              text="The May 1, 2025 Chain-of-Eight origin remains the parent provenance anchor while the 24-link architecture represents later deeper-resolution maturation."
+              text="The May 2, 2025 Chain-of-Eight origin remains the parent provenance anchor while the 24-link architecture represents later deeper-resolution maturation."
             />
           </div>
         </div>
@@ -1693,7 +1693,7 @@ function ChronologyView() {
     <div className="nav24-chronology-grid">
       <section className="nav24-chronology-card origin">
         <small>
-          May 1, 2025 · Foundational publication
+          May 2, 2025 · Foundational publication
         </small>
 
         <h3>
@@ -1715,7 +1715,7 @@ function ChronologyView() {
         <p>
           The Exchange must not imply that these eight foundational anchors
           were developed later. The parent route was already created and
-          publicly published on May 1, 2025.
+          publicly published on May 2, 2025.
         </p>
       </section>
 

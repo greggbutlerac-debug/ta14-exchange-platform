@@ -4,7 +4,7 @@
 
 ## Parent architecture and provenance
 
-The canonical source preserves the May 1, 2025 Chain of Eight:
+The canonical source preserves the May 2, 2025 Chain of Eight:
 
 `Reality -> Record -> Continuity -> Admissibility -> Binding -> Commit -> Execution -> Outcome`
 

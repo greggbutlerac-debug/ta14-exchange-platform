@@ -167,7 +167,7 @@ const pathways: Pathway[] = [
     number: "02",
     eyebrow: "24-LINK ARCHITECTURE",
     title: "Learn the full admissible-execution route.",
-    description: "Begin with the Chain of Eight publicly published May 1, 2025, then enter the current 24-link architecture through canonical lessons, Route State, failure simulation, evidence mapping, recursion, and demonstrated mastery.",
+    description: "Begin with the Chain of Eight publicly published May 2, 2025, then enter the current 24-link architecture through canonical lessons, Route State, failure simulation, evidence mapping, recursion, and demonstrated mastery.",
     href: "/academy/24-link-academy",
     action: "Enter 24-Link Academy",
     status: "FLAGSHIP PROGRAM",
@@ -1804,7 +1804,7 @@ export default function AcademyOperationsPage() {
               <p>
                 The Chain of Eight - Reality, Record, Continuity, Admissibility, Binding,
                 Commit, Execution, and Outcome - was already created and publicly published
-                May 1, 2025. The current 24-link architecture is the subsequent
+                May 2, 2025. The current 24-link architecture is the subsequent
                 higher-resolution expansion and maturation of that existing parent route.
               </p>
             </div>

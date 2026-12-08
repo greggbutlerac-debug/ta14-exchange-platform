@@ -10,10 +10,10 @@ import type { CorpusRecord } from './corpus';
  */
 export const PROVENANCE_EVIDENCE_CORPUS_RECORDS: CorpusRecord[] = [
   {
-    id: 'chronology-ta14-field-origin-2025-05-01',
+    id: 'chronology-ta14-field-origin-2025-05-02',
     category: 'CHRONOLOGY',
     title: 'TA-14 Field-Origin Public Antecedence — Transparent Air S.O.P.',
-    date: '2025-05-01',
+    date: '2025-05-02',
     year: 2025,
     author: 'TA-14',
     platform: 'Amazon publication record',

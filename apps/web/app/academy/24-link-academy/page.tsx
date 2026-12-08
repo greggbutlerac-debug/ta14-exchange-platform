@@ -904,7 +904,7 @@ export default function TA1424LinkAcademyHubPage() {
 
               <h2>
                 The Chain of Eight was already created and publicly published
-                May 1, 2025.
+                May 2, 2025.
               </h2>
 
               <p>

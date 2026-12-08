@@ -8,7 +8,7 @@
 
 Canonical source states:
 
-- Chain of Eight origin date: **2025-05-01**.
+- Chain of Eight origin date: **2025-05-02**.
 - Parent anchors: **Reality -> Record -> Continuity -> Admissibility -> Binding -> Commit -> Execution -> Outcome**.
 - The 24-link architecture is the subsequent higher-resolution decomposition of that already-existing parent route.
 
@@ -96,7 +96,7 @@ Legend: **S** = substantial analogue established; **P** = partial/analogous; **N
 
 ## Architectural differentiation hypothesis — corrected v3
 
-> **TA-14 is a 24-link admissible-execution consequence architecture, derived from the May 1, 2025 Chain of Eight, in which reality/evidence are progressively governed into bounded truth and reliance standing; authority and legitimacy govern whether consequence may form and attach; binding reality/binding and commit reality/commit establish the consequence boundary; execution reality and admissible non-occurrence/prevented-consequence states govern whether execution may or may not bind with reality; and outcome reality/outcome produce new reality, memory and the conditions for a future chain.**
+> **TA-14 is a 24-link admissible-execution consequence architecture, derived from the May 2, 2025 Chain of Eight, in which reality/evidence are progressively governed into bounded truth and reliance standing; authority and legitimacy govern whether consequence may form and attach; binding reality/binding and commit reality/commit establish the consequence boundary; execution reality and admissible non-occurrence/prevented-consequence states govern whether execution may or may not bind with reality; and outcome reality/outcome produce new reality, memory and the conditions for a future chain.**
 
 **STATUS: UNPROVEN ARCHITECTURAL DIFFERENTIATION HYPOTHESIS.**
 

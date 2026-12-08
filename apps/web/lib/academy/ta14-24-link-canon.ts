@@ -18,15 +18,15 @@
  * Provenance rule:
  *   The foundational Chain of Eight - Reality -> Record -> Continuity ->
  *   Admissibility -> Binding -> Commit -> Execution -> Outcome - was already
- *   created and publicly published May 1, 2025. The 24-link architecture is
+ *   created and publicly published May 2, 2025. The 24-link architecture is
  *   the subsequent higher-resolution decomposition and maturation of that
  *   existing parent route. Never represent the original Chain of Eight as
- *   having been created later than May 1, 2025.
+ *   having been created later than May 2, 2025.
  */
 
 export const TA14_24_LINK_CANON_VERSION = "1.0.0" as const;
 export const TA14_24_LINK_CANON_STATE = "active" as const;
-export const TA14_CHAIN_OF_EIGHT_ORIGIN_DATE = "2025-05-01" as const;
+export const TA14_CHAIN_OF_EIGHT_ORIGIN_DATE = "2025-05-02" as const;
 
 export const TA14_CHAIN_OF_EIGHT = [
   "Reality",
@@ -42,10 +42,10 @@ export const TA14_CHAIN_OF_EIGHT = [
 export type TA14ChainOfEightAnchor = (typeof TA14_CHAIN_OF_EIGHT)[number];
 
 export const TA14_PROVENANCE_STATEMENT =
-  "The foundational TA-14 Chain of Eight - Reality -> Record -> Continuity -> Admissibility -> Binding -> Commit -> Execution -> Outcome - was created and publicly published May 1, 2025. The current 24-link architecture is the subsequent higher-resolution decomposition and maturation of that already-existing parent route." as const;
+  "The foundational TA-14 Chain of Eight - Reality -> Record -> Continuity -> Admissibility -> Binding -> Commit -> Execution -> Outcome - was created and publicly published May 2, 2025. The current 24-link architecture is the subsequent higher-resolution decomposition and maturation of that already-existing parent route." as const;
 
 export const TA14_ORIGIN_RULE =
-  "Never describe the original TA-14 Chain of Eight as having been developed after May 1, 2025. Later work increased architectural resolution; it did not create the original parent route." as const;
+  "Never describe the original TA-14 Chain of Eight as having been developed after May 2, 2025. Later work increased architectural resolution; it did not create the original parent route." as const;
 
 export const TA14_24_LINK_NAMES = [
   "Admissible Reality",

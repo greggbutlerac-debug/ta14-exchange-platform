@@ -944,16 +944,16 @@ export const TA14_PUBLIC_CORPUS: CorpusRecord[] = [
   {
     id: 'chronology-origin-may-2025',
     category: 'CHRONOLOGY',
-    title: 'May 1, 2025 Public Book Anchor — Transparent Air’s S.O.P. of Residential Air Conditioning',
-    date: '2025-05-01',
+    title: 'May 2, 2025 Public Book Anchor — Transparent Air’s S.O.P. of Residential Air Conditioning',
+    date: '2025-05-02',
     year: 2025,
     author: 'Greggory Don Butler',
     platform: 'Public publication record',
     status: 'PUBLIC_RECORD',
     href: 'https://www.amazon.com/dp/B0F796ZTN2#detailBullets_feature_div',
-    description: 'Historical chronology date; the linked hardcover listing displays May 2, 2025.',
+    description: 'Corrected field-origin publication date; the linked hardcover listing displays May 2, 2025.',
     relationship: 'Public origin anchor for the Chain of Eight and admissibility-before-execution architecture.',
-    tags: ['May 1 2025', 'origin', 'Chain of Eight'],
+    tags: ['May 2 2025', 'origin', 'Chain of Eight'],
   },
 ];
 

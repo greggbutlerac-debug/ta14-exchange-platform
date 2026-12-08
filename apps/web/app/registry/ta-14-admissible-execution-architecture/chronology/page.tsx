@@ -4,11 +4,12 @@ import Link from 'next/link';
 
 const chronology = [
   {
-    date: 'May 1, 2025',
+    date: 'May 2, 2025',
     title: 'Earliest public architecture claim',
     text:
-      'The TA-14 chain was publicly described through The Atmospheric Integrity Network, establishing the earliest preserved public chronology currently cited by the Registry.',
+      'Transparent Air’s S.O.P. of Residential Air Conditioning is the field-origin publication cited by the Registry.',
     status: 'FOUNDATIONAL',
+    href: 'https://www.amazon.com/dp/B0F796ZTN2#detailBullets_feature_div',
   },
   {
     date: 'December 14, 2025',
@@ -227,6 +228,7 @@ export default function ChronologyPage() {
                 </div>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
+                {item.href && <a href={item.href} target="_blank" rel="noreferrer">View hardcover on Amazon</a>}
               </div>
             </article>
           ))}
