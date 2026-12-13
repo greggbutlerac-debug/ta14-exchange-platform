@@ -14,7 +14,7 @@ export default function HomePage() {
     <div className="ta14-front__scene" role="img" aria-label="TA-14 Authority Governance Institution futuristic headquarters with Earth, an AI robot, polished steel architecture, and the governing question: Does this proposed consequence have the right to become reality?"/>
     <nav className="ta14-front__utility" aria-label="Institutional resources"><a href="/foundation">Institution &amp; research</a><a href="/showrooms">Showroom library</a><a href="/connect">Contact &amp; engagement</a></nav>
     <div className="ta14-front__actions">
-      <section className="ta14-front__orientation" aria-label="Discover TA-14"><p>Governing the transition from intelligence to consequence.</p><span>Evidence establishes what is known. Authority establishes what may occur.</span><nav aria-label="Start here"><a href="/discover-ta14">Discover TA-14 <b aria-hidden="true">↗</b></a><a href="/connect" className="ta14-front__primary">Request an evaluation <b aria-hidden="true">↗</b></a><a href="/global-institutional-engagement">Institutional partnerships <b aria-hidden="true">↗</b></a></nav></section>
+      <section className="ta14-front__orientation" aria-label="Discover TA-14"><p>Governing the transition from intelligence to consequence.</p><span>Evidence establishes what is known. Authority establishes what may occur.</span><nav aria-label="Start here"><a href="/discover-ta14">Discover TA-14 <b aria-hidden="true">↗</b></a><a href="/connect" className="ta14-front__primary">Request an evaluation <b aria-hidden="true">↗</b></a><a href="/global-institutional-engagement">Institutional partnerships <b aria-hidden="true">↗</b></a><a href="/showroom-development" className="ta14-front__primary">Request your showroom <b aria-hidden="true">↗</b></a></nav></section>
       <p className="ta14-front__overline">EXPLORE THE SEVEN WORLDS OF TA-14</p>
       <nav aria-label="TA-14 flagship destinations" className="ta14-front__doors">
         {worlds.map(world=><a key={world.href} href={world.href} className="ta14-front__door">
@@ -37,12 +37,13 @@ export default function HomePage() {
       .ta14-front__orientation{width:min(820px,100%);margin:0 auto 18px;padding:12px 16px;box-sizing:border-box;text-align:center;background:linear-gradient(150deg,#0a2538e8,#061320ed);border:1px solid #e8bd6877;border-radius:14px;box-shadow:0 6px 24px #0006;font-family:system-ui,sans-serif}
       .ta14-front__orientation p{font-size:clamp(16px,1.6vw,24px);font-weight:700;line-height:1.25;color:#ffe5ae;margin:0 0 4px}
       .ta14-front__orientation>span{display:block;color:#e0ebf2;font-size:clamp(12px,1vw,15px);line-height:1.4}
-      .ta14-front__orientation nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+      .ta14-front__orientation nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
       .ta14-front__orientation a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 10px;box-sizing:border-box;border:1px solid #d7b476;border-radius:9px;background:linear-gradient(155deg,#41687e,#16374d 60%,#10283b);box-shadow:inset 0 1px 0 #ffffff50,0 3px 10px #0005;color:#fff0d0;text-decoration:none;font-size:13px;font-weight:700;line-height:1.2}
       .ta14-front__orientation a.ta14-front__primary{background:linear-gradient(145deg,#ffe5a8,#c69b4e);color:#102536}
       .ta14-front__utility a:hover,.ta14-front__orientation a:hover{filter:brightness(1.15)}
       .ta14-front__utility a:focus-visible,.ta14-front__orientation a:focus-visible{outline:2px solid #fff1c5;outline-offset:3px}
       @media(max-width:1000px){.ta14-front__utility{position:relative;top:auto;right:auto;padding:10px 12px;justify-content:center;background:#061320}.ta14-front__scene{top:54px!important}.ta14-front__orientation{margin-bottom:16px}}
+      @media(max-width:800px){.ta14-front__orientation nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
       @media(max-width:600px){.ta14-front__utility{gap:5px;font-size:10px}.ta14-front__utility a{padding:7px 8px}.ta14-front__orientation nav{grid-template-columns:1fr}.ta14-front__orientation{padding:12px}}
       .ta14-front__overline{color:#ffe1a1;text-align:center;font-size:clamp(10px,1.1vw,14px);font-weight:700;letter-spacing:.18em;margin:0 0 12px;text-shadow:0 2px 8px #000}
       .ta14-front__doors{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,.7vw,12px);width:100%;max-width:1800px;margin:0 auto}
