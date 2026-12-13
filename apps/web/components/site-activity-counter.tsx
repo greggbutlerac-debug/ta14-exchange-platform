@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
+import { showroomCount } from "../app/showrooms/showroomRegistry";
 import styles from "./site-activity-counter.module.css";
 
 type InstitutionalMetrics = {
@@ -46,7 +48,7 @@ export function SiteActivityCounter(){
   ];
   const institutional=[
     {label:"Registered governance records",value:activity.institutional?.registeredGovernances??null},
-    {label:"Published governance showrooms",value:activity.institutional?.publishedShowrooms??null},
+    {label:"Governance showrooms recorded in ledger",value:activity.institutional?.publishedShowrooms??null},
     {label:"Countries observed",value:activity.institutional?.countriesObserved??null},
     {label:"Distinct Academy visits",value:activity.institutional?.academyVisits??null},
     {label:"Distinct governance showroom visits",value:activity.institutional?.showroomVisits??null},
@@ -64,6 +66,7 @@ export function SiteActivityCounter(){
       <div className={styles.scoreboard}>
         <div className={styles.scoreboardHead}><span>Institutional state</span><strong>LIVE LEDGER COUNTS</strong></div>
         <div className={styles.scoreboardGrid}>{institutional.map(metric=><div className={styles.scoreItem} key={metric.label}><strong>{displayCount(metric.value,activity.status)}</strong><span>{metric.label}</span></div>)}</div>
+        <div className={styles.scoreItem} style={{marginTop:12}}><strong>{formatCount(showroomCount)}</strong><span>Searchable showroom library entries</span><p style={{margin:"8px 0 0",fontSize:12,lineHeight:1.5,color:"#b4c8d2"}}>The library inventory is counted from its maintained directory. The governance-showroom ledger count above comes from institutional database records. These inventories have not been reconciled; neither count establishes qualification. <Link href="/showrooms" style={{color:"#7ed8ff"}}>Browse the full library →</Link></p></div>
         <p className={styles.boundary}>Activity and institutional-state counts only. Registration is not certification. Traffic is not execution evidence. Examination counts establish recorded artifacts, not universal efficacy.</p>
       </div>
       <div className={styles.network}><div className={styles.networkGlyph}>◇</div><div><span className={styles.networkLabel}>Network state</span><span className={styles.networkState}>FOUNDING</span><div className={styles.networkCopy}>Governance in execution · public Exchange surface online and recording cumulative activity.</div></div></div>
