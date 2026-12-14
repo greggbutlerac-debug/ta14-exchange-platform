@@ -38,10 +38,13 @@ return <div className="w08">
  </aside>
  <main className="w08-main">
    <header id="challenge" className="w08-hero">
-     <p className="w08-eyebrow">TA-14 AUTHORITY GOVERNANCE INSTITUTION</p>
-     <h1>Global Open Indoor<br/>Air Quality Governance</h1>
-     <p>From monitoring environmental conditions to demonstrable human protection.</p>
-     <div className="w08-actions"><a className="w08-button" href="#registry">Explore examination records</a><a className="w08-button secondary" href="#participate">Request examination</a></div>
+     <figure className="w08-entrance"><img src="/Global%20Indoor%20Air%20Quality%20Command%20Center.png" alt="Global Open Indoor Air Quality Governance: preserved environmental evidence, accountable decisions, authorized interventions, verified outcomes" /></figure>
+     <div className="w08-hero-copy">
+       <p className="w08-eyebrow">TA-14 AUTHORITY GOVERNANCE INSTITUTION</p>
+       <h1>Global Open Indoor Air Quality Governance</h1>
+       <p>From monitoring environmental conditions to demonstrable human protection.</p>
+       <div className="w08-actions"><a className="w08-button" href="#registry">Explore examination records</a><a className="w08-button secondary" href="#participate">Request examination</a></div>
+     </div>
    </header>
    <div className="w08-content">
     <section className="w08-intro"><h2>Global challenge</h2><p>We invite air quality organizations, researchers, standards bodies, technology providers and environmental authorities to demonstrate their capabilities under independent examination. Indoor and outdoor conditions are considered together where relevant. Monitoring is not proof of protection.</p></section>
