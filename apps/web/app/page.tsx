@@ -5,7 +5,8 @@ const worlds = [
   {href:'/worlds/intelligent-buildings',icon:'▥',name:'Intelligent Buildings',description:'Governed Automation'},
   {href:'/worlds/environmental-atmospheric',icon:'♧',name:'Environmental & Atmospheric',description:'Measurement to Intervention'},
   {href:'/worlds/academy-hvac',icon:'⚙',name:'TA-14 Academy HVAC',description:'Evidence & Commissioning'},
-  {href:'/worlds/global-engagement',icon:'◉',name:'Global Engagement',description:'Standards & Partnerships'}
+  {href:'/worlds/global-engagement',icon:'◉',name:'Global Engagement',description:'Standards & Partnerships'},
+  {href:'/worlds/global-open-indoor-air-quality-governance',icon:'◈',name:'Global Open Indoor Air Quality Governance',description:'Protection & Accountability'}
 ];
 
 export default function HomePage() {
@@ -15,7 +16,7 @@ export default function HomePage() {
     <nav className="ta14-front__utility" aria-label="Institutional resources"><a href="/foundation">Institution &amp; research</a><a href="/showrooms">Showroom library</a><a href="/connect">Contact &amp; engagement</a></nav>
     <div className="ta14-front__actions">
       <section className="ta14-front__orientation" aria-label="Discover TA-14"><p>Governing the transition from intelligence to consequence.</p><span>Evidence establishes what is known. Authority establishes what may occur.</span><nav aria-label="Start here"><a href="/discover-ta14">Discover TA-14 <b aria-hidden="true">↗</b></a><a href="/connect" className="ta14-front__primary">Request an evaluation <b aria-hidden="true">↗</b></a><a href="/global-institutional-engagement">Institutional partnerships <b aria-hidden="true">↗</b></a></nav></section>
-      <p className="ta14-front__overline">EXPLORE THE SEVEN WORLDS OF TA-14</p>
+      <p className="ta14-front__overline">EXPLORE THE EIGHT WORLDS OF TA-14</p>
       <nav aria-label="TA-14 flagship destinations" className="ta14-front__doors">
         {worlds.map(world=><a key={world.href} href={world.href} className="ta14-front__door">
           <span className="ta14-front__door-icon" aria-hidden="true">{world.icon}</span>
@@ -45,7 +46,7 @@ export default function HomePage() {
       @media(max-width:1000px){.ta14-front__utility{position:relative;top:auto;right:auto;padding:10px 12px;justify-content:center;background:#061320}.ta14-front__scene{top:54px!important}.ta14-front__orientation{margin-bottom:16px}}
       @media(max-width:600px){.ta14-front__utility{gap:5px;font-size:10px}.ta14-front__utility a{padding:7px 8px}.ta14-front__orientation nav{grid-template-columns:1fr}.ta14-front__orientation{padding:12px}}
       .ta14-front__overline{color:#ffe1a1;text-align:center;font-size:clamp(10px,1.1vw,14px);font-weight:700;letter-spacing:.18em;margin:0 0 12px;text-shadow:0 2px 8px #000}
-      .ta14-front__doors{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,.7vw,12px);width:100%;max-width:1800px;margin:0 auto}
+      .ta14-front__doors{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(6px,.7vw,12px);width:100%;max-width:1800px;margin:0 auto}
       .ta14-front__door{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:clamp(92px,13vh,144px);padding:12px 7px;background:linear-gradient(155deg,rgba(13,40,57,.94),rgba(2,13,26,.93));border:1px solid #e8bd68;border-radius:8px;box-shadow:0 0 12px rgba(244,180,69,.27);color:#fce7b8;text-align:center;text-decoration:none;backdrop-filter:blur(5px);transition:transform .2s,background .2s}
       .ta14-front__door:nth-child(1){background:linear-gradient(180deg,rgba(2,13,26,.03) 0%,rgba(2,13,26,.32) 45%,rgba(2,13,26,.94) 100%),url('/TA-14%20AuthorityGate_%20Neon%20Portal%20Lobby.png') center 42%/cover no-repeat;text-shadow:0 2px 7px #000;}
       .ta14-front__door:nth-child(2){background:linear-gradient(180deg,rgba(2,13,26,.03) 0%,rgba(2,13,26,.32) 45%,rgba(2,13,26,.94) 100%),url('/Futuristic%20Governed%20Autonomy%20Architecture%20(1).png') center 42%/cover no-repeat;text-shadow:0 2px 7px #000;}
@@ -54,6 +55,7 @@ export default function HomePage() {
       .ta14-front__door:nth-child(5){background:linear-gradient(180deg,rgba(2,13,26,.03) 0%,rgba(2,13,26,.32) 45%,rgba(2,13,26,.94) 100%),url('/Environmental%20Atmospheric%20Monitoring%20Landscape.png') center 42%/cover no-repeat;text-shadow:0 2px 7px #000;}
       .ta14-front__door:nth-child(6){background:linear-gradient(180deg,rgba(2,13,26,.03) 0%,rgba(2,13,26,.32) 45%,rgba(2,13,26,.94) 100%),url('/TA-14%20Academy%20HVAC%20Control%20Room.png') center 42%/cover no-repeat;text-shadow:0 2px 7px #000;}
       .ta14-front__door:nth-child(7){background:linear-gradient(180deg,rgba(2,13,26,.03) 0%,rgba(2,13,26,.32) 45%,rgba(2,13,26,.94) 100%),url('/Global%20Engagement%20Control%20Room.png') center 42%/cover no-repeat;text-shadow:0 2px 7px #000;}
+      .ta14-front__door:nth-child(8){background:linear-gradient(180deg,rgba(2,13,26,.15),rgba(2,13,26,.95)),url('/Global%20Indoor%20Air%20Quality%20Command%20Center.png') center/cover no-repeat;text-shadow:0 2px 7px #000;}
       .ta14-front__door:hover,.ta14-front__door:focus-visible{transform:translateY(-5px);filter:brightness(1.2);outline:2px solid #ffe4aa;outline-offset:2px}
       .ta14-front__door-icon{font-size:clamp(17px,2vw,27px);line-height:1}
       .ta14-front__door strong{font-size:clamp(11px,1.05vw,15px);line-height:1.2}
