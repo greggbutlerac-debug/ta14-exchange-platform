@@ -11,6 +11,14 @@ const EVIDENCE_FIELDS='id,title,provenance,filename,sha256,submitted_at';
 const VERSION_FIELDS='examination_id,version,prior_version,snapshot,published_at';
 const ACTIONS=new Set(['request','invite','link_participant','accept','declined','no_response','assign','start','evidence','response','draft','publish','publish_status']);
 const json=(body:unknown,status=200)=>NextResponse.json(body,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
+function enabled(){
+  if(process.env.WORLD08_REGISTRY_ENABLED!=='true')return false;
+  if(process.env.VERCEL_ENV==='production')return true;
+  // Preview and local runtime require an explicitly designated separate test project.
+  const url=process.env.NEXT_PUBLIC_SUPABASE_URL?.trim(),test=process.env.WORLD08_REGISTRY_TEST_URL?.trim();
+  return !!url&&url===test&&new URL(url).hostname!=='llzzalyiuqwyfeefdrto.supabase.co';
+}
+const disabled=()=>json({error:'Online examination operations are not activated. Contact TA-14 to arrange scoped intake. No examination status can be inferred.'},503);
 function database(){
   const url=process.env.NEXT_PUBLIC_SUPABASE_URL?.trim(), key=process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
   if(!url||!key)throw new Error('Registry server unavailable');
@@ -37,6 +45,7 @@ async function boundedJson(req:NextRequest){
 }
 export async function GET(req:NextRequest){
  try{
+   if(!enabled())return disabled();
    const q=req.nextUrl.searchParams, mode=q.get('mode')||'public', id=q.get('id')||'';
    const db=database();
    if(mode==='public'){
@@ -92,6 +101,7 @@ export async function GET(req:NextRequest){
 }
 export async function POST(req:NextRequest){
  try{
+   if(!enabled())return disabled();
    if(req.headers.get('origin')!==req.nextUrl.origin&&req.headers.get('origin')!==`https://${req.headers.get('host')}`)return json({error:'Cross-origin submission blocked.'},403);
    if(!(req.headers.get('content-type')||'').toLowerCase().startsWith('application/json'))return json({error:'Expected JSON.'},415);
    const user=await authenticated();if(!user)return json({error:'Authentication required.'},401);

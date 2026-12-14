@@ -1,0 +1,4 @@
+import {Header,SectorCards,CTA} from '../shared';
+import {ROOT} from '../content';
+export const metadata={title:'Industry destinations | TA-14 World 08',alternates:{canonical:ROOT+'/industries'}};
+export default function Page(){return <><Header title="Industry destinations" description="Start with the environment, responsibilities and decisions that matter to you." image="/world08/industry-destinations.webp" alt="Illustrative institutional atrium connecting classrooms, offices and environmental research spaces"/><div className="w08-content"><SectorCards/><section className="w08-section"><h2>One examination architecture, different operating contexts</h2><p>Each sector has different evidence, applicable constraints and consequences. All apply the same distinction between what is observed, proposed, authorized, executed and verified.</p><CTA href={ROOT+'/architecture'}>Understand the architecture</CTA></section></div></>}
