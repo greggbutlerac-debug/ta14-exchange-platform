@@ -1,16 +1,57 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-export const metadata: Metadata = {title:'Global Open Indoor Air Quality Governance | TA-14 World 08',description:'Global environmental governance examination, public findings, participation and educational resources.',alternates:{canonical:'/worlds/global-open-indoor-air-quality-governance'}};
-const requirements = ['Define the proposed consequence, affected population and operating context.','Establish attributable measurements, calibration, coverage, uncertainty and continuity.','Establish admissible evidence for the specific decision.','Identify applicable authority and established standing at execution.','Demonstrate the independent ALLOW, HOLD, DENY or ESCALATE boundary; the governance layer does not operate equipment.','Preserve actual execution, partial execution or non-execution and independently verify physical outcomes.','Document unresolved obligations, corrective actions and subsequent verification.'];
-const resources = [['/indoor-air-governance','Eight narrated lessons and technical reference'],['/environmental-integrity-governance','Environmental Integrity Governance'],['/environmental-records','Atmospheric and Environmental Records'],['/foundation/public-corpus','Public technical corpus'],['/showrooms/uk-school-air','Interactive school-air examination']];
-export default function World08(){return <main className="goiaqg-world"><div className="wrap"><nav><Link href="/">← Exchange front door</Link> · World 08</nav><header><p className="tag">TA-14 AUTHORITY GOVERNANCE INSTITUTION</p><h1>Global Open Indoor Air Quality Governance</h1><p>From monitoring environmental conditions to demonstrable human protection.</p><a href="#registry">Examination registry →</a> · <a href="#participate">Request examination →</a></header><nav aria-label="World sections">{['challenge','registry','requirements','findings','independence','protection','resources','participate'].map(s=><a key={s} href={'#'+s}>{s} </a>)}</nav>
-<section id="challenge"><h2>Global challenge</h2><p>We invite air quality organizations, researchers, standards bodies, technology providers and environmental authorities to demonstrate their capabilities under independent examination. Indoor and outdoor conditions are considered together where relevant. Monitoring is not proof of protection.</p></section>
-<section id="registry"><h2>Global Environmental Governance Examination Registry</h2><p>Launch status: no verified examination records published. No organization is represented as examined, approved or deficient.</p><p>Each future record must identify the examination ID, organization, scope, protocol version, dates, evidence references, independent reviewers, conflicts, findings, response, unresolved obligations and revision history.</p><p>Participation states: invited, accepted, in examination, findings published, declined, or no response as of a recorded date. Nonparticipation is not evidence of failure.</p><p>TA-14: independent examination proposed; no independent finding published here.</p></section>
-<section id="requirements"><h2>Proposed examination protocol · v0.1</h2><ol>{requirements.map(r=><li key={r}>{r}</li>)}</ol><p>Criteria must be agreed and published before formal examination; local law, professional responsibilities and context apply.</p></section>
-<section id="findings"><h2>Public findings</h2><p>No findings published. Future findings distinguish demonstrated, not demonstrated, not examined and inconclusive capabilities, with evidence and limitations. Organizations may respond and submit additional evidence. Corrections retain prior versions.</p></section>
-<section id="independence"><h2>Independent examination and institutional accountability</h2><p>Reviewers must disclose conflicts and be independent of the capability being examined. TA-14 is subject to the same criteria, with external reviewers and no self-certification. No predetermined conclusions or preferential treatment. Participation does not imply endorsement.</p></section>
-<section id="protection"><h2>Environmental protection</h2><p>Examine prevention, mitigation, exposure context, actual intervention outcomes and continuing accountability separately from sensing and reporting. Do not infer health protection from a dashboard or an authorization decision alone.</p></section>
-<section id="resources"><h2>Research, education and interactive showrooms</h2><ul>{resources.map(([href,title])=><li key={href}><Link href={href}>{title} →</Link></li>)}</ul></section>
-<section id="participate"><h2>Global participation</h2><p>Request a scoped examination through the institutional contact channel. Include your organization, authorized representative, proposed scope, capability claims and available evidence types. Do not submit confidential or identifiable occupant records through public channels. Publication terms, reviewer independence and secure evidence handling must be agreed before examination.</p><Link href="/connect">Contact TA-14 to request examination →</Link><p>Registry intake, reviewer assignment and publication are not automated at launch.</p></section><footer>Proposed institutional examination program · No certification, regulatory endorsement or live equipment control.</footer></div><style>{`
-.goiaqg-world{background:#081923;color:#eaf4f5;min-height:100vh;font-family:system-ui,sans-serif}.goiaqg-world .wrap{max-width:1080px;margin:auto;padding:30px 24px 70px}.goiaqg-world header{padding:60px 0;background:linear-gradient(90deg,#081923e8,#08192399),url('/Global%20Indoor%20Air%20Quality%20Command%20Center.png') center/cover}.goiaqg-world h1{font-size:clamp(36px,6vw,72px);line-height:1.08;max-width:850px}.goiaqg-world h2{font-size:clamp(23px,3vw,36px)}.goiaqg-world p,.goiaqg-world li{line-height:1.75;max-width:850px}.goiaqg-world a{color:#a5ebd6;text-decoration:underline;text-underline-offset:4px}.goiaqg-world a:focus-visible{outline:2px solid #ffd889;outline-offset:4px}.goiaqg-world nav{display:flex;flex-wrap:wrap;gap:16px;padding:15px 0}.goiaqg-world section{border-top:1px solid #34535d;padding:30px 0;scroll-margin-top:20px}.goiaqg-world .tag{color:#a5ebd6;letter-spacing:.12em;font-size:12px}.goiaqg-world footer{color:#b5cbd0;padding-top:24px;border-top:1px solid #34535d}
-`}</style></main>}
+import Registry from './registry';
+import './world08.css';
+
+export const metadata: Metadata = {
+ title:'Global Open Indoor Air Quality Governance | TA-14 World 08',
+ description:'Global Environmental Governance Examination Registry, scope, evidence, public findings and institutional accountability.',
+ alternates:{canonical:'/worlds/global-open-indoor-air-quality-governance'}
+};
+const sections=[
+ ['challenge','World overview','Overview'],['registry','Examination registry','Records'],['participate','Request examination','Intake'],
+ ['evidence','Submit evidence','Evidence'],['findings','Public findings','Findings'],['accountability','Institutional accountability','Accountability'],
+ ['requirements','Examination protocol','Protocol'],['review','Reviewer workspace','Review'],['resources','Research & education','Research']
+];
+const requirements = [
+ 'Define the proposed consequence, affected population and operating context.',
+ 'Establish attributable measurements, calibration, coverage, uncertainty and continuity.',
+ 'Establish admissible evidence for the specific decision.',
+ 'Identify applicable authority and established standing at execution.',
+ 'Demonstrate the independent ALLOW, HOLD, DENY or ESCALATE boundary; the governance layer does not operate equipment.',
+ 'Preserve actual execution, partial execution or non-execution and independently verify physical outcomes.',
+ 'Document unresolved obligations, corrective actions and subsequent verification.'
+];
+const resources = [
+ ['/indoor-air-governance','Eight narrated lessons and technical reference'],
+ ['/environmental-integrity-governance','Environmental Integrity Governance'],
+ ['/environmental-records','Atmospheric and Environmental Records'],
+ ['/foundation/public-corpus','Public technical corpus'],
+ ['/showrooms/uk-school-air','Interactive school-air examination']
+];
+export default function World08(){
+return <div className="w08">
+ <aside className="w08-side">
+   <Link href="/" className="w08-brand"><span>TA-14</span><strong>World 08<small>Environmental governance</small></strong></Link>
+   <nav aria-label="World 08 navigation">{sections.map(([id,label,short])=><a key={id} href={'#'+id} className={id==='registry'?'w08-primary-link':''}><span aria-hidden="true">{short.slice(0,2).toUpperCase()}</span>{label}</a>)}</nav>
+   <Link className="w08-exit" href="/">← Exchange front door</Link>
+ </aside>
+ <main className="w08-main">
+   <header id="challenge" className="w08-hero">
+     <p className="w08-eyebrow">TA-14 AUTHORITY GOVERNANCE INSTITUTION</p>
+     <h1>Global Open Indoor<br/>Air Quality Governance</h1>
+     <p>From monitoring environmental conditions to demonstrable human protection.</p>
+     <div className="w08-actions"><a className="w08-button" href="#registry">Explore examination records</a><a className="w08-button secondary" href="#participate">Request examination</a></div>
+   </header>
+   <div className="w08-content">
+    <section className="w08-intro"><h2>Global challenge</h2><p>We invite air quality organizations, researchers, standards bodies, technology providers and environmental authorities to demonstrate their capabilities under independent examination. Indoor and outdoor conditions are considered together where relevant. Monitoring is not proof of protection.</p></section>
+    <Registry />
+    <section id="requirements" className="w08-section"><p className="w08-eyebrow">Examination protocol · proposed v0.1</p><h2>What must be established</h2><ol className="w08-requirements">{requirements.map(r=><li key={r}>{r}</li>)}</ol><p>Criteria must be agreed and published before formal examination; local law, professional responsibilities and context apply.</p></section>
+    <section id="independence" className="w08-section"><h2>Independent examination</h2><p>Reviewers must disclose conflicts and be independent of the capability being examined. TA-14 is subject to the same criteria, with external reviewers and no self-certification. No predetermined conclusions or preferential treatment. Participation does not imply endorsement. Independent status must be verified by the institution before reviewer accounts are authorized.</p></section>
+    <section id="protection" className="w08-section"><h2>Environmental protection</h2><p>Examine prevention, mitigation, exposure context, actual intervention outcomes and continuing accountability separately from sensing and reporting. Do not infer health protection from a dashboard or an authorization decision alone.</p></section>
+    <section id="resources" className="w08-section"><h2>Research, education and interactive showrooms</h2><div className="w08-resource-grid">{resources.map(([href,title])=><Link key={href} href={href}>{title} <span>→</span></Link>)}</div></section>
+    <footer>Proposed independent examination program · No certification, regulatory endorsement or live equipment control. <Link href="/connect">Institutional contact</Link></footer>
+   </div>
+ </main>
+</div>
+}
