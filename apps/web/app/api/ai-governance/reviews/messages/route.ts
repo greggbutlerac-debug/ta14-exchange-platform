@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 
 import { createServerClient } from '@supabase/ssr';
+import { createClient as createAdminClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
 
@@ -140,7 +141,7 @@ function createSupabaseClient(
   cookieStore: Awaited<ReturnType<typeof cookies>>,
 ) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!url || !anonKey) {
     throw new Error(
@@ -367,6 +368,14 @@ export async function POST(
   request: NextRequest,
 ) {
   try {
+    const declaredLength = Number(request.headers.get('content-length') ?? '0');
+    if (declaredLength > 80_000) return errorResponse('Submission exceeds the intake size limit.', 413);
+
+    const requestOrigin = request.headers.get('origin');
+    if (requestOrigin && requestOrigin !== new URL(request.url).origin) {
+      return errorResponse('Cross-origin submission is not permitted.', 403);
+    }
+
     const cookieStore =
       await cookies();
 
@@ -384,15 +393,19 @@ export async function POST(
     } =
       await supabase.auth.getUser();
 
-    if (
-      userError ||
-      !user
-    ) {
-      return errorResponse(
-        'Authentication required.',
-        401,
-      );
+    // Public intake does not require an account. Session identity, if present,
+    // is recorded only as attribution; it does not authorize publication.
+    const authenticatedUser = userError ? null : user;
+
+    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const serviceUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    if (!serviceKey || !serviceUrl) {
+      return errorResponse('Public institutional intake is unavailable.', 503);
     }
+    // Never expose the privileged client or key to the browser.
+    const intakeStore = createAdminClient(serviceUrl, serviceKey, {
+      auth: { autoRefreshToken: false, persistSession: false },
+    });
 
     const payload =
       (await request.json()) as MessagePayload;
@@ -407,7 +420,7 @@ export async function POST(
         payload.submitterEmail,
       ) ??
       nullable(
-        user.email,
+        authenticatedUser?.email,
       );
 
     const submitterOrganization =
@@ -475,6 +488,10 @@ export async function POST(
       errors.push(
         'Submitter name is required.',
       );
+    }
+
+    if (!submitterEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(submitterEmail) || submitterEmail.length > 254) {
+      errors.push('A valid contact email is required for attributable public submissions.');
     }
 
     if (
@@ -563,6 +580,29 @@ export async function POST(
       );
     }
 
+    // Best-effort distributed abuse control. Never permit public reads or writes
+    // through the caller's database role. A durable atomic limiter is required
+    // before treating this endpoint as fully abuse-resistant.
+    const forwardedIp = request.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim()
+      ?? request.headers.get('x-real-ip')?.trim()
+      ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
+      ?? 'unknown';
+    const ipDigest = createHash('sha256')
+      .update('ta14-governed-intake-v1:' + forwardedIp).digest('hex');
+    const hourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+    const { count: recentSubmissions, error: countError } = await intakeStore
+      .from('ta14_governed_messages')
+      .select('id', { count: 'exact', head: true })
+      .gte('submitted_at', hourAgo)
+      .contains('metadata', { intake_ip_digest: ipDigest });
+    if (countError) {
+      console.error('TA-14 public intake rate query failed:', countError.code);
+      return errorResponse('Public intake is temporarily unavailable.', 503);
+    }
+    if ((recentSubmissions ?? 0) >= 5) {
+      return errorResponse('Submission limit reached. Please try again later.', 429);
+    }
+
     const submittedAt =
       new Date().toISOString();
 
@@ -624,7 +664,7 @@ export async function POST(
           'TA-14-GOVERNED-MESSAGE-1.0',
 
         submitter_user_id:
-          user.id,
+          authenticatedUser?.id ?? null,
 
         submitter_name:
           submitterName,
@@ -670,13 +710,13 @@ export async function POST(
       data,
       error,
     } =
-      await supabase
+      await intakeStore
         .from(
           'ta14_governed_messages',
         )
         .insert({
           submitter_user_id:
-            user.id,
+            authenticatedUser?.id ?? null,
 
           submitter_name:
             submitterName,
@@ -698,10 +738,11 @@ export async function POST(
 
           ...recordContext,
 
-          visibility,
+          // Public intake is never permission to publish. Store the
+          // submitter's preferences separately for an institutional decision.
+          visibility: 'PRIVATE',
 
-          publication_permission:
-            publicationPermission,
+          publication_permission: 'PRIVATE',
 
           supporting_links:
             supportingLinks,
@@ -723,6 +764,16 @@ export async function POST(
 
           metadata: {
             ...metadata,
+
+            intake_ip_digest: ipDigest,
+
+            submitter_identity_state: authenticatedUser ? 'ACCOUNT_SESSION' : 'SELF_DECLARED_UNVERIFIED',
+
+            institutional_disposition_state: 'PENDING_REVIEW',
+
+            requested_visibility: visibility,
+
+            requested_publication_permission: publicationPermission,
 
             submission_channel:
               'TA-14 AI Governance Exchange',
@@ -765,9 +816,8 @@ export async function POST(
       !data
     ) {
       return errorResponse(
-        error?.message ??
-          'Unable to preserve the governed submission.',
-        400,
+        'Unable to preserve the governed submission.',
+        500,
       );
     }
 

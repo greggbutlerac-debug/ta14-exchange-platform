@@ -71,7 +71,6 @@ export default function AiGovernanceLayout({
         </Link>
         <div className="ta14-account-actions">
           <Link className="ta14-return-link" href="/workspace/ai-governance">AI Governance World</Link>
-          <Link className="ta14-signin-link" href="/login">Sign in</Link>
         </div>
       </header>
 
