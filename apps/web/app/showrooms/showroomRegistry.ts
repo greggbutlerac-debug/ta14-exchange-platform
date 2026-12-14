@@ -13,6 +13,7 @@ export const showroomCollections=[
 ] as const;
 
 export const showroomRooms=[
+['Air-Pollution Research to Accountable Action · Brugge Reading List','/showrooms/air-pollution-accountable-action','ENVIRONMENT & ATMOSPHERIC INTEGRITY','Independent TA-14 public governance overview: eleven research references, twelve governance questions, hypothetical completed filtration service, interactive execution-boundary challenge; no collaboration endorsement or clinical validation'],
 ['Independent HVAC Diagnostic Determination · TA14-IHDD-001','/showrooms/ihdd','BUILDINGS & HVAC','Enterprise Presentation Edition v1.1 · eight illustrated guided exhibits, nine existing artworks, 21-page PDF, Samantha narration, TA-14 Academy free learning, structured independent HVAC evidence examination, governed execution, verification and bounded pilot; commercial concept, no validated service outcomes'],
 ['Admissible Machine-Speed Governance Architecture · AMSGA','/showrooms/amsga','GOVERNANCE & ARCHITECTURES','TA14-AMSGA-001 v2.1 · eight exhibits · narration · Zenodo DOI 10.5281/zenodo.24868441 · 20 proposed requirements · 52 unexamined protocols'],
 ['RSACCC 2026 · From Atmospheric Measurement to Justified Environmental Action','/showrooms/rsaccc-2026','EVENTS & PRESENTATIONS','TA14-RSACCC-001 v0.2 · fourteen illustrated research exhibits · narration · interactive synthetic environmental governance qualification · AIR EIG AEA authority and standing · proposed research not independently examined; v0.2 review manuscript available'],
