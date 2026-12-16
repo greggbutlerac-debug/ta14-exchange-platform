@@ -1074,11 +1074,6 @@ export default function CredentialRegistryPage() {
         </div>
       </header>
 
-      <section className="registry-visual" aria-label="Illustrative TA-14 credential registry institutional artwork">
-        <img src="/TA-14%20Credential%20Registry%20Hub.png" alt="TA-14 credential registry illustration showing credential standing, evidence verification and institutional oversight" loading="eager"/>
-        <div className="registry-visual-caption"><span>INSTITUTIONAL WORKSPACE · EDUCATIONAL DEMONSTRATION</span><strong>Credentials have standing only within supported evidence, authorization and scope.</strong></div>
-      </section>
-
       <section className="registry-quick-actions" aria-label="Credential registry primary actions">
         <button type="button" onClick={() => setTab("verification")}><span>01 · VERIFY</span><strong>Check credential standing</strong><small>Inspect a credential record and its current limitations →</small></button>
         <button type="button" onClick={() => setTab("registry")}><span>02 · EXAMINE</span><strong>Open the credential register</strong><small>View holders, programs, evidence and status →</small></button>
@@ -1294,11 +1289,6 @@ export default function CredentialRegistryPage() {
         :global(body) { margin: 0; background: #050816; color: #edf4ff; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
         :global(button), :global(input), :global(select), :global(textarea) { font: inherit; }
         :global(a) { color: inherit; text-decoration: none; }
-        .registry-visual { position:relative;z-index:1;max-width:1540px;margin:30px auto 0;padding:0 clamp(20px,5vw,74px); }
-        .registry-visual img { display:block;width:100%;height:auto;max-height:590px;object-fit:cover;border:1px solid rgba(94,211,255,.35);border-radius:22px;box-shadow:0 26px 95px rgba(0,0,0,.48); }
-        .registry-visual-caption { display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:12px;color:#aec7dc;font-size:12px;line-height:1.5; }
-        .registry-visual-caption span {color:#85d6ff;font-size:10px;letter-spacing:.13em;font-weight:900}
-        .registry-visual-caption strong {font-weight:600}
         .registry-quick-actions { position:relative;z-index:1;max-width:1540px;margin:24px auto 0;padding:0 clamp(20px,5vw,74px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px; }
         .registry-quick-actions button {text-align:left;cursor:pointer;padding:21px;border:1px solid rgba(117,199,229,.26);border-radius:16px;color:#eefaff;background:linear-gradient(145deg,rgba(20,48,67,.9),rgba(10,20,37,.92));transition:border-color .15s ease,transform .15s ease}
         .registry-quick-actions button:hover,.registry-quick-actions button:focus-visible{transform:translateY(-2px);border-color:#6cdbff;outline:2px solid transparent}
@@ -1307,7 +1297,7 @@ export default function CredentialRegistryPage() {
         .registry-quick-actions button strong{font-size:18px;line-height:1.3;margin:10px 0}
         .registry-quick-actions button small{font-size:12px;line-height:1.5;color:#a3bacd}
         .hero {padding-top:42px}
-        @media(max-width:760px){.registry-visual-caption{display:block}.registry-visual-caption strong{display:block;margin-top:8px}.registry-quick-actions{grid-template-columns:1fr}.registry-visual img{border-radius:12px;max-height:none}.registry-quick-actions button{padding:17px}}
+        @media(max-width:760px){.registry-quick-actions{grid-template-columns:1fr}.registry-quick-actions button{padding:17px}}
         .page-shell { min-height: 100vh; position: relative; overflow: hidden; background: radial-gradient(circle at 10% 0%, rgba(30, 115, 190, .20), transparent 28%), radial-gradient(circle at 88% 12%, rgba(126, 77, 255, .15), transparent 30%), linear-gradient(180deg, #07101f 0%, #050816 42%, #060913 100%); }
         .stars { position: fixed; inset: 0; pointer-events: none; opacity: .5; background-image: radial-gradient(circle, rgba(255,255,255,.75) 0 1px, transparent 1.5px); background-size: 90px 90px; }
         .stars-b { background-size: 145px 145px; background-position: 33px 48px; opacity: .23; }
