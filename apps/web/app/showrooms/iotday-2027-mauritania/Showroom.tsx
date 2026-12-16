@@ -104,10 +104,10 @@ function useNarration(){
    if(!voice){setAudio({...initial,message:copy.noVoice});return}
    // Separate short utterances preserve longer chapter narration on engines
    // that truncate lengthy speech requests. Only one chapter can own playback.
-   const chunks=narrationText(index,l).split(/\n+/).flatMap(paragraph=>{
+   const chunks=narrationText(index,l).replace(/(?:\.\s*){2,}|…+|[·•]/g,' ').split(/\n+/).flatMap(paragraph=>{
      const words=paragraph.trim().split(/\s+/);const parts:string[]=[];let part='';
      for(const word of words){if(part&&part.length+word.length+1>180){parts.push(part);part=''}part+=(part?' ':'')+word}
-     if(part)parts.push(part);return parts;
+     if(part)parts.push(part);return parts.filter(p=>/[\p{L}\p{N}]/u.test(p));
    });
    const playing:AudioState={...initial,name:voice.name,status:'speaking'};
    const speakPart=(n:number)=>{
