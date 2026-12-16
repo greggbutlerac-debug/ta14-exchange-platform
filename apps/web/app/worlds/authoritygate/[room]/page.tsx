@@ -18,6 +18,7 @@ const citadelRooms = [
 ] as const;
 
 const citadelBase='/worlds/authoritygate/citadel';
+const exhibitPath=(id:string)=>'/worlds/authoritygate/citadel-'+id;
 function CitadelShell({children}:{children:React.ReactNode}) {
  return <main className="ag-citadel">
  <style>{`
@@ -61,7 +62,7 @@ function CitadelWorld() {
  return <CitadelShell>
  <div className="ag-citadel__hero"><img src="/Authoritygate_%20The%20Golden%20Citadel.png" alt="The Golden Citadel, a futuristic authority governance institution with a monumental luminous entrance." fetchPriority="high" /></div>
  <section className="ag-citadel__lead"><p className="ag-citadel__eyebrow">AuthorityGate™ / The Citadel</p><h1>Where Capability Encounters Authority.</h1><p>Enter four educational showrooms exploring the difference between what intelligent systems can do, what they are authorized to do, what the destination actually enforces, and what can be verified afterwards.</p><p style={{fontSize:14,color:'#c1cfd3'}}>Illustrative artwork. Architectural principles and demonstrations do not establish independent certification or unrestricted production readiness.</p></section>
- <nav className="ag-citadel__grid" aria-label="Four Citadel showrooms">{citadelRooms.map(r=><Link className="ag-citadel__card" href={citadelBase+'/'+r.id} key={r.id}><img src={r.image} alt={r.alt} loading="lazy"/><div className="ag-citadel__cardText"><span className="ag-citadel__eyebrow">Room {r.number}</span><h2>{r.name}</h2><p>{r.headline}</p><strong>Enter showroom →</strong></div></Link>)}</nav>
+ <nav className="ag-citadel__grid" aria-label="Four Citadel showrooms">{citadelRooms.map(r=><Link className="ag-citadel__card" href={exhibitPath(r.id)} key={r.id}><img src={r.image} alt={r.alt} loading="lazy"/><div className="ag-citadel__cardText"><span className="ag-citadel__eyebrow">Room {r.number}</span><h2>{r.name}</h2><p>{r.headline}</p><strong>Enter showroom →</strong></div></Link>)}</nav>
  </CitadelShell>;
 }
 function CitadelExhibit({room}:{room:(typeof citadelRooms)[number]}) {
