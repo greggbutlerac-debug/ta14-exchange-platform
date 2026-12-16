@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+import { annualExample, deliveryMetrics, evidence, fundingScenarios, illustrativeDelivery, reconcileFunding } from '../../apps/web/app/atmospheric-integrity-records/fundingModel';
+
+describe('AIR illustrative public investment reconciliation',()=>{
+  it('reconciles the award, expenditure and conditional gap in integer cents',()=>{
+    const r=reconcileFunding(annualExample)!;
+    expect(r.documented).toBe(48500000);
+    expect(r.balance).toBe(1500000);
+    expect(r.remediation).toBe(13500000);
+    expect(r.gap).toBe(12000000);
+    expect(r.gapWithoutAwardReuse).toBe(13500000);
+    expect(r.documentedShare).toBe(97);
+  });
+  it('does not double count expenditure, restricted balances or committed corrective funds',()=>{
+    const r=reconcileFunding({...annualExample,unsubstantiated:200000,restrictedBalance:500000,otherCommittedFunding:1000000})!;
+    expect(r.documented).toBe(48500000);
+    expect(r.totalSpent).toBe(48700000);
+    expect(r.potentiallyAvailable).toBe(800000);
+    expect(r.gap).toBe(11700000);
+    expect(r.gapWithoutAwardReuse).toBe(12500000);
+    expect(reconcileFunding({...annualExample,restrictedBalance:2000000})).toBeNull();
+  });
+  it('preserves overrun, floors gaps at zero and rejects invalid amounts',()=>{
+    const r=reconcileFunding({...annualExample,award:40000000})!;
+    expect(r.overspend).toBe(8500000);
+    expect(r.unspent).toBe(0);
+    expect(r.gap).toBe(13500000);
+    expect(reconcileFunding({...annualExample,otherCommittedFunding:20000000})?.gap).toBe(0);
+    expect(reconcileFunding({...annualExample,award:-1})).toBeNull();
+    expect(reconcileFunding({...annualExample,electricity:0.1})).toBeNull();
+    expect(reconcileFunding({...annualExample,award:NaN})).toBeNull();
+  });
+  it('couples electricity, tariff, thermal delivery and occupancy without mistaking coverage for achievement',()=>{
+    const d=deliveryMetrics(annualExample.electricity);
+    expect(d.electricityCost).toBe(88800);
+    expect(d.electricityCostPerPersonHour).toBeCloseTo(.037);
+    expect(d.seasonalThermalInputRatio).toBe(3);
+    expect(d.meterLedgerDifference).toBe(0);
+    expect(deliveryMetrics(annualExample.electricity+100).meterLedgerDifference).toBe(-100);
+    expect(d.coverage).toBe(95);
+    expect(illustrativeDelivery.achievedPersonHours+illustrativeDelivery.notAchievedPersonHours).toBe(illustrativeDelivery.coveredPersonHours);
+    expect(illustrativeDelivery.coveredPersonHours+illustrativeDelivery.notEstablishedPersonHours).toBe(illustrativeDelivery.personHours);
+  });
+  it('treats exception scenarios as non-approvals and all blocked evidence as explicit',()=>{
+    for(const scenario of fundingScenarios){
+      expect(scenario.disposition).not.toContain('APPROVED');
+      for(const id of scenario.blocked) expect(evidence.some(e=>e.id===id)).toBe(true);
+      if(scenario.id!=='complete') expect(scenario.blocked.length).toBeGreaterThan(0);
+    }
+  });
+});

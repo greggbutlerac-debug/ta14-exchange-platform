@@ -23,3 +23,37 @@
 .air-funding-calculator p:last-child{font-size:13px;margin:16px 0 0}
 .air-protection{padding:18px;border-left:4px solid #a1f2ab;background:#102e32;border-radius:6px}
 @media(max-width:700px){.air-domain-grid{grid-template-columns:1fr}}
+
+
+/* Public investment and infrastructure accountability, scoped to the AIR showroom */
+.air-investment{--air-accent:#b7f3a1;--air-muted:#b5cdd9}
+.air-investment-header{max-width:1100px;margin-bottom:30px}
+.air-funding-visual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:28px;align-items:center;margin:25px 0 42px}
+.air-funding-visual figure{margin:0;min-width:0}.air-funding-visual figcaption{font-size:12px;color:#aac3ce}.air-funding-visual .air-exhibit-art img{aspect-ratio:auto}
+.air-funding-cycle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 42px}
+.air-funding-cycle article{border:1px solid #315263;border-top:3px solid #77c7d7;border-radius:10px;padding:20px;background:#0c2734}
+.air-funding-cycle article:nth-child(n+4){border-top-color:#a0e698}.air-cycle-number{font-size:13px;color:#87dce6;font-weight:800;letter-spacing:.08em;margin-bottom:12px}.air-funding-cycle p{font-size:15px;margin-bottom:0}
+.air-lab-heading{margin:40px 0 20px;scroll-margin-top:20px}
+.air-dossier{border:1px solid #4d7b86;background:linear-gradient(125deg,#102f3b,#081b26);border-radius:16px;padding:clamp(14px,3vw,30px);box-shadow:0 20px 50px #0004}
+.air-dossier-top{display:flex;justify-content:space-between;align-items:start;gap:18px;flex-wrap:wrap}.air-dossier-top h3{margin:0 0 6px}.air-dossier-top p{margin-bottom:12px}.air-dossier-status{font-weight:800;font-size:12px;letter-spacing:.05em;color:#c8f3be;background:#193f36;border:1px solid #74ab81;border-radius:6px;padding:10px 12px;max-width:100%}.air-dossier-status[data-hold=true]{background:#4b3024;color:#ffe0a6;border-color:#c88f58}
+.air-funding-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.air-funding-summary>div{display:flex;flex-direction:column;min-width:0;gap:6px;padding:15px;border:1px solid #315666;border-radius:9px;background:#0a2231}
+.air-funding-summary span,.air-funding-delivery span{font-size:13px;color:#bfd4df}.air-funding-summary b{font-size:clamp(20px,2.7vw,37px);line-height:1.2;color:#eaf7ff;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.air-funding-summary .air-gap-metric{background:#1b3e33;border-color:#76b58a}.air-gap-metric b{color:#c1f5ad}
+.air-ledger-chart{margin:17px 0 24px}.air-ledger-bar,.air-coverage-bar{display:flex;height:18px;border:1px solid #4d7788;border-radius:6px;overflow:hidden;background:#44606c}.air-ledger-documented{background:#78dbb0}.air-ledger-unreconciled{background:#e8ae67}.air-ledger-unspent{background:#426f92}
+.air-legend{display:flex;gap:10px 18px;flex-wrap:wrap;color:#bfd4df;font-size:12px;margin:10px 0}.air-legend i{display:inline-block;height:10px;width:10px;border-radius:3px;margin-right:5px}
+.air-dossier-columns{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px}
+.air-dossier-panel{background:#081c28;padding:clamp(14px,2vw,22px);border:1px solid #314f5e;border-radius:12px;min-width:0}.air-dossier-panel>p{font-size:14px}
+.air-ledger-field{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,140px);align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #2d4958;min-width:0}.air-ledger-field span{font-size:14px;color:#e5f3fa}.air-ledger-field small{display:block;color:#9fb8c8;font-size:11px;line-height:1.35;margin-top:3px}.air-ledger-field input{width:100%;font:inherit;line-height:1.4;padding:8px;border:1px solid #487384;border-radius:6px;background:#132c3b;color:#f1fcff;text-align:right;min-height:44px;font-variant-numeric:tabular-nums}.air-dossier-panel button{margin-top:18px}
+.air-funding-delivery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.air-funding-delivery>div{padding:10px;min-width:0;background:#102c3d;border:1px solid #294e5e;border-radius:8px;display:flex;flex-direction:column}.air-funding-delivery b{font-size:clamp(17px,2.1vw,24px);color:#e8f6fc;line-height:1.3;font-variant-numeric:tabular-nums}
+.air-service-cost{background:#173b33;border:1px solid #659f7d;border-radius:9px;padding:16px;margin:16px 0;display:flex;flex-direction:column;gap:6px}.air-service-cost strong{color:#c2fab0;font-size:clamp(35px,5vw,59px);line-height:1.12}.air-service-cost small{color:#d1e5d9}.air-investment p.air-small{font-size:12px;color:#abc7d2;line-height:1.5}
+.air-coverage{padding:13px 0 14px;border-bottom:1px solid #345365;margin:12px 0 22px}.air-coverage-bar{height:12px}.air-coverage-bar i{background:#71d4ca}
+.air-bridge{margin:0 0 12px}.air-bridge>div{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:10px 0;border-bottom:1px solid #284653;font-size:14px}.air-bridge dt{color:#bdd2dd}.air-bridge dd{margin:0;white-space:nowrap;color:#f0fbff;font-weight:700;font-variant-numeric:tabular-nums}.air-bridge>div:last-child dt,.air-bridge>div:last-child dd{color:#b7f3a1;font-weight:800}
+.air-funding-examination{border:1px solid #456e7a;border-radius:12px;background:#0d2835;padding:clamp(16px,3vw,28px);margin-bottom:24px}.air-funding-examination>h4{color:#b7f3a1;font-size:24px}.air-alert{border-left:3px solid #e9b06c;padding:8px 12px;background:#483423;color:#ffe6bd!important}
+.air-evidence-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.air-evidence-list article{background:#0b1e2c;border:1px solid #365767;border-radius:9px;padding:16px}.air-evidence-list h4{margin:10px 0}.air-evidence-list p{font-size:13px;margin:0}.air-evidence-hold,.air-evidence-example{display:block;color:#b3edba;font-size:11px;font-weight:800;letter-spacing:.04em;line-height:1.45}.air-evidence-hold{color:#ffd8a0}
+.air-investment-cta{border:1px solid #659f7e;border-radius:13px;padding:clamp(18px,3.5vw,35px);margin-top:28px;background:linear-gradient(140deg,#163c33,#0a2430);display:flex;gap:24px;align-items:center;justify-content:space-between}.air-investment-cta p:last-child{margin:0;font-size:15px}.air-investment-cta a{background:#b7f3a1;color:#10291e;display:inline-block;min-width:200px;border-radius:8px;font-size:14px;font-weight:800;text-decoration:none;text-align:center;padding:13px 19px}
+@media(max-width:900px){.air-funding-visual,.air-dossier-columns{grid-template-columns:1fr}.air-funding-cycle,.air-evidence-list,.air-funding-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.air-investment-cta{align-items:stretch;flex-direction:column}}
+@media(max-width:520px){.air-funding-cycle,.air-evidence-list{grid-template-columns:1fr}.air-funding-summary>div{padding:11px}.air-funding-summary b{font-size:23px}.air-ledger-field{grid-template-columns:minmax(0,1fr) minmax(82px,112px);gap:8px}.air-dossier-panel{padding:12px}.air-dossier{padding:10px}.air-funding-delivery b{font-size:17px}.air-bridge>div{gap:10px;font-size:12px}}
+@media print{.air-dossier,.air-dossier-panel,.air-funding-summary>div,.air-funding-delivery>div,.air-service-cost,.air-funding-examination,.air-investment-cta,.air-funding-cycle article,.air-evidence-list article{background:#fff;box-shadow:none;border-color:#888}.air-investment *{color:#111!important}.air-ledger-field input{background:#fff;border-color:#888}.air-dossier-columns{grid-template-columns:1fr}}
+
+.air-coverage-bar i.air-coverage-exception{background:#e4b16d}
