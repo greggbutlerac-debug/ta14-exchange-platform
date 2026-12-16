@@ -8,3 +8,10 @@ Unlisted route: /showrooms/iotday-2027-mauritania. Server metadata is noindex/no
 - Narration uses browser SpeechSynthesis with Samantha preferred for English and matching voices for Arabic/French. Availability and audio quality depend on device; missing voice and error states are explicit; transcript remains accessible.
 - Local isolated Next 15.5.7 production build and TypeScript passed. Runtime preview, deployed asset verification and device-specific narration remain to be examined. No production merge authorized.
 - Primary announcement URL supplied by owner; upstream destination requires review. IoT Council and global IoT Day are reference links, not affiliation claims.
+
+
+## Student-feedback upgrade
+- Four hardware-free illustrated-context labs: water, agriculture, fisheries and responsible mining; adjustable independent simulated reference, discrepancy comparison and HOLD when observations disagree. Values and thresholds are fictional, not operational or safety limits.
+- Virtual IoT sensor/receiver/alert-rule build with disconnection behavior. Six applied scenario checks; shuffled choice order after hydration in all chapter and advanced assessments. Advanced checks are session-local.
+- Low-bandwidth mode prevents illustration requests before preference hydration; explicit ?lite=1 entry, data-saver preference support, and a localized text workbook with all 13 chapters, practical worksheets, answer keys and mentor prompts. Workbook is usable offline once downloaded; interactive web page itself is not guaranteed offline.
+- Proposed expert-learning pathway; local project/question preparation sheet downloads without submitting information. Webinar arrangements, actual recordings and mentor availability require organizer agreement. No student data collection or confirmed participation is implied.
