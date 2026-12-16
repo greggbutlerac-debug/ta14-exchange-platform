@@ -139,6 +139,7 @@ function Narrator({lessonIndex,lang,controller}:{lessonIndex:number;lang:Languag
 }
 
 export default function Showroom(){
+ const [lite,setLite]=useState(false);
  const [lang,setLang]=useState<Language>('ar');
  const [active,setActive]=useState(0);
  const [passed,setPassed]=useState<number[]>([]);
@@ -146,10 +147,10 @@ export default function Showroom(){
  const [selected,setSelected]=useState<Record<number,number>>({});
  const controller=useNarration();
  useEffect(()=>{
-   try{const raw=localStorage.getItem(KEY);if(raw){const saved=JSON.parse(raw);setLang(cleanLang(saved.lang));setActive(cleanIndex(saved.active));setPassed(Array.isArray(saved.passed)?[...new Set<number>((saved.passed as unknown[]).filter((n:unknown):n is number=>typeof n==='number'&&Number.isInteger(n)&&n>=0&&n<lessons.length))]:[])}}catch{/* optional persistence */}
+   try{const raw=localStorage.getItem(KEY);if(raw){const saved=JSON.parse(raw);setLite(saved.lite===true);setLang(cleanLang(saved.lang));setActive(cleanIndex(saved.active));setPassed(Array.isArray(saved.passed)?[...new Set<number>((saved.passed as unknown[]).filter((n:unknown):n is number=>typeof n==='number'&&Number.isInteger(n)&&n>=0&&n<lessons.length))]:[])}}catch{/* optional persistence */}
    setReady(true);
  },[]);
- useEffect(()=>{if(ready)try{localStorage.setItem(KEY,JSON.stringify({lang,active,passed}))}catch{/* optional persistence */}},[ready,lang,active,passed]);
+ useEffect(()=>{if(ready)try{localStorage.setItem(KEY,JSON.stringify({lang,active,passed,lite}))}catch{/* optional persistence */}},[ready,lang,active,passed,lite]);
  // Track the chapter being read without hiding or replacing any of the other chapters.
  useEffect(()=>{
    if(!ready)return;
@@ -180,8 +181,9 @@ export default function Showroom(){
      <nav className={s.languages} aria-label={tr(copy.language,lang)}>{(['ar','en','fr'] as Language[]).map(l=><button key={l} aria-pressed={lang===l} lang={l} dir={l==='ar'?'rtl':'ltr'} onClick={()=>{controller.stop();setLang(l)}}>{l==='ar'?'العربية':l==='en'?'EN':'FR'}</button>)}</nav>
    </header>
    <div className={s.shell}>
+   <button className={s.smallButton} aria-pressed={lite} onClick={()=>setLite(v=>!v)}>{tr(lite?["عرض الصور","Show illustrations","Afficher les illustrations"]:["وضع خفيف بدون صور","Low-bandwidth mode (no images)","Mode léger sans images"],lang)}</button>
    <section className={s.hero}>
-     <div className={s.heroArt}><img src={hero} alt={tr(['شباب موريتانيون يبتكرون في بيئة تعليمية وصناعية مستقبلية','Mauritanian young innovators in a conceptual future learning and industrial environment','Jeunes innovateurs mauritaniens dans un environnement éducatif et industriel conceptuel'],lang)} width={1672} height={941} fetchPriority="high"/></div>
+     {!lite&&<div className={s.heroArt}><img src={hero} alt={tr(['شباب موريتانيون يبتكرون في بيئة تعليمية وصناعية مستقبلية','Mauritanian young innovators in a conceptual future learning and industrial environment','Jeunes innovateurs mauritaniens dans un environnement éducatif et industriel conceptuel'],lang)} width={1672} height={941} fetchPriority="high"/></div>}
      <div className={s.heroText}>
        <p className={s.eyebrow} lang="en" dir="ltr"><span/> IoTDay 2027 · MAURITANIA</p>
        <h1>{tr(copy.headline,lang)}</h1>
@@ -208,14 +210,14 @@ export default function Showroom(){
        <div className={s.bridgeCard}><h3><B value={copy.learned} lang={lang}/></h3><p><B value={index?lessons[index-1].recap:copy.startRecap} lang={lang}/></p></div>
        <div className={s.bridgeCard}><h3><B value={copy.about} lang={lang}/></h3><p><B value={lesson.intro} lang={lang}/></p></div>
      </div>
-     <figure className={s.figure} key={lesson.image}><img src={lesson.image} alt={tr(lesson.title,lang)} width={1672} height={941} decoding="async" loading={index===0?'eager':'lazy'}/><figcaption><B value={copy.art} lang={lang}/></figcaption></figure>
+     {!lite&&<figure className={s.figure} key={lesson.image}><img src={lesson.image} alt={tr(lesson.title,lang)} width={1672} height={941} decoding="async" loading={index===0?'eager':'lazy'}/><figcaption><B value={copy.art} lang={lang}/></figcaption></figure>}
      <Narrator lessonIndex={index} lang={lang} controller={controller}/>
      <h3 className={s.blockTitle}><B value={copy.concepts} lang={lang}/></h3>
      <div className={s.principles}>{lesson.points.map((point,i)=><div key={i} className={s.principle}><span className={s.pointNumber} aria-hidden="true" dir="ltr">0{i+1}</span><p><B value={point} lang={lang}/></p></div>)}</div>
      <section className={s.exercise}><h3><B value={copy.challenge} lang={lang}/></h3><p><B value={lesson.exercise} lang={lang}/></p></section>
      <section className={s.quiz} aria-labelledby={chapterId(index)+'-quiz'}><div className={s.quizHeader}><h3 id={chapterId(index)+'-quiz'}><B value={copy.knowledge} lang={lang}/></h3>{passed.includes(index)&&<span className={s.passed}>✓ {tr(copy.passed,lang)}</span>}</div>
        <p className={s.question}><B value={lesson.quiz} lang={lang}/></p>
-       <div className={s.answers}>{lesson.choices.map((choice,i)=><button key={i} aria-pressed={answer===i} className={s.answer+(answer===i?(i===lesson.answer?' '+s.isCorrect:' '+s.isWrong):'')} onClick={()=>selectAnswer(index,i)}><span className={s.answerLetter} aria-hidden="true" dir="ltr">{String.fromCharCode(65+i)}</span><B value={choice} lang={lang}/></button>)}</div>
+       <div className={s.answers}>{lesson.choices.map((_,position)=>{const i=(position+index+1)%lesson.choices.length;const choice=lesson.choices[i];return <button key={i} aria-pressed={answer===i} className={s.answer+(answer===i?(i===lesson.answer?' '+s.isCorrect:' '+s.isWrong):'')} onClick={()=>selectAnswer(index,i)}><span className={s.answerLetter} aria-hidden="true" dir="ltr">{String.fromCharCode(65+position)}</span><B value={choice} lang={lang}/></button>})}</div>
        {answer!==undefined&&<div role="status" className={answer===lesson.answer?s.feedback:s.tryAgain}><strong>{tr(answer===lesson.answer?copy.correct:copy.retry,lang)}</strong><p><B value={answer===lesson.answer?lesson.feedback:copy.retryMsg} lang={lang}/></p></div>}
      </section>
      <aside className={s.scope}><strong>{tr(copy.scope,lang)} · </strong><B value={lesson.note} lang={lang}/></aside>
