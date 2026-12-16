@@ -155,3 +155,15 @@
 .chapterEnd{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:center;margin-top:19px;color:var(--sub);font-size:13px}
 .chapterEnd a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:620px){.lesson{padding:34px 0}.chapterHeader{gap:10px;align-items:flex-start}.chapterBrand{font-size:8px;padding:4px;letter-spacing:0}.chapterNum{font-size:35px}.chapterNum small{font-size:13px}.chapterHeader h2{font-size:25px}.transition,.transcripts{grid-template-columns:1fr}.transition>div{padding:16px}.transition>div+div{border-inline-start:0;border-top:1px solid var(--line)}.chapterEnd{font-size:12px}}
+
+
+/* Student access and mentor tools. */
+.heroLite{grid-template-columns:1fr;min-height:0}
+.heroLite .heroText{max-width:850px}
+.quickLinks{display:flex;flex-wrap:wrap;gap:10px;margin-block-start:14px}
+.quickLinks button{font:inherit;cursor:pointer}
+.field{display:grid;gap:8px;margin-block:16px;font-weight:600}
+.field select,.field textarea,.exercise select{font:inherit;color:#eef5e9;background:#14291f;border:1px solid #597b5e;border-radius:9px;padding:10px;max-width:100%;width:100%}
+.field textarea{resize:vertical}
+.logic{white-space:pre-wrap;overflow-wrap:anywhere;background:#101e16;color:#bfe6b8;border:1px solid #49704c;border-radius:9px;padding:14px;font-size:14px;text-align:left}
+.smallButton:disabled{opacity:.55;cursor:not-allowed}
