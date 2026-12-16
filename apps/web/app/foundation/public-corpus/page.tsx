@@ -77,7 +77,7 @@ export default function PublicCorpusPage() {
     <main style={{ minHeight: "100vh", background: "radial-gradient(circle at 50% -10%,#123651 0,#06111d 38%,#040b13 100%)", color: "#eef5ff", padding: "32px 24px 80px" }}>
       <div style={{ maxWidth: 1440, margin: "0 auto" }}>
         <nav style={{ display: "flex", gap: 18, flexWrap: "wrap", marginBottom: 42 }}>
-          <Link href="/foundation">TA-14 Foundation</Link><a href="#families">Architecture Families</a><a href="#lineage">Lineage Map</a><a href="#search">Search</a><a href="#records">Records</a><Link href="/registry">Registry</Link><Link href="/workspace">Open Exchange</Link>
+          <Link href="/foundation">TA-14 Foundation</Link><Link href="/foundation/public-corpus/publications">Publication continuity &amp; reconciliation</Link><a href="#families">Architecture Families</a><a href="#lineage">Lineage Map</a><a href="#search">Search</a><a href="#records">Records</a><Link href="/registry">Registry</Link><Link href="/workspace">Open Exchange</Link>
         </nav>
 
         <section style={{ maxWidth: 1050, marginBottom: 40 }}>
