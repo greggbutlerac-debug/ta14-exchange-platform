@@ -64,6 +64,11 @@ const copy = {
 } satisfies Record<string, Localized>;
 
 const KEY = 'ta14-iotday-mauritania-review-v1';
+function shuffleChoices(length:number){
+ const order=Array.from({length},(_,i)=>i);
+ for(let i=length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ return order;
+}
 const cleanIndex = (v: unknown): number => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < lessons.length ? v : 0;
 const cleanLang = (v: unknown): Language => v === 'en' || v === 'fr' || v === 'ar' ? v : 'ar';
 function B({ value, lang, className = '' }: { value: Localized; lang: Language; className?: string }) {
@@ -147,19 +152,26 @@ const labCases = [
 ] satisfies {title:Localized;metric:Localized;low:number;high:number;initial:number;action:Localized}[];
 function VirtualLab({item,lang}:{item:typeof labCases[number];lang:Language}){
  const [value,setValue]=useState(item.initial);
+ const [reference,setReference]=useState(Math.min(100,item.initial+5));
+ const tolerance=2;
+ const discrepancy=Math.abs(value-reference);
+ const agreed=discrepancy<=tolerance;
  const [verified,setVerified]=useState(false);
  const [decision,setDecision]=useState(false);
  const abnormal=value<item.low||value>item.high;
  return <section className={s.exercise}><h3><B value={item.title} lang={lang}/></h3>
  <p><B value={['١. غيّر القراءة الافتراضية.','1. Change the simulated reading.','1. Modifiez la mesure simulée.']} lang={lang}/></p>
- <label><B value={item.metric} lang={lang}/> <output dir="ltr">{value}</output><input style={{display:'block',width:'100%'}} type="range" min={0} max={100} value={value} onChange={e=>{setValue(Number(e.target.value));setVerified(false);setDecision(false)}}/></label>
+ <label><B value={item.metric} lang={lang}/> <output dir="ltr">{value}</output><input style={{display:'block',width:'100%'}} type="range" min={0} max={item.title[1]==='Fisheries'?20:100} value={value} onChange={e=>{setValue(Number(e.target.value));setVerified(false);setDecision(false)}}/></label>
  <p><B value={['النطاق التعليمي الافتراضي','Illustrative teaching range','Plage pédagogique fictive']} lang={lang}/> <span dir="ltr">{item.low}–{item.high}</span></p>
  <p role="status"><B value={abnormal?['خارج النطاق','Outside range','Hors plage']:['داخل النطاق','Within range','Dans la plage']} lang={lang}/></p>
- <p><B value={['٢. افترض فحص القراءة بمصدر مستقل.','2. Simulate checking the reading against an independent source.','2. Simulez la vérification par une source indépendante.']} lang={lang}/></p>
- <button className={s.smallButton} onClick={()=>{setVerified(true);setDecision(false)}}>{tr(['محاكاة التحقق','Simulate verification','Simuler la vérification'],lang)}</button>
+ <p><B value={['٢. اضبط قراءة مرجعية افتراضية مستقلة وقارنها بالقراءة الأولى.','2. Adjust an independent simulated reference reading and compare it with the first reading.','2. Réglez une mesure de référence simulée indépendante et comparez-la à la première.']} lang={lang}/></p>
+ <label><B value={['القراءة المرجعية','Reference reading','Mesure de référence']} lang={lang}/> <output dir="ltr">{reference}</output><input style={{display:'block',width:'100%'}} type="range" min={0} max={item.title[1]==='Fisheries'?20:100} value={reference} onChange={e=>{setReference(Number(e.target.value));setVerified(false);setDecision(false)}}/></label>
+ <p><B value={['الفرق المطلق / حد الاختلاف التعليمي الافتراضي','Absolute difference / illustrative discrepancy tolerance','Écart absolu / tolérance pédagogique fictive']} lang={lang}/> <strong dir="ltr">{discrepancy} / {tolerance}</strong></p>
+ <button className={s.smallButton} onClick={()=>{setVerified(true);setDecision(false)}}>{tr(['قارن القراءتين','Compare readings','Comparer les mesures'],lang)}</button>
+ {verified&&<p role="status"><B value={agreed?['القراءتان متقاربتان في هذا التمرين؛ لا يثبت ذلك دقة المعايرة.','The readings agree within this exercise tolerance; this does not establish calibration accuracy.','Les mesures concordent dans la tolérance de l’exercice ; cela ne prouve pas l’exactitude de l’étalonnage.']:['القراءتان مختلفتان: تحقق من السبب قبل اتخاذ القرار.','Readings disagree: investigate before making a decision.','Les mesures divergent : recherchez la cause avant toute décision.']} lang={lang}/></p>}
  <p><B value={['٣. افحص القرار المقترح.','3. Examine the proposed response.','3. Examinez la réponse proposée.']} lang={lang}/></p>
  <button className={s.smallButton} onClick={()=>setDecision(true)}>{tr(['عرض القرار','Examine response','Examiner la réponse'],lang)}</button>
- {decision&&<p role="status"><B value={!verified?['انتظر: لم يتم التحقق من القراءة.','HOLD: the reading has not been checked.','ATTENTE : mesure non vérifiée.']:abnormal?item.action:['استمر في المراقبة؛ لا تثبت القراءة وحدها السلامة.','Continue monitoring; one reading alone does not establish safety.','Poursuivre la surveillance ; une mesure seule ne prouve pas la sécurité.']} lang={lang}/></p>}
+ {decision&&<p role="status"><B value={!verified?['انتظر: لم يتم التحقق من القراءة.','HOLD: the reading has not been checked.','ATTENTE : mesure non vérifiée.']:!agreed?['انتظر: القراءة المرجعية لا تتفق مع قراءة الحساس.','HOLD: the reference and sensor readings disagree.','ATTENTE : désaccord entre référence et capteur.']:abnormal?item.action:['استمر في المراقبة؛ لا تثبت القراءة وحدها السلامة.','Continue monitoring; one reading alone does not establish safety.','Poursuivre la surveillance ; une mesure seule ne prouve pas la sécurité.']} lang={lang}/></p>}
  </section>
 }
 
@@ -169,6 +181,7 @@ function IoTBuild({lang}:{lang:Language}){
  const [reading,setReading]=useState(35);
  const [connected,setConnected]=useState(false);
  const [tested,setTested]=useState(false);
+ const unit=sensor==='temperature'?'°C':'%';
  const [answer,setAnswer]=useState(-1);
  const change=()=>{setTested(false);setAnswer(-1)};
  return <section className={s.exercise}><h3><B value={['ابنِ نظام إنترنت الأشياء الأول','Build your first IoT system','Construisez votre premier système IoT']} lang={lang}/></h3>
@@ -177,8 +190,9 @@ function IoTBuild({lang}:{lang:Language}){
  <p><B value={['٢. اربط الحساس بمستقبل افتراضي.','2. Connect the sensor to a virtual receiver.','2. Connectez le capteur à un récepteur virtuel.']} lang={lang}/></p>
  <button className={s.smallButton} onClick={()=>{setConnected(v=>!v);change()}} aria-pressed={connected}>{tr(connected?['متصل','Connected','Connecté']:['اتصال','Connect','Connecter'],lang)}</button>
  <p><B value={['٣. حدد عتبة التنبيه وغيّر القراءة.','3. Set an alert threshold and vary the reading.','3. Réglez le seuil d’alerte et modifiez la mesure.']} lang={lang}/></p>
- <label>{tr(['العتبة','Threshold','Seuil'],lang)} <output>{threshold}</output><input style={{display:'block',width:'100%'}} type="range" min={0} max={100} value={threshold} onChange={e=>{setThreshold(Number(e.target.value));change()}}/></label>
- <label>{tr(['القراءة','Reading','Mesure'],lang)} <output>{reading}</output><input style={{display:'block',width:'100%'}} type="range" min={0} max={100} value={reading} onChange={e=>{setReading(Number(e.target.value));change()}}/></label>
+ <label>{tr(['العتبة','Threshold','Seuil'],lang)} <output dir="ltr">{threshold} {unit}</output><input style={{display:'block',width:'100%'}} type="range" min={0} max={100} value={threshold} onChange={e=>{setThreshold(Number(e.target.value));change()}}/></label>
+ <label>{tr(['القراءة','Reading','Mesure'],lang)} <output dir="ltr">{reading} {unit}</output><input style={{display:'block',width:'100%'}} type="range" min={0} max={100} value={reading} onChange={e=>{setReading(Number(e.target.value));change()}}/></label>
+ <pre className={s.logic} dir="ltr">{'IF sensor disconnected: NO DATA\nELSE IF reading > threshold: ALERT\nELSE: LOG READING\n// No automatic actuation'}</pre>
  <button className={s.smallButton} onClick={()=>setTested(true)}>{tr(['اختبر النظام','Test system','Tester le système'],lang)}</button>
  {tested&&<p role="status"><B value={!connected?['لا توجد بيانات: الحساس غير متصل.','No data: sensor disconnected.','Aucune donnée : capteur déconnecté.']:reading>threshold?['تنبيه: القراءة أعلى من العتبة.','Alert: reading exceeds threshold.','Alerte : mesure supérieure au seuil.']:['لا تنبيه: القراءة لا تتجاوز العتبة.','No alert: reading does not exceed threshold.','Pas d’alerte : mesure sous le seuil ou égale.']} lang={lang}/></p>}
  <p><B value={['٤. هل يسمح التنبيه وحده بتشغيل جهاز حقيقي؟','4. Does an alert alone authorize a real actuator?','4. Une alerte seule autorise-t-elle un actionneur réel ?']} lang={lang}/></p>
@@ -194,12 +208,72 @@ const scenarios = [
  {q:['يشير حساس الخزان إلى انخفاض المستوى، لكن سجله قديم. ما الخطوة الأولى؟','A tank sensor reports a low level, but its timestamp is stale. What comes first?','Un capteur indique un niveau bas, mais son horodatage est ancien. Quelle est la première étape ?'], choices:[['تشغيل المضخة فوراً','Start the pump immediately','Démarrer la pompe immédiatement'],['التحقق من قراءة حديثة ومصدر مستقل','Check a fresh reading against an independent source','Vérifier une mesure récente avec une source indépendante'],['تجاهل جميع الحساسات','Ignore all sensors','Ignorer tous les capteurs']], correct:1, why:['البيانات القديمة لا تثبت الحالة الحالية.','Stale data does not establish the current condition.','Une donnée ancienne ne prouve pas l’état actuel.']},
  {q:['تختلف قراءتان لحرارة مخزن الأسماك. كيف تتصرف؟','Two fish storage temperature readings disagree. What should you do?','Deux mesures de température du stockage de poissons divergent. Que faire ?'],choices:[['اختر القراءة الأقل','Choose the lower reading','Choisir la mesure la plus basse'],['احسب المتوسط واعتبره حقيقة','Average them and assume it is true','Calculer la moyenne et la considérer vraie'],['افحص المعايرة والموقع والتوقيت وأبلغ المسؤول','Check calibration, location and timing; notify the operator','Vérifier étalonnage, emplacement et heure ; prévenir le responsable']],correct:2,why:['الاختلاف يحتاج إلى تحقيق وليس إخفاء.','Disagreement requires investigation, not concealment.','La divergence exige une investigation, pas sa dissimulation.']},
  {q:['يتوقع نموذج اهتزاز عطلاً في المنجم. هل يثبت وقوعه؟','A vibration model predicts a mining equipment failure. Does this prove it occurred?','Un modèle vibratoire prédit une panne minière. Cela prouve-t-il qu’elle a eu lieu ?'],choices:[['لا، افحص الأدلة واتبع إجراءات السلامة','No; examine evidence and follow safety procedures','Non ; examiner les preuves et suivre les procédures de sécurité'],['نعم، كل توقع حقيقة','Yes, every prediction is a fact','Oui, toute prédiction est un fait'],['نعم، إذا كان النموذج سريعاً','Yes, if the model is fast','Oui, si le modèle est rapide']],correct:0,why:['التوقع ليس نتيجة مادية مثبتة.','A prediction is not a verified physical outcome.','Une prédiction n’est pas un résultat physique vérifié.']},
- {q:['انقطع الاتصال أثناء الري. ما الذي يجب تسجيله؟','Connectivity fails during irrigation. What must be recorded?','La connexion échoue pendant l’irrigation. Que faut-il enregistrer ?'],choices:[['اعتبر المهمة مكتملة','Mark the task complete','Marquer la tâche terminée'],['سجل الانقطاع والحالة غير المعروفة وتحقق قبل الاستئناف','Record interruption and unknown state; verify before resuming','Enregistrer l’interruption et l’état inconnu ; vérifier avant reprise'],['احذف سجل المهمة','Delete the task record','Supprimer le journal de la tâche']],correct:1,why:['انقطاع الاتصال لا يثبت توقف التنفيذ أو اكتماله.','Lost connectivity proves neither execution stopped nor completion.','La perte de connexion ne prouve ni arrêt ni achèvement.']}
+ {q:['انقطع الاتصال أثناء الري. ما الذي يجب تسجيله؟','Connectivity fails during irrigation. What must be recorded?','La connexion échoue pendant l’irrigation. Que faut-il enregistrer ?'],choices:[['اعتبر المهمة مكتملة','Mark the task complete','Marquer la tâche terminée'],['سجل الانقطاع والحالة غير المعروفة وتحقق قبل الاستئناف','Record interruption and unknown state; verify before resuming','Enregistrer l’interruption et l’état inconnu ; vérifier avant reprise'],['احذف سجل المهمة','Delete the task record','Supprimer le journal de la tâche']],correct:1,why:['انقطاع الاتصال لا يثبت توقف التنفيذ أو اكتماله.','Lost connectivity proves neither execution stopped nor completion.','La perte de connexion ne prouve ni arrêt ni achèvement.']},
+ {q:['في محاكاة، قرأ حساس الرطوبة ٢٢٪ والمرجع ٢٧٪. حد الفرق التعليمي نقطتان مئويتان. ما الاستنتاج؟','In a simulation, the moisture sensor reads 22% and the reference 27%. The teaching tolerance is two percentage points. What follows?','En simulation, le capteur d’humidité indique 22 % et la référence 27 %. La tolérance pédagogique est de deux points de pourcentage. Quelle conclusion ?'],choices:[['الفرق ٥ نقاط؛ أوقف القرار حتى التحقيق','Difference: 5 points; hold the decision pending investigation','Écart : 5 points ; suspendre la décision en attendant l’enquête'],['الفرق ٢؛ القراءتان متوافقتان','Difference: 2; readings agree','Écart : 2 ; mesures concordantes'],['المتوسط ٢٤٫٥٪ يثبت دقة الحساسين','An average of 24.5% proves both sensors are accurate','Une moyenne de 24,5 % prouve l’exactitude des deux capteurs']],correct:0,why:['٢٧ ناقص ٢٢ يساوي ٥، وهو أكبر من ٢. المتوسط لا يحل الاختلاف.','27 minus 22 equals 5, which exceeds 2. Averaging does not resolve the discrepancy.','27 moins 22 vaut 5, supérieur à 2. La moyenne ne résout pas la divergence.']},
+ {q:['في تمرين روبوتي، أُرسلت عشرة أوامر؛ تأكد تنفيذ سبعة فقط. ما نسبة التنفيذ المؤكد؟','In a robotics exercise, ten commands were issued; only seven executions were independently confirmed. What is the confirmed execution rate?','Dans un exercice robotique, dix commandes sont émises ; seules sept exécutions sont confirmées indépendamment. Quel est le taux confirmé ?'],choices:[['١٠٠٪ لأن جميع الأوامر أُرسلت','100% because all commands were sent','100 % car toutes les commandes ont été émises'],['٣٠٪ لأن ثلاث حالات غير مؤكدة','30% because three cases are unconfirmed','30 % car trois cas ne sont pas confirmés'],['٧٠٪؛ تظل الحالات الثلاث غير محسومة','70%; the three remaining cases are unresolved','70 % ; les trois cas restants ne sont pas résolus']],correct:2,why:['٧ من ١٠ تساوي ٧٠٪. لا يعني غياب التأكيد أن الأوامر الثلاثة فشلت أو نجحت.','7 out of 10 is 70%. Lack of confirmation does not establish whether the other three succeeded or failed.','7 sur 10 font 70 %. L’absence de confirmation ne prouve ni réussite ni échec des trois autres.']}
 ] satisfies {q:Localized;choices:Localized[];correct:number;why:Localized}[];
 function AdvancedChecks({lang}:{lang:Language}){
  const [answers,setAnswers]=useState<Record<number,number>>({});
+ const [order,setOrder]=useState<number[][]>(scenarios.map(v=>v.choices.map((_,i)=>i)));
+ useEffect(()=>setOrder(scenarios.map(v=>shuffleChoices(v.choices.length))),[]);
  const score=scenarios.filter((v,i)=>answers[i]===v.correct).length;
- return <section className={s.lesson} id="advanced-checks"><h2><B value={['تحديات تطبيقية متقدمة','Advanced scenario challenges','Défis pratiques avancés']} lang={lang}/></h2><p aria-live="polite">{score} / {scenarios.length}</p>{scenarios.map((v,i)=><section key={i} className={s.quiz}><h3><B value={v.q} lang={lang}/></h3><div className={s.answers}>{v.choices.map((choice,j)=><button key={j} className={s.answer+(answers[i]===j?(j===v.correct?' '+s.isCorrect:' '+s.isWrong):'')} aria-pressed={answers[i]===j} onClick={()=>setAnswers(a=>({...a,[i]:j}))}><B value={choice} lang={lang}/></button>)}</div>{answers[i]!==undefined&&<p role="status"><strong>{tr(answers[i]===v.correct?copy.correct:copy.retry,lang)}. </strong><B value={v.why} lang={lang}/></p>}</section>)}<button className={s.smallButton} onClick={()=>setAnswers({})}>{tr(['أعد التحديات','Retry challenges','Recommencer les défis'],lang)}</button></section>
+ return <section className={s.lesson} id="advanced-checks"><h2><B value={['تحديات تطبيقية متقدمة','Advanced scenario challenges','Défis pratiques avancés']} lang={lang}/></h2><p aria-live="polite">{score} / {scenarios.length}</p>{scenarios.map((v,i)=><section key={i} className={s.quiz}><h3><B value={v.q} lang={lang}/></h3><div className={s.answers}>{order[i].map(j=><button key={j} className={s.answer+(answers[i]===j?(j===v.correct?' '+s.isCorrect:' '+s.isWrong):'')} aria-pressed={answers[i]===j} onClick={()=>setAnswers(a=>({...a,[i]:j}))}><B value={v.choices[j]} lang={lang}/></button>)}</div>{answers[i]!==undefined&&<p role="status"><strong>{tr(answers[i]===v.correct?copy.correct:copy.retry,lang)}. </strong><B value={v.why} lang={lang}/></p>}</section>)}<button className={s.smallButton} onClick={()=>{setAnswers({});setOrder(scenarios.map(v=>shuffleChoices(v.choices.length)))}}>{tr(['أعد التحديات','Retry challenges','Recommencer les défis'],lang)}</button></section>
+}
+
+const expertTopics = [
+ {title:['المياه والزراعة','Water and agriculture','Eau et agriculture'],question:['كيف نختبر حساسًا منخفض التكلفة في ظروف محلية مختلفة؟','How can we test a low-cost sensor under different local conditions?','Comment tester un capteur abordable dans différentes conditions locales ?']},
+ {title:['مصايد الأسماك وسلاسل التبريد','Fisheries and cold chains','Pêche et chaînes du froid'],question:['كيف نكتشف البيانات المتضاربة قبل اتخاذ قرار؟','How can we identify conflicting data before making a decision?','Comment détecter des données contradictoires avant de décider ?']},
+ {title:['الروبوتات والتعدين المسؤول','Robotics and responsible mining','Robotique et mines responsables'],question:['كيف نثبت أن الروبوت لن ينفذ أمرًا غير مصرح به؟','How can we demonstrate that a robot will not execute an unauthorized command?','Comment démontrer qu’un robot n’exécutera pas une commande non autorisée ?']},
+ {title:['الذكاء الاصطناعي والاتصال','AI and connectivity','IA et connectivité'],question:['كيف يستمر التعلم والعمل عند انقطاع الاتصال؟','How can learning and work continue when connectivity is interrupted?','Comment continuer à apprendre et à travailler en cas de coupure de connexion ?']}
+] satisfies {title:Localized; question:Localized}[];
+
+function downloadText(filename:string,content:string){
+ const url=URL.createObjectURL(new Blob(['\uFEFF',content],{type:'text/plain;charset=utf-8'}));
+ const link=document.createElement('a');link.href=url;link.download=filename;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function downloadWorkbook(lang:Language){
+ const local=(v:Localized)=>tr(v,lang);
+ const lines=['IoTDay 2027 · Mauritania',local(copy.review),local(copy.status),'',local(['كراسة التعلم دون إنترنت — ١٣ درساً','Offline workbook — 13 lessons','Cahier hors ligne — 13 leçons']),''];
+ lessons.forEach((lesson,i)=>lines.push('── '+(i+1)+'. '+local(lesson.title)+' ──',local(lesson.intro),...lesson.points.map((v,j)=>(j+1)+'. '+local(v)),local(copy.challenge)+': '+local(lesson.exercise),local(copy.knowledge)+': '+local(lesson.quiz),...lesson.choices.map((v,j)=>String.fromCharCode(65+j)+'. '+local(v)),local(copy.recap)+': '+local(lesson.recap),local(copy.scope)+': '+local(lesson.note),''));
+ lines.push(local(['مختبرات افتراضية — ورقة عمل','Virtual labs — worksheet','Laboratoires virtuels — fiche de travail']),local(['جميع الأرقام أمثلة تعليمية وليست حدود تشغيل.','All numbers are fictional teaching examples, not operating limits.','Tous les chiffres sont fictifs et ne sont pas des limites opérationnelles.']),'');
+ labCases.forEach(item=>lines.push(local(item.title),local(item.metric)+': '+item.initial+'; '+local(['النطاق الافتراضي','Fictional range','Plage fictive'])+': '+item.low+'–'+item.high,local(['جرب قراءة مرجعية أعلى بخمس وحدات ثم قراءة مساوية. احسب الفرق المطلق. هل يتجاوز ٢؟ هل يلزم الانتظار؟','Try a reference reading five units higher, then an equal reading. Calculate the absolute difference. Does it exceed 2? Is a HOLD required?','Essayez une référence supérieure de cinq unités, puis égale. Calculez l’écart absolu. Dépasse-t-il 2 ? Faut-il attendre ?']),local(item.action),''));
+ lines.push(local(['تحدي بناء نظام إنترنت الأشياء','IoT build challenge','Défi de construction IoT']),local(['ارسم حساسًا ومستقبلاً وقاعدة تنبيه. اختبر قراءة أعلى من العتبة، ثم افصل الاتصال. اشرح لماذا لا يسمح التنبيه وحده بالتنفيذ.','Draw a sensor, receiver and alert rule. Test a reading above the threshold, then disconnect the link. Explain why an alert alone cannot authorize actuation.','Dessinez un capteur, un récepteur et une règle d’alerte. Testez une mesure au-dessus du seuil puis coupez la liaison. Expliquez pourquoi une alerte seule ne permet pas l’actionnement.']),'',local(['تحديات تطبيقية متقدمة','Advanced scenario challenges','Défis pratiques avancés']));
+ scenarios.forEach((v,i)=>lines.push((i+1)+'. '+local(v.q),...v.choices.map((c,j)=>String.fromCharCode(65+j)+'. '+local(c)),''));
+ lines.push(local(['مفتاح الإجابات — راجعه بعد المحاولة','Answer key — review after attempting','Corrigé — à consulter après avoir essayé']));
+ lessons.forEach((v,i)=>lines.push((i+1)+'. '+String.fromCharCode(65+v.answer)+' — '+local(v.feedback)));
+ lines.push(local(['إجابات التحديات المتقدمة','Advanced challenge answers','Réponses aux défis avancés']));
+ scenarios.forEach((v,i)=>lines.push((i+1)+'. '+String.fromCharCode(65+v.correct)+' — '+local(v.why)));
+ lines.push('',local(['التحضير لجلسة مع خبير (مقترحة)','Prepare for an expert session (proposed)','Préparer une séance avec un expert (proposée)']));
+ expertTopics.forEach(v=>lines.push(local(v.title)+': '+local(v.question)));
+ lines.push(local(['حدد المشكلة، والدليل المطلوب، وسؤالًا للخبير. شاركها مع المنظمين إذا رغبت.','Identify your problem, evidence needed and a question for an expert. Share with organizers if you choose.','Définissez votre problème, les preuves nécessaires et une question à un expert. Partagez avec les organisateurs si vous le souhaitez.']));
+ downloadText('IoTDay-2027-Mauritania-workbook-'+lang+'.txt',lines.join('\n'));
+}
+
+function ExpertLearning({lang}:{lang:Language}){
+ const [topic,setTopic]=useState(0);
+ const [question,setQuestion]=useState('');
+ const [project,setProject]=useState('');
+ const chosen=expertTopics[topic];
+ const label=(v:Localized)=>tr(v,lang);
+ const save=()=>downloadText('IoTDay-2027-Mauritania-mentor-preparation-'+lang+'.txt',['IoTDay 2027 · Mauritania',label(['تحضير مقترح لجلسة مع خبير','Proposed expert-session preparation','Préparation d’une séance proposée avec un expert']),label(chosen.title),label(['المشروع أو المشكلة','Project or problem','Projet ou problème'])+': '+project,label(['سؤالي للخبير','My question for an expert','Ma question à un expert'])+': '+question,label(['سؤال للنقاش','Discussion starter','Question pour lancer la discussion'])+': '+label(chosen.question)].join('\n'));
+ return <section id="expert-learning" className={s.lesson}>
+ <h2><B value={['التعلم مع الخبراء والمرشدين','Learn with experts and mentors','Apprendre avec les experts et mentors']} lang={lang}/></h2>
+ <p><B value={['مسار مقترح بالتعاون مع المنظمين المحليين: ندوات مباشرة، تسجيلات تعليمية بعد الموافقة على نشرها، وتوجيه للمشاريع. لا توجد مواعيد أو مشاركة خبراء مؤكدة حتى الآن.','A proposed pathway with local organizers: live webinars, recordings where publication is agreed, and project mentoring. No dates or expert participation are confirmed yet.','Parcours proposé avec les organisateurs locaux : webinaires en direct, enregistrements avec accord de publication et mentorat de projet. Aucune date ni participation d’expert n’est encore confirmée.']} lang={lang}/></p>
+ <div className={s.bridge}>
+ <div className={s.bridgeCard}><h3><B value={['قبل الجلسة','Before a session','Avant la séance']} lang={lang}/></h3><p><B value={['أكمل مختبرًا افتراضيًا وحدد نتيجة لم تتوقعها.','Complete a virtual lab and identify one result you did not expect.','Terminez un laboratoire virtuel et identifiez un résultat inattendu.']} lang={lang}/></p></div>
+ <div className={s.bridgeCard}><h3><B value={['بعد الجلسة','After a session','Après la séance']} lang={lang}/></h3><p><B value={['راجع فرضيتك، خطط لاختبار آمن، وسجّل ما تغير في فهمك.','Revise your hypothesis, plan a safe test and record what changed in your understanding.','Révisez votre hypothèse, planifiez un essai sûr et notez ce qui a changé dans votre compréhension.']} lang={lang}/></p></div>
+ </div>
+ <div className={s.exercise}>
+ <h3><B value={['حضّر سؤالًا للمرشد','Prepare a mentor question','Préparer une question au mentor']} lang={lang}/></h3>
+ <label className={s.field}>{label(['اختر المجال','Choose a field','Choisissez un domaine'])}<select value={topic} onChange={e=>setTopic(Number(e.target.value))}>{expertTopics.map((v,i)=><option value={i} key={i}>{label(v.title)}</option>)}</select></label>
+ <p><B value={chosen.question} lang={lang}/></p>
+ <label className={s.field}>{label(['مشروعي أو المشكلة المحلية','My project or local problem','Mon projet ou problème local'])}<textarea rows={3} maxLength={500} value={project} onChange={e=>setProject(e.target.value)}/></label>
+ <label className={s.field}>{label(['سؤالي للخبير','My question for an expert','Ma question à un expert'])}<textarea rows={3} maxLength={500} value={question} onChange={e=>setQuestion(e.target.value)}/></label>
+ <button className={s.smallButton} disabled={!project.trim()||!question.trim()} onClick={save}>{label(['تحميل ورقة التحضير','Download preparation sheet','Télécharger la fiche de préparation'])}</button>
+ <p><B value={['لا تُرسل البيانات إلى أي جهة. يمكنك مشاركة الورقة بنفسك مع المنظمين.','Nothing is submitted or sent. You can share the downloaded sheet yourself with organizers.','Aucune donnée n’est envoyée. Vous pouvez partager la fiche téléchargée vous-même avec les organisateurs.']} lang={lang}/></p>
+ </div>
+ </section>
 }
 
 export default function Showroom(){
@@ -209,9 +283,15 @@ export default function Showroom(){
  const [passed,setPassed]=useState<number[]>([]);
  const [ready,setReady]=useState(false);
  const [selected,setSelected]=useState<Record<number,number>>({});
+ const [order,setOrder]=useState<number[][]>(lessons.map(v=>v.choices.map((_,i)=>i)));
  const controller=useNarration();
  useEffect(()=>{
    try{const raw=localStorage.getItem(KEY);if(raw){const saved=JSON.parse(raw);setLite(saved.lite===true);setLang(cleanLang(saved.lang));setActive(cleanIndex(saved.active));setPassed(Array.isArray(saved.passed)?[...new Set<number>((saved.passed as unknown[]).filter((n:unknown):n is number=>typeof n==='number'&&Number.isInteger(n)&&n>=0&&n<lessons.length))]:[])}}catch{/* optional persistence */}
+   const params=new URLSearchParams(window.location.search);
+   if(params.get('lite')==='1')setLite(true);
+   else if(params.get('lite')==='0')setLite(false);
+   else if((navigator as Navigator & {connection?:{saveData?:boolean}}).connection?.saveData)setLite(true);
+   setOrder(lessons.map(v=>shuffleChoices(v.choices.length)));
    setReady(true);
  },[]);
  useEffect(()=>{if(ready)try{localStorage.setItem(KEY,JSON.stringify({lang,active,passed,lite}))}catch{/* optional persistence */}},[ready,lang,active,passed,lite]);
@@ -246,15 +326,20 @@ export default function Showroom(){
    </header>
    <div className={s.shell}>
    <button className={s.smallButton} aria-pressed={lite} onClick={()=>setLite(v=>!v)}>{tr(lite?["عرض الصور","Show illustrations","Afficher les illustrations"]:["وضع خفيف بدون صور","Low-bandwidth mode (no images)","Mode léger sans images"],lang)}</button>
-   <section className={s.hero}>
-     {!lite&&<div className={s.heroArt}><img src={hero} alt={tr(['شباب موريتانيون يبتكرون في بيئة تعليمية وصناعية مستقبلية','Mauritanian young innovators in a conceptual future learning and industrial environment','Jeunes innovateurs mauritaniens dans un environnement éducatif et industriel conceptuel'],lang)} width={1672} height={941} fetchPriority="high"/></div>}
+   <section className={s.hero+((!ready||lite)?' '+s.heroLite:'')}>
+     {ready&&!lite&&<div className={s.heroArt}><img src={hero} alt={tr(['شباب موريتانيون يبتكرون في بيئة تعليمية وصناعية مستقبلية','Mauritanian young innovators in a conceptual future learning and industrial environment','Jeunes innovateurs mauritaniens dans un environnement éducatif et industriel conceptuel'],lang)} width={1672} height={941} fetchPriority="high"/></div>}
      <div className={s.heroText}>
        <p className={s.eyebrow} lang="en" dir="ltr"><span/> IoTDay 2027 · MAURITANIA</p>
        <h1>{tr(copy.headline,lang)}</h1>
        <p className={s.heroSubtitle}><B value={copy.sub} lang={lang}/></p>
        <p className={s.heroIntro}><B value={copy.intro} lang={lang}/></p>
        <div className={s.heroActions}><a className={s.primary} href={'#'+chapterId(active)}>{tr(active||passed.length?copy.resume:copy.start,lang)} <span aria-hidden="true">↓</span></a><a className={s.secondary} href={guide} download>{tr(copy.pdf,lang)} ↓</a></div>
+       <nav className={s.quickLinks} aria-label={tr(['أنشطة التعلم','Learning activities','Activités pédagogiques'],lang)}>
        <a className={s.secondary} href="#virtual-labs">{tr(["المختبرات الافتراضية","Virtual labs","Laboratoires virtuels"],lang)} ↓</a>
+       <a className={s.secondary} href="#advanced-checks">{tr(['التحديات المتقدمة','Advanced challenges','Défis avancés'],lang)} ↓</a>
+       <a className={s.secondary} href="#expert-learning">{tr(['التعلم مع الخبراء','Learn with experts','Apprendre avec les experts'],lang)} ↓</a>
+       <button className={s.secondary} onClick={()=>downloadWorkbook(lang)}>{tr(['تحميل كراسة التعلم دون إنترنت','Download offline workbook','Télécharger le cahier hors ligne'],lang)} ↓</button>
+       </nav>
        <p className={s.pdfLang}>{tr(copy.pdfLang,lang)}</p>
      </div>
    </section>
@@ -275,14 +360,14 @@ export default function Showroom(){
        <div className={s.bridgeCard}><h3><B value={copy.learned} lang={lang}/></h3><p><B value={index?lessons[index-1].recap:copy.startRecap} lang={lang}/></p></div>
        <div className={s.bridgeCard}><h3><B value={copy.about} lang={lang}/></h3><p><B value={lesson.intro} lang={lang}/></p></div>
      </div>
-     {!lite&&<figure className={s.figure} key={lesson.image}><img src={lesson.image} alt={tr(lesson.title,lang)} width={1672} height={941} decoding="async" loading={index===0?'eager':'lazy'}/><figcaption><B value={copy.art} lang={lang}/></figcaption></figure>}
+     {ready&&!lite&&<figure className={s.figure} key={lesson.image}><img src={lesson.image} alt={tr(lesson.title,lang)} width={1672} height={941} decoding="async" loading={index===0?'eager':'lazy'}/><figcaption><B value={copy.art} lang={lang}/></figcaption></figure>}
      <Narrator lessonIndex={index} lang={lang} controller={controller}/>
      <h3 className={s.blockTitle}><B value={copy.concepts} lang={lang}/></h3>
      <div className={s.principles}>{lesson.points.map((point,i)=><div key={i} className={s.principle}><span className={s.pointNumber} aria-hidden="true" dir="ltr">0{i+1}</span><p><B value={point} lang={lang}/></p></div>)}</div>
      <section className={s.exercise}><h3><B value={copy.challenge} lang={lang}/></h3><p><B value={lesson.exercise} lang={lang}/></p></section>
      <section className={s.quiz} aria-labelledby={chapterId(index)+'-quiz'}><div className={s.quizHeader}><h3 id={chapterId(index)+'-quiz'}><B value={copy.knowledge} lang={lang}/></h3>{passed.includes(index)&&<span className={s.passed}>✓ {tr(copy.passed,lang)}</span>}</div>
        <p className={s.question}><B value={lesson.quiz} lang={lang}/></p>
-       <div className={s.answers}>{lesson.choices.map((_,position)=>{const i=(position+index+1)%lesson.choices.length;const choice=lesson.choices[i];return <button key={i} aria-pressed={answer===i} className={s.answer+(answer===i?(i===lesson.answer?' '+s.isCorrect:' '+s.isWrong):'')} onClick={()=>selectAnswer(index,i)}><span className={s.answerLetter} aria-hidden="true" dir="ltr">{String.fromCharCode(65+position)}</span><B value={choice} lang={lang}/></button>})}</div>
+       <div className={s.answers}>{order[index].map((i,position)=>{const choice=lesson.choices[i];return <button key={i} aria-pressed={answer===i} className={s.answer+(answer===i?(i===lesson.answer?' '+s.isCorrect:' '+s.isWrong):'')} onClick={()=>selectAnswer(index,i)}><span className={s.answerLetter} aria-hidden="true" dir="ltr">{String.fromCharCode(65+position)}</span><B value={choice} lang={lang}/></button>})}</div>
        {answer!==undefined&&<div role="status" className={answer===lesson.answer?s.feedback:s.tryAgain}><strong>{tr(answer===lesson.answer?copy.correct:copy.retry,lang)}</strong><p><B value={answer===lesson.answer?lesson.feedback:copy.retryMsg} lang={lang}/></p></div>}
      </section>
      <aside className={s.scope}><strong>{tr(copy.scope,lang)} · </strong><B value={lesson.note} lang={lang}/></aside>
@@ -291,6 +376,7 @@ export default function Showroom(){
    </article>})}
    <PracticalLabs lang={lang}/>
    <AdvancedChecks lang={lang}/>
+   <ExpertLearning lang={lang}/>
    <section className={s.sources}>
      <h2><B value={copy.sources} lang={lang}/></h2><p><B value={copy.status} lang={lang}/></p>
      <div className={s.sourceLinks}><a href="https://lnkd.in/eXxTA4yU" target="_blank" rel="noreferrer">{tr(copy.initiative,lang)} ↗</a><a href="https://www.theinternetofthings.eu/" target="_blank" rel="noreferrer">{tr(copy.council,lang)} ↗</a><a href="https://iotday.org/" target="_blank" rel="noreferrer">{tr(copy.event,lang)} ↗</a></div>
@@ -300,3 +386,4 @@ export default function Showroom(){
    </div>
  </main>
 }
+
