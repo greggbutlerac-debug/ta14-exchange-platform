@@ -138,6 +138,32 @@ function Narrator({lessonIndex,lang,controller}:{lessonIndex:number;lang:Languag
  </section>
 }
 
+ 
+const labCases = [
+ {title:['إدارة المياه','Water management','Gestion de l’eau'], metric:['مستوى الخزان (%)','Tank level (%)','Niveau du réservoir (%)'], low:25, high:80, initial:15, action:['تحقق من المستوى والتسرب قبل تشغيل المضخة','Verify level and leaks before requesting pump operation','Vérifier le niveau et les fuites avant de demander le pompage']},
+ {title:['الزراعة الذكية','Smart agriculture','Agriculture intelligente'], metric:['رطوبة التربة (%)','Soil moisture (%)','Humidité du sol (%)'],low:30,high:65,initial:20,action:['تحقق من الحساس واحتياجات المحصول قبل الري','Check the sensor and crop needs before irrigation','Vérifier le capteur et les besoins de la culture avant irrigation']},
+ {title:['مصايد الأسماك','Fisheries','Pêche'],metric:['درجة حرارة التخزين (°C)','Storage temperature (°C)','Température de stockage (°C)'],low:0,high:4,initial:8,action:['تحقق من درجة الحرارة وسجل التبريد وأبلغ المسؤول','Verify temperature and cooling records and notify the responsible operator','Vérifier la température et les relevés de froid puis prévenir le responsable']},
+ {title:['التعدين المسؤول','Responsible mining','Mines responsables'],metric:['مؤشر الاهتزاز الافتراضي','Simulated vibration index','Indice vibratoire simulé'],low:0,high:40,initial:70,action:['تحقق من القياس واطلب فحص المعدات وفق إجراءات السلامة','Verify the reading and request equipment inspection under safety procedures','Vérifier la mesure et demander une inspection selon les procédures de sécurité']}
+] satisfies {title:Localized;metric:Localized;low:number;high:number;initial:number;action:Localized}[];
+function VirtualLab({item,lang}:{item:typeof labCases[number];lang:Language}){
+ const [value,setValue]=useState(item.initial);
+ const [verified,setVerified]=useState(false);
+ const [decision,setDecision]=useState(false);
+ const abnormal=value<item.low||value>item.high;
+ return <section className={s.exercise}><h3><B value={item.title} lang={lang}/></h3>
+ <p><B value={['١. غيّر القراءة الافتراضية.','1. Change the simulated reading.','1. Modifiez la mesure simulée.']} lang={lang}/></p>
+ <label><B value={item.metric} lang={lang}/> <output dir="ltr">{value}</output><input style={{display:'block',width:'100%'}} type="range" min={0} max={100} value={value} onChange={e=>{setValue(Number(e.target.value));setVerified(false);setDecision(false)}}/></label>
+ <p><B value={['النطاق التعليمي الافتراضي','Illustrative teaching range','Plage pédagogique fictive']} lang={lang}/> <span dir="ltr">{item.low}–{item.high}</span></p>
+ <p role="status"><B value={abnormal?['خارج النطاق','Outside range','Hors plage']:['داخل النطاق','Within range','Dans la plage']} lang={lang}/></p>
+ <p><B value={['٢. افترض فحص القراءة بمصدر مستقل.','2. Simulate checking the reading against an independent source.','2. Simulez la vérification par une source indépendante.']} lang={lang}/></p>
+ <button className={s.smallButton} onClick={()=>{setVerified(true);setDecision(false)}}>{tr(['محاكاة التحقق','Simulate verification','Simuler la vérification'],lang)}</button>
+ <p><B value={['٣. افحص القرار المقترح.','3. Examine the proposed response.','3. Examinez la réponse proposée.']} lang={lang}/></p>
+ <button className={s.smallButton} onClick={()=>setDecision(true)}>{tr(['عرض القرار','Examine response','Examiner la réponse'],lang)}</button>
+ {decision&&<p role="status"><B value={!verified?['انتظر: لم يتم التحقق من القراءة.','HOLD: the reading has not been checked.','ATTENTE : mesure non vérifiée.']:abnormal?item.action:['استمر في المراقبة؛ لا تثبت القراءة وحدها السلامة.','Continue monitoring; one reading alone does not establish safety.','Poursuivre la surveillance ; une mesure seule ne prouve pas la sécurité.']} lang={lang}/></p>}
+ </section>
+}
+function PracticalLabs({lang}:{lang:Language}){return <section id="virtual-labs" className={s.lesson}><h2><B value={['مختبرات افتراضية','Virtual practical laboratories','Laboratoires pratiques virtuels']} lang={lang}/></h2><p><B value={['تمارين تعليمية بدون أجهزة. جميع القراءات والحدود افتراضية وليست تعليمات تشغيل.','Hardware-free exercises. All readings and thresholds are fictional teaching examples, not operating instructions.','Exercices sans matériel. Toutes les mesures et limites sont fictives et ne constituent pas des consignes opérationnelles.']} lang={lang}/></p>{labCases.map((item,i)=><VirtualLab key={i} item={item} lang={lang}/>)}</section>}
+
 export default function Showroom(){
  const [lite,setLite]=useState(false);
  const [lang,setLang]=useState<Language>('ar');
@@ -190,6 +216,7 @@ export default function Showroom(){
        <p className={s.heroSubtitle}><B value={copy.sub} lang={lang}/></p>
        <p className={s.heroIntro}><B value={copy.intro} lang={lang}/></p>
        <div className={s.heroActions}><a className={s.primary} href={'#'+chapterId(active)}>{tr(active||passed.length?copy.resume:copy.start,lang)} <span aria-hidden="true">↓</span></a><a className={s.secondary} href={guide} download>{tr(copy.pdf,lang)} ↓</a></div>
+       <a className={s.secondary} href="#virtual-labs">{tr(["المختبرات الافتراضية","Virtual labs","Laboratoires virtuels"],lang)} ↓</a>
        <p className={s.pdfLang}>{tr(copy.pdfLang,lang)}</p>
      </div>
    </section>
@@ -224,6 +251,7 @@ export default function Showroom(){
      <section className={s.transition}><div><h3><B value={copy.recap} lang={lang}/></h3><p><B value={lesson.recap} lang={lang}/></p></div><div><h3><B value={copy.nextPreview} lang={lang}/></h3><p className={s.previewTitle}><B value={nextLesson?nextLesson.title:copy.complete} lang={lang}/></p><p><B value={nextLesson?nextLesson.intro:copy.finalNext} lang={lang}/></p></div></section>
      <div className={s.chapterEnd}><a href="#learning-pathway">{tr(copy.contents,lang)} ↑</a>{nextLesson?<span>{tr(copy.scroll,lang)} ↓</span>:<a href={guide} download>{tr(copy.pdf,lang)} ↓</a>}</div>
    </article>})}
+   <PracticalLabs lang={lang}/>
    <section className={s.sources}>
      <h2><B value={copy.sources} lang={lang}/></h2><p><B value={copy.status} lang={lang}/></p>
      <div className={s.sourceLinks}><a href="https://lnkd.in/eXxTA4yU" target="_blank" rel="noreferrer">{tr(copy.initiative,lang)} ↗</a><a href="https://www.theinternetofthings.eu/" target="_blank" rel="noreferrer">{tr(copy.council,lang)} ↗</a><a href="https://iotday.org/" target="_blank" rel="noreferrer">{tr(copy.event,lang)} ↗</a></div>
