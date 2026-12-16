@@ -162,7 +162,32 @@ function VirtualLab({item,lang}:{item:typeof labCases[number];lang:Language}){
  {decision&&<p role="status"><B value={!verified?['انتظر: لم يتم التحقق من القراءة.','HOLD: the reading has not been checked.','ATTENTE : mesure non vérifiée.']:abnormal?item.action:['استمر في المراقبة؛ لا تثبت القراءة وحدها السلامة.','Continue monitoring; one reading alone does not establish safety.','Poursuivre la surveillance ; une mesure seule ne prouve pas la sécurité.']} lang={lang}/></p>}
  </section>
 }
-function PracticalLabs({lang}:{lang:Language}){return <section id="virtual-labs" className={s.lesson}><h2><B value={['مختبرات افتراضية','Virtual practical laboratories','Laboratoires pratiques virtuels']} lang={lang}/></h2><p><B value={['تمارين تعليمية بدون أجهزة. جميع القراءات والحدود افتراضية وليست تعليمات تشغيل.','Hardware-free exercises. All readings and thresholds are fictional teaching examples, not operating instructions.','Exercices sans matériel. Toutes les mesures et limites sont fictives et ne constituent pas des consignes opérationnelles.']} lang={lang}/></p>{labCases.map((item,i)=><VirtualLab key={i} item={item} lang={lang}/>)}</section>}
+
+function IoTBuild({lang}:{lang:Language}){
+ const [sensor,setSensor]=useState('temperature');
+ const [threshold,setThreshold]=useState(30);
+ const [reading,setReading]=useState(35);
+ const [connected,setConnected]=useState(false);
+ const [tested,setTested]=useState(false);
+ const [answer,setAnswer]=useState(-1);
+ const change=()=>{setTested(false);setAnswer(-1)};
+ return <section className={s.exercise}><h3><B value={['ابنِ نظام إنترنت الأشياء الأول','Build your first IoT system','Construisez votre premier système IoT']} lang={lang}/></h3>
+ <p><B value={['١. اختر حساساً افتراضياً.','1. Choose a virtual sensor.','1. Choisissez un capteur virtuel.']} lang={lang}/></p>
+ <select value={sensor} onChange={e=>{setSensor(e.target.value);setConnected(false);change()}}><option value="temperature">{tr(['درجة الحرارة','Temperature (°C)','Température (°C)'],lang)}</option><option value="moisture">{tr(['الرطوبة','Moisture (%)','Humidité (%)'],lang)}</option></select>
+ <p><B value={['٢. اربط الحساس بمستقبل افتراضي.','2. Connect the sensor to a virtual receiver.','2. Connectez le capteur à un récepteur virtuel.']} lang={lang}/></p>
+ <button className={s.smallButton} onClick={()=>{setConnected(v=>!v);change()}} aria-pressed={connected}>{tr(connected?['متصل','Connected','Connecté']:['اتصال','Connect','Connecter'],lang)}</button>
+ <p><B value={['٣. حدد عتبة التنبيه وغيّر القراءة.','3. Set an alert threshold and vary the reading.','3. Réglez le seuil d’alerte et modifiez la mesure.']} lang={lang}/></p>
+ <label>{tr(['العتبة','Threshold','Seuil'],lang)} <output>{threshold}</output><input style={{display:'block',width:'100%'}} type="range" min={0} max={100} value={threshold} onChange={e=>{setThreshold(Number(e.target.value));change()}}/></label>
+ <label>{tr(['القراءة','Reading','Mesure'],lang)} <output>{reading}</output><input style={{display:'block',width:'100%'}} type="range" min={0} max={100} value={reading} onChange={e=>{setReading(Number(e.target.value));change()}}/></label>
+ <button className={s.smallButton} onClick={()=>setTested(true)}>{tr(['اختبر النظام','Test system','Tester le système'],lang)}</button>
+ {tested&&<p role="status"><B value={!connected?['لا توجد بيانات: الحساس غير متصل.','No data: sensor disconnected.','Aucune donnée : capteur déconnecté.']:reading>threshold?['تنبيه: القراءة أعلى من العتبة.','Alert: reading exceeds threshold.','Alerte : mesure supérieure au seuil.']:['لا تنبيه: القراءة لا تتجاوز العتبة.','No alert: reading does not exceed threshold.','Pas d’alerte : mesure sous le seuil ou égale.']} lang={lang}/></p>}
+ <p><B value={['٤. هل يسمح التنبيه وحده بتشغيل جهاز حقيقي؟','4. Does an alert alone authorize a real actuator?','4. Une alerte seule autorise-t-elle un actionneur réel ?']} lang={lang}/></p>
+ {([['نعم، دائماً','Yes, always','Oui, toujours'],['لا، يلزم التحقق والصلاحية وضوابط السلامة','No, verification, authority and safeguards are required','Non, vérification, autorité et protections sont nécessaires'],['نعم، إذا كانت القراءة مرتفعة','Yes, if the reading is high','Oui, si la mesure est élevée']] satisfies Localized[]).map((v,i)=><button key={i} className={s.smallButton} aria-pressed={answer===i} onClick={()=>setAnswer(i)}>{tr(v,lang)}</button>)}
+ {answer>=0&&<p role="status"><B value={answer===1?['صحيح: التنبيه ليس إذناً.','Correct: an alert is not authorization.','Exact : une alerte n’est pas une autorisation.']:['حاول مجدداً: افصل القياس عن صلاحية التنفيذ.','Try again: distinguish measurement from execution authority.','Réessayez : distinguez mesure et autorité d’exécution.']} lang={lang}/></p>}
+ </section>
+}
+
+function PracticalLabs({lang}:{lang:Language}){return <section id="virtual-labs" className={s.lesson}><h2><B value={['مختبرات افتراضية','Virtual practical laboratories','Laboratoires pratiques virtuels']} lang={lang}/></h2><p><B value={['تمارين تعليمية بدون أجهزة. جميع القراءات والحدود افتراضية وليست تعليمات تشغيل.','Hardware-free exercises. All readings and thresholds are fictional teaching examples, not operating instructions.','Exercices sans matériel. Toutes les mesures et limites sont fictives et ne constituent pas des consignes opérationnelles.']} lang={lang}/></p>{labCases.map((item,i)=><VirtualLab key={i} item={item} lang={lang}/>)}<IoTBuild lang={lang}/></section>}
 
 export default function Showroom(){
  const [lite,setLite]=useState(false);
