@@ -15,7 +15,10 @@ const copy = {
   pdf: ['تحميل الدليل التنفيذي (PDF)', 'Download the executive guide (PDF)', 'Télécharger le guide exécutif (PDF)'],
   pdfLang: ['الدليل التنفيذي الأصلي باللغة الإنجليزية • 19 صفحة', 'Original English executive guide • 19 pages', 'Guide exécutif original en anglais • 19 pages'],
   learning: ['مسار التعلم', 'Learning pathway', 'Parcours pédagogique'],
-  choose: ['اختر أي درس أو تابع بالترتيب. تُحتسب الدروس التي اجتزت اختباراتها على هذا الجهاز.', 'Choose any lesson or continue in sequence. Passed checks are recorded on this device.', 'Choisissez une leçon ou suivez l’ordre. Les contrôles réussis sont enregistrés sur cet appareil.'],
+  choose: ['مرّر إلى الأسفل لاستكشاف الدروس الثلاثة عشر بالترتيب، أو انتقل مباشرة إلى أي درس. تُحفظ اختباراتك المجتازة على هذا الجهاز.', 'Scroll down through all 13 lessons in order, or jump directly to any chapter. Passed checks are saved on this device.', 'Faites défiler les 13 leçons dans l’ordre ou accédez directement à un chapitre. Les contrôles réussis sont enregistrés sur cet appareil.'],
+  contents: ['العودة إلى مسار التعلم', 'Back to the learning pathway', 'Retour au parcours pédagogique'],
+  recap: ['خلاصة الدرس', 'What we learned in this chapter', 'Bilan de cette leçon'],
+  scroll: ['واصل القراءة', 'Keep scrolling', 'Poursuivez la lecture'],
   prev: ['الدرس السابق', 'Previous lesson', 'Leçon précédente'],
   next: ['الدرس التالي', 'Next lesson', 'Leçon suivante'],
   learned: ['ماذا تعلمنا للتو؟', 'What did we just learn?', 'Que venons-nous d’apprendre ?'],
@@ -43,7 +46,10 @@ const copy = {
   play: ['استئناف', 'Resume', 'Reprendre'],
   stop: ['إيقاف', 'Stop', 'Arrêter'],
   noVoice: ['لا يتوفر صوت لهذه اللغة على جهازك. النص متاح للقراءة. جرّب اختيار صوت آخر في إعدادات الجهاز.', 'No installed voice is available for this language. Read the transcript or try another device voice setting.', 'Aucune voix installée pour cette langue. Lisez la transcription ou essayez les réglages vocaux de l’appareil.'],
-  voiceInfo: ['تستخدم Samantha الصوت الإنجليزي المتوفر على الجهاز، مع صوت بديل مناسب عند غيابها. تُستخدم أصوات عربية وفرنسية إذا كانت مثبتة.', 'Samantha is preferred for English where installed; a matching English voice is the fallback. Arabic and French use installed voices in those languages.', 'Samantha est privilégiée en anglais si installée ; une voix anglaise de remplacement est possible. L’arabe et le français utilisent les voix installées.'],
+  voiceInfo: ['سامانثا للصوت الإنجليزي عند توفره، وصوت عربي مناسب للشرح بالعربية. يتوفر صوت فرنسي عند تثبيته على الجهاز.', 'Samantha is preferred for English; a matching English voice is the fallback. Arabic narration uses an installed Arabic voice, and French uses an installed French voice.', 'Samantha est privilégiée en anglais ; une voix anglaise de remplacement est possible. La narration arabe et française utilise les voix installées dans ces langues.'],
+  speaking: ['قيد التشغيل', 'Playing', 'Lecture en cours'],
+  paused: ['متوقف مؤقتًا', 'Paused', 'En pause'],
+  finished: ['انتهى التشغيل', 'Playback ended', 'Lecture terminée'],
   voiceError: ['تعذر تشغيل الصوت. يمكنك قراءة النص أدناه.', 'Audio could not play. The transcript remains available below.', 'La lecture audio a échoué. La transcription reste disponible ci-dessous.'],
   transcript: ['النص الصوتي', 'Narration transcript', 'Transcription audio'],
   sources: ['مصادر المبادرة والمراجعة', 'Initiative sources and review', 'Sources et examen de l’initiative'],
@@ -64,46 +70,72 @@ function B({ value, lang, className = '' }: { value: Localized; lang: Language; 
   return <span className={className}><span lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>{tr(value,lang)}</span>{lang !== 'en' && <small className={s.translation} lang="en" dir="ltr">{tr(value,'en')}</small>}</span>;
 }
 
-function Narrator({ lessonIndex, lang }: { lessonIndex: number; lang: Language }) {
-  const [voiceLang, setVoiceLang] = useState<Language>(lang);
-  const [state,setState] = useState<'idle'|'speaking'|'paused'>('idle');
-  const [message,setMessage] = useState<Localized | null>(null);
-  const [voiceName,setVoiceName] = useState('');
-  const current = useRef<SpeechSynthesisUtterance|null>(null);
-  const lesson = lessons[lessonIndex];
-  const allText = (l: Language) => [tr(lesson.title,l), tr(copy.learned,l), tr(lessonIndex ? lessons[lessonIndex-1].recap : copy.startRecap,l), tr(copy.about,l),tr(lesson.intro,l),...lesson.points.map(p=>tr(p,l)),tr(copy.challenge,l),tr(lesson.exercise,l),tr(copy.nextPreview,l),tr(lessonIndex < lessons.length-1 ? lessons[lessonIndex+1].intro : copy.finalNext,l)].join('. ');
-  const stop = () => {
-    current.current = null;
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-    setState('idle');
-  };
-  useEffect(()=>{
-    setVoiceLang(lang);setMessage(null);setVoiceName('');setState('idle');
-    return ()=>{current.current=null;if('speechSynthesis' in window)window.speechSynthesis.cancel()};
-  },[lang,lessonIndex]);
-  const start = (l: Language) => {
-    stop();setVoiceLang(l);setMessage(null);setVoiceName('');
-    if(!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined'){setMessage(copy.noVoice);return}
-    const synth = window.speechSynthesis;
-    const voices = synth.getVoices();
-    const v = (l==='en' ? voices.find(v=>v.name.toLowerCase()==='samantha'&&v.lang.toLowerCase().startsWith('en')) : undefined) || voices.find(v=>v.lang.toLowerCase().split('-')[0]===l);
-    if(!v){setMessage(copy.noVoice);return}
-    const u = new SpeechSynthesisUtterance(allText(l));u.voice=v;u.lang=v.lang;u.rate=.85;u.pitch=1;
-    setVoiceName(v.name);
-    u.onend=()=>{if(current.current===u){current.current=null;setState('idle')}};
-    u.onerror=()=>{if(current.current===u){current.current=null;setState('idle');setMessage(copy.voiceError)}};
-    current.current=u;setState('speaking');
-    try{synth.speak(u)}catch{current.current=null;setState('idle');setMessage(copy.voiceError)}
-  };
-  return <section className={s.narrator} aria-label={tr(copy.audio,lang)}>
-    <div className={s.audioHead}><div className={s.audioIcon} aria-hidden="true">◉</div><div><strong>Samantha <span className={s.audioSub}>· {tr(copy.audio,lang)}</span></strong><p>{tr(copy.voiceInfo,lang)}</p></div></div>
-    <div className={s.audioControls}>
-      {(['ar','en','fr'] as Language[]).map(l=><button key={l} className={s.smallButton} onClick={()=>start(l)}>{tr(l==='ar'?copy.arVoice:l==='fr'?copy.frVoice:copy.enVoice,lang)}</button>)}
-      {state!=='idle'&&<><button className={s.smallButton} onClick={()=>{if(state==='speaking'){window.speechSynthesis.pause();setState('paused')}else{window.speechSynthesis.resume();setState('speaking')}}}>{tr(state==='speaking'?copy.pause:copy.play,lang)}</button><button className={s.smallButton} onClick={stop}>{tr(copy.stop,lang)}</button></>}
-    </div>
-    <div className={s.audioStatus} aria-live="polite">{voiceName&&<p dir="ltr" lang="en">{voiceName} · {state}</p>}{message&&<B value={message} lang={lang}/>}</div>
-    <details><summary>{tr(copy.transcript,lang)}</summary><p lang={voiceLang} dir={voiceLang==='ar'?'rtl':'ltr'}>{allText(voiceLang)}</p></details>
-  </section>
+type AudioState = { index: number; lang: Language; status: 'idle'|'speaking'|'paused'; name: string; message: Localized | null };
+const EMPTY_AUDIO: AudioState = {index:-1,lang:'ar',status:'idle',name:'',message:null};
+const chapterId = (i:number) => 'chapter-'+String(i+1).padStart(2,'0');
+function narrationText(index:number,l:Language){
+ const lesson=lessons[index];
+ return [tr(lesson.title,l),tr(copy.learned,l),tr(index?lessons[index-1].recap:copy.startRecap,l),tr(copy.about,l),tr(lesson.intro,l),...lesson.points.map(p=>tr(p,l)),tr(copy.challenge,l),tr(lesson.exercise,l),tr(copy.recap,l),tr(lesson.recap,l),tr(copy.nextPreview,l),tr(index<lessons.length-1?lessons[index+1].intro:copy.finalNext,l)].join('\n\n');
+}
+function useNarration(){
+ const [audio,setAudio]=useState<AudioState>(EMPTY_AUDIO);
+ const current=useRef<SpeechSynthesisUtterance|null>(null);
+ const voices=useRef<SpeechSynthesisVoice[]>([]);
+ useEffect(()=>{
+   if(!('speechSynthesis' in window))return;
+   const synth=window.speechSynthesis;
+   const refresh=()=>{voices.current=synth.getVoices()};
+   refresh();synth.addEventListener('voiceschanged',refresh);
+   return ()=>{current.current=null;synth.cancel();synth.removeEventListener('voiceschanged',refresh)};
+ },[]);
+ const stop=()=>{
+   current.current=null;
+   if('speechSynthesis' in window)window.speechSynthesis.cancel();
+   setAudio(EMPTY_AUDIO);
+ };
+ const start=(index:number,l:Language)=>{
+   stop();
+   const initial:AudioState={index,lang:l,status:'idle',name:'',message:null};
+   if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){setAudio({...initial,message:copy.noVoice});return}
+   const synth=window.speechSynthesis;
+   const available=synth.getVoices();
+   const list=available.length?available:voices.current;
+   const voice=(l==='en'?list.find(v=>v.name.toLowerCase()==='samantha'&&v.lang.toLowerCase().startsWith('en')):undefined)||list.find(v=>v.lang.toLowerCase().split('-')[0]===l);
+   if(!voice){setAudio({...initial,message:copy.noVoice});return}
+   // Separate short utterances preserve longer chapter narration on engines
+   // that truncate lengthy speech requests. Only one chapter can own playback.
+   const chunks=narrationText(index,l).split(/\n+/).flatMap(paragraph=>{
+     const words=paragraph.trim().split(/\s+/);const parts:string[]=[];let part='';
+     for(const word of words){if(part&&part.length+word.length+1>180){parts.push(part);part=''}part+=(part?' ':'')+word}
+     if(part)parts.push(part);return parts;
+   });
+   const playing:AudioState={...initial,name:voice.name,status:'speaking'};
+   const speakPart=(n:number)=>{
+     if(n>=chunks.length){current.current=null;setAudio({...playing,status:'idle'});return}
+     const u=new SpeechSynthesisUtterance(chunks[n]);u.voice=voice;u.lang=voice.lang;u.rate=.85;u.pitch=1;
+     u.onend=()=>{if(current.current===u)speakPart(n+1)};
+     u.onerror=()=>{if(current.current===u){current.current=null;setAudio({...playing,status:'idle',message:copy.voiceError})}};
+     current.current=u;
+     try{synth.speak(u)}catch{current.current=null;setAudio({...playing,status:'idle',message:copy.voiceError})}
+   };
+   setAudio(playing);speakPart(0);
+ };
+ const toggle=()=>{if(!current.current)return;if(audio.status==='speaking'){window.speechSynthesis.pause();setAudio(a=>({...a,status:'paused'}))}else if(audio.status==='paused'){window.speechSynthesis.resume();setAudio(a=>({...a,status:'speaking'}))}};
+ return {audio,start,stop,toggle};
+}
+type NarrationController=ReturnType<typeof useNarration>;
+function Narrator({lessonIndex,lang,controller}:{lessonIndex:number;lang:Language;controller:NarrationController}){
+ const {audio,start,stop,toggle}=controller;
+ const mine=audio.index===lessonIndex;
+ return <section className={s.narrator} aria-label={tr(copy.audio,lang)+' '+String(lessonIndex+1)}>
+   <div className={s.audioHead}><div className={s.audioIcon} aria-hidden="true">◉</div><div><strong><span lang="en" dir="ltr">Samantha</span> <span className={s.audioSub}>· {tr(copy.audio,lang)}</span></strong><p><B value={copy.voiceInfo} lang={lang}/></p></div></div>
+   <div className={s.audioControls}>
+     {(['ar','en','fr'] as Language[]).map(l=><button key={l} className={s.smallButton} onClick={()=>start(lessonIndex,l)} aria-pressed={mine&&audio.lang===l&&audio.status!=='idle'}><span lang={l} dir={l==='ar'?'rtl':'ltr'}>{l==='ar'?'استمع بالعربية':l==='en'?'Listen in English · Samantha':'Écouter en français'}</span></button>)}
+     {mine&&audio.status!=='idle'&&<><button className={s.smallButton} onClick={toggle}>{tr(audio.status==='speaking'?copy.pause:copy.play,lang)}</button><button className={s.smallButton} onClick={stop}>{tr(copy.stop,lang)}</button></>}
+   </div>
+   <div className={s.audioStatus} aria-live="polite">{mine&&audio.name&&<p><span dir="ltr">{audio.name}</span> · {tr(audio.status==='speaking'?copy.speaking:audio.status==='paused'?copy.paused:copy.finished,lang)}</p>}{mine&&audio.message&&<B value={audio.message} lang={lang}/>}</div>
+   <details><summary><B value={copy.transcript} lang={lang}/></summary><div className={s.transcripts}>{(['ar','en',...(lang==='fr'?['fr']:[])] as Language[]).map(l=><div key={l}><h4 lang={l} dir={l==='ar'?'rtl':'ltr'}>{l==='ar'?'العربية':l==='en'?'English':'Français'}</h4><p lang={l} dir={l==='ar'?'rtl':'ltr'}>{narrationText(lessonIndex,l)}</p></div>)}</div></details>
+ </section>
 }
 
 export default function Showroom(){
@@ -111,29 +143,41 @@ export default function Showroom(){
  const [active,setActive]=useState(0);
  const [passed,setPassed]=useState<number[]>([]);
  const [ready,setReady]=useState(false);
- const [selected,setSelected]=useState<number|null>(null);
- const anchor=useRef<HTMLElement|null>(null);
- const heading=useRef<HTMLHeadingElement|null>(null);
+ const [selected,setSelected]=useState<Record<number,number>>({});
+ const controller=useNarration();
  useEffect(()=>{
    try{const raw=localStorage.getItem(KEY);if(raw){const saved=JSON.parse(raw);setLang(cleanLang(saved.lang));setActive(cleanIndex(saved.active));setPassed(Array.isArray(saved.passed)?[...new Set<number>((saved.passed as unknown[]).filter((n:unknown):n is number=>typeof n==='number'&&Number.isInteger(n)&&n>=0&&n<lessons.length))]:[])}}catch{/* optional persistence */}
    setReady(true);
  },[]);
  useEffect(()=>{if(ready)try{localStorage.setItem(KEY,JSON.stringify({lang,active,passed}))}catch{/* optional persistence */}},[ready,lang,active,passed]);
- const navigate=(n:number)=>{
-   if(n<0||n>=lessons.length)return;
-   setSelected(null);setActive(n);
-   requestAnimationFrame(()=>{anchor.current?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});heading.current?.focus({preventScroll:true})});
- };
- const selectAnswer=(i:number)=>{setSelected(i);if(i===lessons[active].answer)setPassed(p=>p.includes(active)?p:[...p,active])};
- const nextLesson=active<lessons.length-1?lessons[active+1]:null;
- const lesson=lessons[active];
+ // Track the chapter being read without hiding or replacing any of the other chapters.
+ useEffect(()=>{
+   if(!ready)return;
+   let frame=0;
+   const update=()=>{
+     frame=0;
+     const offset=Math.min(window.innerHeight*.33,260);
+     let current=-1;
+     for(let i=0;i<lessons.length;i++){
+       const chapter=document.getElementById(chapterId(i));
+       if(chapter&&chapter.getBoundingClientRect().top<=offset)current=i;
+       else break;
+     }
+     if(current>=0)setActive(n=>n===current?n:current);
+   };
+   const onScroll=()=>{if(!frame)frame=requestAnimationFrame(update)};
+   window.addEventListener('scroll',onScroll,{passive:true});
+   window.addEventListener('resize',onScroll);
+   return()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onScroll);if(frame)cancelAnimationFrame(frame)};
+ },[ready]);
+ const selectAnswer=(index:number,i:number)=>{setSelected(p=>({...p,[index]:i}));if(i===lessons[index].answer)setPassed(p=>p.includes(index)?p:[...p,index])};
  const progress=Math.round(passed.length/lessons.length*100);
- const reset=()=>{if(window.confirm(tr(copy.resetConfirm,lang))){setPassed([]);setSelected(null);setActive(0)}};
+ const reset=()=>{if(window.confirm(tr(copy.resetConfirm,lang))){setPassed([]);setSelected({});setActive(0);controller.stop()}};
  return <main className={s.root} lang={lang} dir={lang==='ar'?'rtl':'ltr'}>
    <header className={s.topbar}>
      <a href="/showrooms" className={s.brand} aria-label="TA-14 Showroom Library"><span className={s.brandMark}>TA-14</span><span className={s.brandText}>EXCHANGE</span></a>
      <div className={s.topIdentity}><strong lang="en" dir="ltr">IoTDay 2027 <span>·</span> Mauritania</strong><small>{tr(copy.review,lang)}</small></div>
-     <nav className={s.languages} aria-label={tr(copy.language,lang)}>{(['ar','en','fr'] as Language[]).map(l=><button key={l} aria-pressed={lang===l} lang={l} dir={l==='ar'?'rtl':'ltr'} onClick={()=>setLang(l)}>{l==='ar'?'العربية':l==='en'?'EN':'FR'}</button>)}</nav>
+     <nav className={s.languages} aria-label={tr(copy.language,lang)}>{(['ar','en','fr'] as Language[]).map(l=><button key={l} aria-pressed={lang===l} lang={l} dir={l==='ar'?'rtl':'ltr'} onClick={()=>{controller.stop();setLang(l)}}>{l==='ar'?'العربية':l==='en'?'EN':'FR'}</button>)}</nav>
    </header>
    <div className={s.shell}>
    <section className={s.hero}>
@@ -143,38 +187,41 @@ export default function Showroom(){
        <h1>{tr(copy.headline,lang)}</h1>
        <p className={s.heroSubtitle}><B value={copy.sub} lang={lang}/></p>
        <p className={s.heroIntro}><B value={copy.intro} lang={lang}/></p>
-       <div className={s.heroActions}><button className={s.primary} onClick={()=>navigate(active)}>{tr(active||passed.length?copy.resume:copy.start,lang)} <span aria-hidden="true">{lang==='ar'?'←':'→'}</span></button><a className={s.secondary} href={guide} download>{tr(copy.pdf,lang)} ↓</a></div>
+       <div className={s.heroActions}><a className={s.primary} href={'#'+chapterId(active)}>{tr(active||passed.length?copy.resume:copy.start,lang)} <span aria-hidden="true">↓</span></a><a className={s.secondary} href={guide} download>{tr(copy.pdf,lang)} ↓</a></div>
        <p className={s.pdfLang}>{tr(copy.pdfLang,lang)}</p>
      </div>
    </section>
-   <section className={s.pathway} aria-labelledby="pathway">
+   <section id="learning-pathway" className={s.pathway} aria-labelledby="pathway">
      <div className={s.pathTop}><div><h2 id="pathway"><B value={copy.learning} lang={lang}/></h2><p>{tr(copy.choose,lang)}</p></div><div className={s.progressLabel}><strong dir="ltr">{passed.length} / {lessons.length}</strong><small>{tr(copy.passedLabel,lang)}</small></div></div>
      <div className={s.progressTrack} role="progressbar" aria-label={tr(copy.passedLabel,lang)} aria-valuemin={0} aria-valuemax={lessons.length} aria-valuenow={passed.length}><div style={{width:progress+'%'}}/></div>
-     <div className={s.lessonNav} aria-label={tr(copy.learning,lang)}>
-     {lessons.map((item,i)=><button key={item.image} className={s.lessonButton+(active===i?' '+s.active:'')} aria-current={active===i?'step':undefined} aria-label={String(i+1)+' '+tr(item.title,lang)+(passed.includes(i)?' · '+tr(copy.passed,lang):'')} onClick={()=>navigate(i)}><span className={s.lessonNumber} dir="ltr">{String(i+1).padStart(2,'0')}{passed.includes(i)&&<span aria-hidden="true" className={s.check}>✓</span>}</span><span className={s.lessonName}>{tr(item.title,lang)}</span></button>)}
-     </div>
+     <nav className={s.lessonNav} aria-label={tr(copy.learning,lang)}>
+     {lessons.map((item,i)=><a key={item.image} href={'#'+chapterId(i)} className={s.lessonButton+(active===i?' '+s.active:'')} aria-current={active===i?'step':undefined} aria-label={String(i+1)+' '+tr(item.title,lang)+(passed.includes(i)?' · '+tr(copy.passed,lang):'')}><span className={s.lessonNumber} dir="ltr">{String(i+1).padStart(2,'0')}{passed.includes(i)&&<span aria-hidden="true" className={s.check}>✓</span>}</span><span className={s.lessonName}>{tr(item.title,lang)}</span></a>)}
+     </nav>
      {passed.length===lessons.length&&<p role="status" className={s.successBanner}><B value={copy.allDone} lang={lang}/></p>}
    </section>
-   <article className={s.lesson} ref={anchor} id="lesson" aria-labelledby="lesson-title">
-     <div className={s.chapterHeader}><div className={s.chapterNum} dir="ltr">{String(active+1).padStart(2,'0')} <small>/ 13</small></div><div><p className={s.chapterKicker}>{tr(copy.learning,lang)}</p><h2 id="lesson-title" tabIndex={-1} ref={heading}><B value={lesson.title} lang={lang}/></h2></div></div>
+   {lessons.map((lesson,index)=>{
+    const nextLesson=lessons[index+1];
+    const answer=selected[index];
+    return <article className={s.lesson} key={lesson.image} id={chapterId(index)} aria-labelledby={chapterId(index)+'-title'}>
+     <div className={s.chapterHeader}><div className={s.chapterNum} dir="ltr">{String(index+1).padStart(2,'0')} <small>/ 13</small></div><div><p className={s.chapterKicker}>{tr(copy.learning,lang)}</p><h2 id={chapterId(index)+'-title'}><B value={lesson.title} lang={lang}/></h2></div><span className={s.chapterBrand} aria-label="TA-14">TA-14</span></div>
      <div className={s.bridge}>
-       <div className={s.bridgeCard}><h3><B value={copy.learned} lang={lang}/></h3><p><B value={active?lessons[active-1].recap:copy.startRecap} lang={lang}/></p></div>
+       <div className={s.bridgeCard}><h3><B value={copy.learned} lang={lang}/></h3><p><B value={index?lessons[index-1].recap:copy.startRecap} lang={lang}/></p></div>
        <div className={s.bridgeCard}><h3><B value={copy.about} lang={lang}/></h3><p><B value={lesson.intro} lang={lang}/></p></div>
      </div>
-     <figure className={s.figure} key={lesson.image}><img src={lesson.image} alt={tr(lesson.title,lang)} width={1672} height={941} decoding="async"/><figcaption><B value={copy.art} lang={lang}/></figcaption></figure>
-     <Narrator key={active} lessonIndex={active} lang={lang}/>
+     <figure className={s.figure} key={lesson.image}><img src={lesson.image} alt={tr(lesson.title,lang)} width={1672} height={941} decoding="async" loading={index===0?'eager':'lazy'}/><figcaption><B value={copy.art} lang={lang}/></figcaption></figure>
+     <Narrator lessonIndex={index} lang={lang} controller={controller}/>
      <h3 className={s.blockTitle}><B value={copy.concepts} lang={lang}/></h3>
      <div className={s.principles}>{lesson.points.map((point,i)=><div key={i} className={s.principle}><span className={s.pointNumber} aria-hidden="true" dir="ltr">0{i+1}</span><p><B value={point} lang={lang}/></p></div>)}</div>
      <section className={s.exercise}><h3><B value={copy.challenge} lang={lang}/></h3><p><B value={lesson.exercise} lang={lang}/></p></section>
-     <section className={s.quiz} aria-labelledby="quiz-title"><div className={s.quizHeader}><h3 id="quiz-title"><B value={copy.knowledge} lang={lang}/></h3>{passed.includes(active)&&<span className={s.passed}>✓ {tr(copy.passed,lang)}</span>}</div>
+     <section className={s.quiz} aria-labelledby={chapterId(index)+'-quiz'}><div className={s.quizHeader}><h3 id={chapterId(index)+'-quiz'}><B value={copy.knowledge} lang={lang}/></h3>{passed.includes(index)&&<span className={s.passed}>✓ {tr(copy.passed,lang)}</span>}</div>
        <p className={s.question}><B value={lesson.quiz} lang={lang}/></p>
-       <div className={s.answers}>{lesson.choices.map((choice,i)=><button key={i} aria-pressed={selected===i} className={s.answer+(selected===i?(i===lesson.answer?' '+s.isCorrect:' '+s.isWrong):'')} onClick={()=>selectAnswer(i)}><span className={s.answerLetter} aria-hidden="true" dir="ltr">{String.fromCharCode(65+i)}</span><B value={choice} lang={lang}/></button>)}</div>
-       {selected!==null&&<div role="status" className={selected===lesson.answer?s.feedback:s.tryAgain}><strong>{tr(selected===lesson.answer?copy.correct:copy.retry,lang)}</strong><p><B value={selected===lesson.answer?lesson.feedback:copy.retryMsg} lang={lang}/></p></div>}
+       <div className={s.answers}>{lesson.choices.map((choice,i)=><button key={i} aria-pressed={answer===i} className={s.answer+(answer===i?(i===lesson.answer?' '+s.isCorrect:' '+s.isWrong):'')} onClick={()=>selectAnswer(index,i)}><span className={s.answerLetter} aria-hidden="true" dir="ltr">{String.fromCharCode(65+i)}</span><B value={choice} lang={lang}/></button>)}</div>
+       {answer!==undefined&&<div role="status" className={answer===lesson.answer?s.feedback:s.tryAgain}><strong>{tr(answer===lesson.answer?copy.correct:copy.retry,lang)}</strong><p><B value={answer===lesson.answer?lesson.feedback:copy.retryMsg} lang={lang}/></p></div>}
      </section>
      <aside className={s.scope}><strong>{tr(copy.scope,lang)} · </strong><B value={lesson.note} lang={lang}/></aside>
-     <section className={s.preview}><h3><B value={copy.nextPreview} lang={lang}/></h3><p className={s.previewTitle}>{tr(nextLesson?nextLesson.title:copy.complete,lang)}</p><p><B value={nextLesson?nextLesson.intro:copy.finalNext} lang={lang}/></p></section>
-     <div className={s.lessonActions}><button disabled={active===0} className={s.secondary} onClick={()=>navigate(active-1)}>{lang==='ar'?'→':'←'} {tr(copy.prev,lang)}</button>{nextLesson?<button className={s.primary} onClick={()=>navigate(active+1)}>{tr(copy.next,lang)} {lang==='ar'?'←':'→'}</button>:<a className={s.primary} href={guide} download>{tr(copy.pdf,lang)} ↓</a>}</div>
-   </article>
+     <section className={s.transition}><div><h3><B value={copy.recap} lang={lang}/></h3><p><B value={lesson.recap} lang={lang}/></p></div><div><h3><B value={copy.nextPreview} lang={lang}/></h3><p className={s.previewTitle}><B value={nextLesson?nextLesson.title:copy.complete} lang={lang}/></p><p><B value={nextLesson?nextLesson.intro:copy.finalNext} lang={lang}/></p></div></section>
+     <div className={s.chapterEnd}><a href="#learning-pathway">{tr(copy.contents,lang)} ↑</a>{nextLesson?<span>{tr(copy.scroll,lang)} ↓</span>:<a href={guide} download>{tr(copy.pdf,lang)} ↓</a>}</div>
+   </article>})}
    <section className={s.sources}>
      <h2><B value={copy.sources} lang={lang}/></h2><p><B value={copy.status} lang={lang}/></p>
      <div className={s.sourceLinks}><a href="https://lnkd.in/eXxTA4yU" target="_blank" rel="noreferrer">{tr(copy.initiative,lang)} ↗</a><a href="https://www.theinternetofthings.eu/" target="_blank" rel="noreferrer">{tr(copy.council,lang)} ↗</a><a href="https://iotday.org/" target="_blank" rel="noreferrer">{tr(copy.event,lang)} ↗</a></div>
