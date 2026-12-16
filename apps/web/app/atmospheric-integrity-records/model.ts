@@ -16,6 +16,13 @@ export function calculate(input: AirInput) {
     costPerOccupant: occupants > 0 && hours > 0 ? cost / occupants : null,
     costPerPersonHour: personHours > 0 ? cost / personHours : null };
 }
+/** Illustrative cent allocation: round the period total once and preserve the remainder. */
+export function allocateCost(cost: number, publicShare: number) {
+  if (!Number.isFinite(cost) || cost < 0 || !Number.isFinite(publicShare) || publicShare < 0 || publicShare > 100) return null;
+  const totalCents = Math.round((cost + Number.EPSILON) * 100);
+  const publicCents = Math.round(totalCents * publicShare / 100);
+  return { publicCost: publicCents / 100, nonPublicCost: (totalCents - publicCents) / 100 };
+}
 export const scenarios = [
   { id: 'nominal', label: 'Complete example', disposition: 'ALLOW (simulated)', evidence: 'Current, attributable evidence supports the bounded proposal.', action: 'A separately authorized, destination-checked adjustment may proceed.', outcome: 'Independent observations meet the example criteria; electricity expenditure can be associated with the simulated outcome.' },
   { id: 'calibration', label: 'Calibration expires', disposition: 'HOLD', evidence: 'CO₂ instrument calibration is no longer current; applicability of the reading is unresolved.', action: 'Hold new evidence-dependent commands and request qualified review. Do not disable existing safety controls.', outcome: 'Record the gap, obtain replacement evidence, re-establish admissibility and examine the unresolved protection obligation.' },

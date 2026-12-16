@@ -3,3 +3,23 @@
 @media(max-width:900px){.air-domain-grid,.air-grid,.air-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.air-lab{grid-template-columns:1fr}}
 @media(max-width:560px){.air-shell{width:calc(100% - 22px);padding-top:12px}.air-nav{gap:8px;font-size:11px}.air-hero figcaption{padding:10px;font-size:12px}.air-domain-grid,.air-grid,.air-flow,.air-comparison{grid-template-columns:1fr}.air-actions a{width:100%}.air-controls label span{flex-wrap:wrap}.air-domain-grid article,.air-grid article,.air-comparison article,.air-flow article{padding:16px}}
 @media print{.air-page{background:#fff;color:#111}.air-shell{width:100%;padding:0}.air-page h1,.air-page h2,.air-page h3,.air-page h4,.air-page p,.air-page td,.air-page th,.air-page figcaption,.air-page figcaption strong{color:#111}.air-nav,.air-actions,.air-controls,.air-scenarios,.air-page button{display:none}.air-hero,.air-page article,.air-page table,.air-page details,.air-scenario-panel,.air-results,.air-footer{background:#fff;color:#111;box-shadow:none}.air-hero,.air-page article,.air-page tr{break-inside:avoid}.air-section{padding:24px 0}.air-table-wrap{overflow:visible}.air-page table{min-width:0}.air-result-feature,.air-result-feature strong,.air-result-feature small,.air-metrics div,.air-metrics span,.air-metrics b{background:#fff;color:#111}}
+
+/* Image-led teaching exhibits, with uncropped full-resolution artwork on demand. */
+.air-domain-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.air-domain-grid article{padding:clamp(14px,2vw,22px)}
+.air-exhibit-art{display:block;overflow:hidden;margin:0 0 16px;border:1px solid #416b7a;border-radius:9px;background:#071723;text-decoration:none}
+.air-exhibit-art img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#061420}
+.air-exhibit-art span{display:block;padding:9px 12px;color:#b8effa;font-weight:700;font-size:13px;border-top:1px solid #294c5a}
+.air-exhibit-art:hover{border-color:#a6f2d0}
+.air-funding-art{max-width:1000px;margin:22px 0}
+.air-funding-art img{aspect-ratio:auto}
+.air-funding-models{margin-bottom:20px}
+.air-funding-calculator{max-width:1000px;padding:22px;border:1px solid #386779;border-radius:12px;background:#0b2230;margin:22px 0}
+.air-funding-calculator label{display:block}
+.air-funding-calculator label span{display:flex;justify-content:space-between;gap:12px;color:#d3edf6}
+.air-funding-calculator input{width:100%;accent-color:#a1f2ab;margin:12px 0;min-height:24px}
+.air-funding-bar{display:flex;border-radius:8px;height:17px;overflow:hidden;background:#2c5268;margin:12px 0}
+.air-funding-bar div:first-child{background:#7be1a4}.air-funding-bar div:last-child{background:#49728a}
+.air-funding-calculator p:last-child{font-size:13px;margin:16px 0 0}
+.air-protection{padding:18px;border-left:4px solid #a1f2ab;background:#102e32;border-radius:6px}
+@media(max-width:700px){.air-domain-grid{grid-template-columns:1fr}}
