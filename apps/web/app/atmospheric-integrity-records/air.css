@@ -101,3 +101,18 @@
 .air-hero-lesson{margin-bottom:clamp(35px,5vw,65px)}
 @media(max-width:560px){.air-shell{width:100%;padding-inline:var(--air-gutter)}}
 @media print{.air-hero,.air-domain-grid .air-exhibit-art,.air-funding-figure{margin-inline:0}.air-domain-chapter{break-before:page}}
+
+/* The reviewed AIR journey uses only the original record and five matching funding artworks. */
+.air-journey-intro{max-width:none;padding:clamp(18px,3vw,36px) 0 24px}
+.air-journey-intro h1{font-size:clamp(30px,4.5vw,64px);margin-bottom:10px}
+.air-journey-intro .air-lead{max-width:none;font-size:clamp(16px,1.9vw,22px);margin-bottom:14px}
+.air-journey-intro .air-actions{margin-top:14px}
+.air-hero-lesson{scroll-margin-top:20px;margin-bottom:0}
+.air-hero-lesson .air-narration-player,.air-funding-chapter .air-narration-player{margin:clamp(12px,2vw,22px) 0}
+.air-funding-chapter .air-exhibit-lesson{padding:0}
+.air-funding-chapter .air-exhibit-lesson>h2,.air-funding-chapter .air-exhibit-lesson>.air-lead,.air-learning-transition p:last-of-type,.air-hero-lesson .air-narration-player .air-details,.air-funding-chapter .air-narration-player .air-details{max-width:none}
+.air-funding-chapter .air-exhibit-lesson>h2{font-size:clamp(26px,3vw,44px)}
+.air-page #funding{border-top:0;padding-top:clamp(32px,5vw,64px)}
+.air-reference-list{display:grid;grid-template-columns:1fr;gap:10px}
+.air-reference-list .air-details{max-width:none;margin:0}.air-reference-list p{max-width:none}
+@media(max-width:560px){.air-journey-intro .air-actions a{width:auto;flex:1 1 140px}.air-journey-intro .air-actions a.air-primary{flex-basis:100%}}

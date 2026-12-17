@@ -17,6 +17,7 @@ export default function AirLab() {
   const current=scenarios.find(s=>s.id===scenario) || scenarios[0];
   const result=calculate(input);
   return <>
+    <FundingLab/>
     <section className="air-section" id="economics">
       <p className="air-kicker">Energy-to-environment coupling</p>
       <h2>What does it cost the building to provide environmental service?</h2>
@@ -27,7 +28,6 @@ export default function AirLab() {
       </div>
       <details className="air-details"><summary>Calculation method and limitations</summary><p>kWh = average kW × hours; electricity cost = kWh × tariff; person-hours = average occupancy × hours; electricity cost per person-hour = electricity cost ÷ person-hours. Cooling kW thermal = BTU/h ÷ 3,412.14; COP = thermal kW ÷ electrical kW; EER = BTU/h ÷ electrical watts. Ratios are undefined if their denominator is zero. Actual allocation must use synchronized meters and documented building/equipment scope. Electricity expenditure excludes demand charges, maintenance, capital, filtration and other costs unless separately accounted for. A building-wide average is not individual exposure or an individual health outcome.</p></details>
     </section>
-    <FundingLab/>
     <section className="air-section" id="laboratory">
       <p className="air-kicker">Interactive evidence laboratory</p><h2>What changes when the evidence changes?</h2><p>Select an exception. Observe how the proposed action, evidence and consequence record differ. This is an educational decision illustration, not a live AEA runtime or a prescribed operational response.</p>
       <div className="air-scenarios" role="group" aria-label="Evidence scenario">{scenarios.map(s=><button type="button" key={s.id} aria-pressed={scenario===s.id} onClick={()=>setScenario(s.id)}>{s.label}</button>)}</div>

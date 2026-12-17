@@ -32,11 +32,18 @@ describe('AIR educational calculator and entrance', () => {
     expect(eig).toContain('href="/atmospheric-integrity-records">Explore Atmospheric Integrity Records');
     const air=readFileSync('apps/web/app/atmospheric-integrity-records/page.tsx','utf8');
     expect(air).toContain('robots: { index: false, follow: false }');
-    const exhibitList=air.match(/const exhibitArtwork = \[([\s\S]*?)\] as const;/)?.[1] || '';
-    const paths=[...exhibitList.matchAll(/'([^']+\.png)'/g)].map(m=>m[1]);
-    expect(paths).toHaveLength(12);
-    expect(new Set(paths).size).toBe(12);
-    for(const name of paths) expect(readFileSync('apps/web/public/'+name).length).toBeGreaterThan(0);
-    expect(readFileSync('apps/web/public/Schools and Environmental Performance.png').length).toBeGreaterThan(0);
+    expect(air).not.toContain('const exhibitArtwork');
+    expect(air).not.toContain('air-domain-chapter');
+    expect(air.match(/<img\s/g)).toHaveLength(1);
+    const hero='apps/web/public/air-showroom/illustrative-air-record.webp';
+    expect(readFileSync(hero).subarray(0,4).toString()).toBe('RIFF');
+    const ordered=['id="air-record-exhibit"','<AirNarration title="Atmospheric Integrity Record walkthrough"','href="#funding-public-investment"','<FundingExhibits/>','<AirLab/>','id="record"','id="domains"'];
+    for(let i=1;i<ordered.length;i++){
+      expect(air.indexOf(ordered[i-1])).toBeGreaterThanOrEqual(0);
+      expect(air.indexOf(ordered[i])).toBeGreaterThan(air.indexOf(ordered[i-1]));
+    }
+    expect(air).toContain('1.20 kW/ton');
+    expect(air).toContain('99.98% continuity is not gap-free');
+
   });
 });

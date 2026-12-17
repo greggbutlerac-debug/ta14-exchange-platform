@@ -53,6 +53,15 @@ describe('AIR illustrative public investment reconciliation',()=>{
 });
 
 describe('AIR public investment teaching exhibits',()=>{
+  it('renders each artwork before its own narration and the learning transitions',()=>{
+    const component=readFileSync('apps/web/app/atmospheric-integrity-records/FundingExhibits.tsx','utf8');
+    expect(component.match(/<img\s/g)).toHaveLength(1);
+    expect(component.indexOf('<img ')).toBeLessThan(component.indexOf('<AirNarration '));
+    expect(component.indexOf('<AirNarration ')).toBeLessThan(component.indexOf('What we just learned'));
+    expect(component.indexOf('What we just learned')).toBeLessThan(component.indexOf('What we are about to learn'));
+    const lab=readFileSync('apps/web/app/atmospheric-integrity-records/AirLab.tsx','utf8');
+    expect(lab.indexOf('<FundingLab/>')).toBeLessThan(lab.indexOf('id="economics"'));
+  });
   it('preserves exactly the approved five owner-uploaded images in teaching order',()=>{
     expect(fundingExhibits.map(e=>e.file)).toEqual([
       'Public investment powers accountable infrastructure (1).png',
