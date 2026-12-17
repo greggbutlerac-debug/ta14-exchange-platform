@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { baseline, calculate, allocateCost, scenarios } from '../../apps/web/app/atmospheric-integrity-records/model';
+import { baseline, calculate, allocateCost, formatElectricityCentsPerPersonHour, scenarios } from '../../apps/web/app/atmospheric-integrity-records/model';
 import { readFileSync } from 'node:fs';
 describe('AIR educational calculator and entrance', () => {
   it('reconciles the example and energy-to-occupancy coupling', () => {
@@ -8,6 +8,7 @@ describe('AIR educational calculator and entrance', () => {
     expect(r.cost).toBeCloseTo(14.112);
     expect(r.personHours).toBe(384);
     expect(r.costPerPersonHour).toBeCloseTo(.03675);
+    expect(formatElectricityCentsPerPersonHour(r.costPerPersonHour)).toBe('3.68¢');
     expect(r.cop).toBeCloseTo(2.93);
     expect(r.eer).toBe(10);
     expect(r.kwPerTon).toBeCloseTo(1.2);
@@ -16,6 +17,7 @@ describe('AIR educational calculator and entrance', () => {
     const r=calculate({...baseline,kw:0,occupants:0,hours:0})!;
     expect(r.cop).toBeNull(); expect(r.costPerOccupant).toBeNull();
     expect(r.costPerPersonHour).toBeNull();
+    expect(formatElectricityCentsPerPersonHour(r.costPerPersonHour)).toBe('Not established');
     expect(calculate({...baseline,tariff:-1})).toBeNull();
   });
   it('allocates rounded cents without creating or losing a cent', () => {

@@ -16,6 +16,11 @@ export function calculate(input: AirInput) {
     costPerOccupant: occupants > 0 && hours > 0 ? cost / occupants : null,
     costPerPersonHour: personHours > 0 ? cost / personHours : null };
 }
+/** Display cents using decimal half-expand rounding, consistent with the teaching reference. */
+export function formatElectricityCentsPerPersonHour(value: number | null) {
+  return value === null || !Number.isFinite(value) ? 'Not established' :
+    new Intl.NumberFormat('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(value * 100) + '¢';
+}
 /** Illustrative cent allocation: round the period total once and preserve the remainder. */
 export function allocateCost(cost: number, publicShare: number) {
   if (!Number.isFinite(cost) || cost < 0 || !Number.isFinite(publicShare) || publicShare < 0 || publicShare > 100) return null;
