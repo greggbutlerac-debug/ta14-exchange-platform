@@ -13,8 +13,8 @@ const illustration = (name: string) => "/" + encodeURIComponent(name);
 const exhibits: {name:string;image?:string;lesson:string}[] = [
   { name: "The Partnership Opportunity", image: "TA-14 AuthorityGate Partnership Platform.png", lesson: "Your intelligence and customers remain yours. Independently govern consequential execution." },
   { name: "Two Complementary Architectures", image: "Complementary Architectures, Governed Execution.png", lesson: "Intelligence proposes actions; an independent execution authority evaluates whether they may proceed." },
-  { name: "The Protected Execution Boundary", lesson: "A model recommendation is not itself authorization. The receiving destination must independently enforce decisions." },
-  { name: "Why Independence Matters", lesson: "Intelligent systems should not grant themselves authority over consequential actions." },
+  { name: "The Protected Execution Boundary", image: "The Protected Execution Boundary.png", lesson: "A model recommendation is not itself authorization. The receiving destination must independently enforce decisions." },
+  { name: "Why Independence Matters", image: "Why Independent Governance Matters.png", lesson: "Intelligent systems should not grant themselves authority over consequential actions." },
   { name: "Governance at Machine Speed", image: "Governance at Machine Speed (2).png", lesson: "Governance can be automated, but latency and throughput must be established by measured tests rather than assumptions." },
   { name: "What Your Customers Gain", image: "TA-14 AuthorityGate_ Verified Outcomes.png", lesson: "Customers can receive more accountable execution records; verified environmental gains require independent measurement." },
   { name: "Air Monitoring to Governed Intervention", image: "Air Monitoring to Verified Action.png", lesson: "Environmental intelligence can propose a change, while AuthorityGate independently evaluates the action at the execution boundary." },
@@ -54,16 +54,16 @@ export default function AuthorityGatePartnerProgram() {
 `}</style>
  <header><div className="wrap">
  <nav><Link href="/start"><strong>TA-14 EXCHANGE</strong></Link><Link href="/professional-services">Professional services</Link></nav>
- <div className="eyebrow">AuthorityGate · Partner Program · Review draft v0.1</div>
+ <div className="eyebrow">AuthorityGate · Partner Program · Review draft v0.2</div>
  <h1>Your intelligence. Independent execution governance. A new offering for your customers.</h1>
  <p className="lead">For monitoring companies, AI developers, digital twin providers and automation manufacturers: keep your intelligence while adding an independent decision boundary for consequential actions.</p>
- <div className="cta"><a className="button" href="#contact">Explore a partnership</a><a className="button alt" href="#illustrations">Explore the architecture</a><a className="button alt" href="#pricing">Review proposed pricing</a></div>
+ <div className="cta"><a className="button" href="#contact">Explore a partnership</a><a className="button alt" href="#illustrations">Explore the architecture</a><a className="button alt" href="#pricing">Review proposed pricing</a><a className="button alt" href={illustration("TA14_AuthorityGate_Illustrated_Partner_Prospectus_v0.2_REVIEW.pdf")} download>Download illustrated prospectus (PDF)</a></div>
  <img src={illustration("TA-14 AuthorityGate Partnership Platform.png")} alt="TA-14 AuthorityGate partner program conceptual illustration" />
  <p className="small">Illustrative design. The artwork does not establish production qualification or independently measured outcomes.</p>
  </div></header>
  <section><div className="wrap"><div className="eyebrow">The complementary model</div><h2>Intelligence proposes. Independent authority governs execution.</h2>
  <div className="grid"><div className="card"><h3>Your platform</h3><p>Observes, detects, measures, models, recommends and optimizes.</p></div><div className="card"><h3>TA-14 AuthorityGate</h3><p>Evaluates admissible evidence, applicable authority and established standing at the destination execution boundary.</p></div><div className="card"><h3>Your customer</h3><p>Can gain governed execution records and accountability within a properly qualified integration.</p></div></div></div></section>
- <section id="illustrations"><div className="wrap"><div className="eyebrow">Fifteen exhibits</div><h2>A complete guided commercial and technical explanation</h2><p>These illustrations are conceptual. Detailed claims and product capability must be confirmed from live software and integration evidence. Two named image files are still awaiting reconciliation.</p>
+ <section id="illustrations"><div className="wrap"><div className="eyebrow">Fifteen exhibits</div><h2>A complete guided commercial and technical explanation</h2><p>These illustrations are conceptual. Detailed claims and product capability must be confirmed from live software and integration evidence.</p>
  {exhibits.map((e,i)=><article className="exhibit" key={e.name}><div>{e.image?<img loading="lazy" src={illustration(e.image)} alt={`Conceptual illustration: ${e.name}`}/>:<div className="missing">Approved artwork pending verification for {e.name}</div>}</div><div><div className="num">EXHIBIT {String(i+1).padStart(2,"0")}</div><h3>{e.name}</h3><p>{e.lesson}</p></div></article>)}
  </div></section>
  <section><div className="wrap"><PartnerRevenueCalculator /></div></section>
@@ -73,8 +73,8 @@ export default function AuthorityGatePartnerProgram() {
  <div className="grid"><div className="card"><h3>Define</h3><p>Agree on one proposed execution use case, the evidence source, applicable authority and intended enforcement point.</p></div><div className="card"><h3>Evaluate</h3><p>Run controlled demonstrations, including denied, held, revoked or interrupted actions.</p></div><div className="card"><h3>Decide</h3><p>Review evidence, outstanding obligations, integrations and costs before a separate production qualification process.</p></div></div></div></section>
  <section id="contact"><div className="wrap"><div className="eyebrow">Next step</div><h2>Show us one action your system proposes.</h2><p>We can evaluate the integration architecture and prepare a written scope. Production capabilities, safety assurances and outcomes are not implied by the demonstration environment.</p>
  <div className="cta"><Link className="button" href="/professional-services#inquiry">Request a written scope</Link><a className="button alt" href="mailto:ta14admissibleexecution@gmail.com?subject=AuthorityGate%20Partner%20Program">Contact TA-14 by email</a></div>
- <p className="small">The contact form's email delivery remains subject to verification. The final illustrated downloadable PDF will be linked here only after its publication and validation.</p>
+ <div className="cta"><a className="button alt" href={illustration("TA14_AuthorityGate_Illustrated_Partner_Prospectus_v0.2_REVIEW.pdf")} download>Download review prospectus (PDF)</a></div><p className="small">The contact form's email delivery remains subject to verification. The illustrated prospectus is a review edition, not an approved commercial offer.</p>
  </div></section>
- <footer><div className="wrap">TA-14 Authority Governance Institution · AuthorityGate Partner Program · Draft v0.1<p>Preview-only. Not an approved commercial offer, certification, legal opinion, or claim of production readiness.</p></div></footer>
+ <footer><div className="wrap">TA-14 Authority Governance Institution · AuthorityGate Partner Program · Draft v0.2<p>Preview-only. Not an approved commercial offer, certification, legal opinion, or claim of production readiness.</p></div></footer>
  </main>;
 }
