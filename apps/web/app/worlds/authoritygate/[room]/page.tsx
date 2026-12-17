@@ -19,7 +19,7 @@ const citadelRooms = [
 
 const citadelBase='/worlds/authoritygate/citadel';
 const exhibitPath=(id:string)=>'/worlds/authoritygate/citadel-'+id;
-function CitadelShell({children}:{children:React.ReactNode}) {
+function CitadelShell({children,hideHeader=false}:{children:React.ReactNode,hideHeader?:boolean}) {
  return <main className="ag-citadel">
  <style>{`
  .ag-citadel{min-height:100svh;background:#06121c;color:#f6e7c9;font-family:Arial,Helvetica,sans-serif}
@@ -45,20 +45,39 @@ function CitadelShell({children}:{children:React.ReactNode}) {
  .ag-citadel__lobbyFoot{margin:14px 0 0;text-align:center;font-size:12px;color:#d5e0e4;text-shadow:0 2px 5px #000}
  @media(max-width:850px){.ag-citadel__lobby{min-height:calc(100svh - 58px)}.ag-citadel__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ag-citadel__card{aspect-ratio:1.75;min-height:100px}.ag-citadel__lobbyContent{padding:14px}.ag-citadel__lead{margin-bottom:12px}}
  @media(max-width:450px){.ag-citadel__lobby{min-height:100svh}.ag-citadel__backdrop{object-position:center top}.ag-citadel__lead p{font-size:13px}.ag-citadel__card{aspect-ratio:1.55;min-height:105px}.ag-citadel__cardText h2{font-size:16px}.ag-citadel__cardText{padding:9px}.ag-citadel__eyebrow{font-size:10px}}
- .ag-citadel__detail{max-width:1050px;margin:0 auto;padding:clamp(24px,5vw,70px) clamp(18px,3vw,36px)}
- .ag-citadel__detail h1{font-size:clamp(32px,4vw,56px);margin:12px 0}
- .ag-citadel__detail p{font-size:clamp(16px,1.5vw,20px);line-height:1.75}
- .ag-citadel__roomImage{display:block;width:100%;height:auto;max-height:75svh;object-fit:contain;background:#081a27}
- .ag-citadel__lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:34px 0}
- .ag-citadel__lesson{padding:20px;background:#0c2432;border-top:2px solid #d7b16b;border-radius:6px}
- .ag-citadel__lesson h2{font-size:20px;margin:0 0 9px}
- .ag-citadel__lesson p{font-size:16px;margin:0}
+ .ag-citadel__roomImage{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;background:#081a27}
+ .ag-citadel__roomNav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:15px clamp(18px,4vw,66px);border-bottom:1px solid #4f6370;background:#081c2b}
+ .ag-citadel__roomNav a{text-decoration:none;font-size:14px;color:#f6e7c9}
+ .ag-citadel__detail{max-width:1200px;margin:0 auto;padding:clamp(34px,5vw,74px) clamp(20px,4vw,50px)}
+ .ag-citadel__intro{max-width:980px;margin:0 auto;text-align:center}
+ .ag-citadel__intro h1{font-size:clamp(35px,5vw,72px);line-height:1.05;color:#ffe2a4;margin:15px 0}
+ .ag-citadel__intro p{font-size:clamp(17px,1.5vw,22px);line-height:1.65}
+ .ag-citadel__sectionTitle{font-size:clamp(25px,3vw,40px);margin:0 0 22px;color:#ffe3af}
+ .ag-citadel__lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:25px 0 45px}
+ .ag-citadel__lesson{padding:clamp(20px,2.4vw,32px);background:linear-gradient(145deg,#0e293b,#081823);border:1px solid #34516a;border-top:3px solid #d7b16b;border-radius:10px}
+ .ag-citadel__lesson h3{font-size:clamp(18px,1.6vw,23px);margin:10px 0;color:#ffe3af}
+ .ag-citadel__lesson p{font-size:16px;line-height:1.7;margin:0}
+ .ag-citadel__sequence{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0 42px}
+ .ag-citadel__step{padding:18px;background:#0b2634;border:1px solid #4b6b7b;border-radius:8px;min-height:145px}
+ .ag-citadel__step span{display:block;font-size:12px;letter-spacing:.12em;color:#ddb973;margin-bottom:12px;font-weight:700}
+ .ag-citadel__step strong{font-size:18px;line-height:1.35;display:block}
+ .ag-citadel__example{margin:12px 0 45px;padding:clamp(24px,3vw,40px);border:1px solid #ad8953;border-radius:14px;background:linear-gradient(115deg,#102f40,#091b29)}
+ .ag-citadel__example h2{font-size:clamp(23px,2.5vw,34px);margin:0 0 12px;color:#ffdaa0}
+ .ag-citadel__example p{font-size:17px;line-height:1.75}
+ .ag-citadel__example dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0 0}
+ .ag-citadel__example dl div{padding:18px;border-left:3px solid #d1a765;background:#061a27}
+ .ag-citadel__example dt{color:#e8c383;font-weight:700;margin-bottom:9px}
+ .ag-citadel__example dd{margin:0;line-height:1.65}
+ .ag-citadel__next{display:flex;align-items:center;flex-wrap:wrap;gap:16px;justify-content:space-between;padding:23px 0 0;border-top:1px solid #536270}
+ .ag-citadel__fineprint{font-size:13px;line-height:1.6;color:#c4cfd1;margin:35px 0 20px}
+ @media(max-width:800px){.ag-citadel__lessons{grid-template-columns:1fr}.ag-citadel__sequence{grid-template-columns:repeat(2,minmax(0,1fr))}.ag-citadel__example dl{grid-template-columns:1fr}}
+ @media(max-width:480px){.ag-citadel__sequence{grid-template-columns:1fr}.ag-citadel__roomImage{aspect-ratio:4/3}.ag-citadel__roomNav{padding:12px}}
  .ag-citadel__button{display:inline-block;border:1px solid #ebc077;border-radius:8px;background:#153344;padding:14px 20px;text-decoration:none;font-weight:700}
  .ag-citadel__button:hover,.ag-citadel__button:focus-visible{background:#2b5266;outline:2px solid #ffeca5;outline-offset:3px}
  .ag-citadel__bottom{padding:24px clamp(18px,4vw,60px);border-top:1px solid #536270}
  @media(max-width:720px){.ag-citadel__lessons{grid-template-columns:1fr}.ag-citadel__top{font-size:13px}}
  `}</style>
- <header className="ag-citadel__top"><Link href="/worlds/authoritygate">← AuthorityGate</Link><strong>AUTHORITYGATE™ · THE CITADEL</strong><Link href="/worlds/authoritygate/evidence">Evidence &amp; qualification</Link></header>
+ {!hideHeader&&<header className="ag-citadel__top"><Link href="/worlds/authoritygate">← AuthorityGate</Link><strong>AUTHORITYGATE™ · THE CITADEL</strong><Link href="/worlds/authoritygate/evidence">Evidence &amp; qualification</Link></header>}
  {children}
  <footer className="ag-citadel__bottom"><Link href="/worlds/authoritygate">← Return to AuthorityGate entrance</Link></footer>
  </main>;
@@ -80,11 +99,60 @@ function CitadelWorld() {
  </section>
  </CitadelShell>;
 }
+const citadelScenarios:Record<string,{question:string,context:string,proposed:string,governed:string,consequence:string,steps:string[]}> = {
+ 'execution-boundary':{
+ question:'Who may open a protected building air-handling system to an external control command?',
+ context:'An optimization engine predicts energy savings and proposes changing the operating schedule of an occupied campus building.',
+ proposed:'A machine-generated command requests an immediate change in a protected HVAC controller.',
+ governed:'The destination verifies whether the specific action has applicable authority, admissible evidence and established standing at execution time. If a required element is absent, execution is held or denied.',
+ consequence:'A recommended action is not proof of authorization. If execution happens, its measured environmental and operational outcome still requires separate evidence.',
+ steps:['An intelligent system proposes','A governing authority is identified','The destination evaluates permission','Execution or halt is recorded']
+ },
+ 'evidence-authority-standing':{
+ question:'What must be established before an otherwise feasible command becomes admissible?',
+ context:'A campus manager asks an autonomous control system to change a ventilation schedule while several spaces are occupied.',
+ proposed:'The request includes sensor readings, an asserted operator role and a requested time window.',
+ governed:'Examine whether the sensor records are admissible, the claimed authority applies to this action and the requester has standing that remains valid at execution.',
+ consequence:'A timestamp or role name alone does not settle any of these three requirements. Missing or conflicting requirements require a governed disposition.',
+ steps:['Examine evidence integrity','Determine applicable authority','Establish current standing','Record a bounded disposition']
+ },
+ 'protected-execution':{
+ question:'Can a stale or revoked authorization reach the equipment anyway?',
+ context:'A previously permitted control command is replayed after authority has been revoked or its authorized time window has expired.',
+ proposed:'An upstream application attempts to submit the earlier command again.',
+ governed:'The protected destination checks the bound action, scope, temporal validity and current revocation state. A replay or invalid authority should be blocked by the enforcement boundary.',
+ consequence:'The examination must distinguish a rejected request from a command that actually reached equipment. Independent device-side evidence may be required to establish the latter.',
+ steps:['Bind request and authorization','Check current constraints','ALLOW or block at destination','Preserve execution evidence']
+ },
+ 'consequence-governance':{
+ question:'What if an authorized command executes but the intended result never occurs?',
+ context:'A permitted cooling-system adjustment is issued to protect occupied rooms during an external heat event.',
+ proposed:'The controller accepts the approved request and reports command acknowledgement.',
+ governed:'Authorization, command acknowledgement, actual equipment behavior and independently verified environmental outcome are recorded as separate events.',
+ consequence:'If the environment does not improve or monitoring is interrupted, the unresolved condition remains visible. A successful command response is not a verified protective result.',
+ steps:['Authorize the bounded action','Observe execution and interruptions','Measure actual outcome independently','Reconcile unresolved obligations']
+ }
+};
 function CitadelExhibit({room}:{room:(typeof citadelRooms)[number]}) {
- return <CitadelShell>
- <div className="ag-citadel__detail"><Link href={citadelBase}>← The Citadel — all four showrooms</Link><p className="ag-citadel__eyebrow" style={{marginTop:30}}>Citadel / Room {room.number}</p><h1>{room.name}</h1><p style={{fontWeight:700,color:'#e7bf73'}}>{room.headline}</p></div>
+ const example=citadelScenarios[room.id];
+ const index=citadelRooms.findIndex(r=>r.id===room.id);
+ const next=citadelRooms[(index+1)%citadelRooms.length];
+ return <CitadelShell hideHeader>
  <img className="ag-citadel__roomImage" src={room.image} alt={room.alt} fetchPriority="high"/>
- <article className="ag-citadel__detail"><p>{room.body}</p><section aria-label="Three teaching points" className="ag-citadel__lessons">{room.lessons.map(([title,body])=><div className="ag-citadel__lesson" key={title}><h2>{title}</h2><p>{body}</p></div>)}</section><p style={{fontSize:14,color:'#bfcdd1'}}>Educational illustration, not independent test evidence. Refer to public qualification status for limitations and verification boundaries.</p><Link className="ag-citadel__button" href={room.href}>{room.action} →</Link><p style={{marginTop:35}}><Link href={citadelBase}>← Explore other Citadel showrooms</Link> · <Link href="/worlds/authoritygate/evidence">Qualification status</Link></p></article>
+ <nav className="ag-citadel__roomNav" aria-label="Citadel showroom navigation">
+ <Link href={citadelBase}>← All four Citadel rooms</Link>
+ <strong className="ag-citadel__eyebrow">AuthorityGate™ / Citadel / Room {room.number}</strong>
+ <Link href="/worlds/authoritygate/evidence">Evidence &amp; limitations →</Link>
+ </nav>
+ <section className="ag-citadel__detail">
+ <header className="ag-citadel__intro"><p className="ag-citadel__eyebrow">Room {room.number} · Educational examination</p><h1>{room.name}</h1><p style={{color:'#e5be79',fontWeight:700}}>{room.headline}</p><p>{room.body}</p></header>
+ <section style={{marginTop:60}} aria-label="Governing questions"><h2 className="ag-citadel__sectionTitle">Three principles to examine</h2><div className="ag-citadel__lessons">{room.lessons.map(([title,body],i)=><article className="ag-citadel__lesson" key={title}><span className="ag-citadel__eyebrow">Principle 0{i+1}</span><h3>{title}</h3><p>{body}</p></article>)}</div></section>
+ <section aria-label="How the governed process operates"><h2 className="ag-citadel__sectionTitle">Follow the governing sequence</h2><div className="ag-citadel__sequence">{example.steps.map((step,i)=><div className="ag-citadel__step" key={step}><span>STEP 0{i+1}</span><strong>{step}</strong></div>)}</div></section>
+ <section className="ag-citadel__example" aria-labelledby="example-title"><span className="ag-citadel__eyebrow">Illustrative examination / Not a live system test</span><h2 id="example-title">{example.question}</h2><p>{example.context}</p><dl><div><dt>Proposed action</dt><dd>{example.proposed}</dd></div><div><dt>Governed determination</dt><dd>{example.governed}</dd></div><div style={{gridColumn:'1 / -1'}}><dt>Consequence and verification</dt><dd>{example.consequence}</dd></div></dl></section>
+ <section aria-label="Technical follow-through"><h2 className="ag-citadel__sectionTitle">Go deeper: technical architecture and evidence</h2><p style={{fontSize:18,lineHeight:1.7,maxWidth:920}}>This showroom teaches the governing principle; it is not itself a product qualification record. Follow the technical resource to examine the architecture, then consult the public evidence index to understand demonstrated scope and unresolved limitations.</p><Link className="ag-citadel__button" href={room.href}>{room.action} →</Link><p style={{marginTop:20}}><Link href="/worlds/authoritygate/evidence">View the public evidence and qualification boundary →</Link></p></section>
+ <p className="ag-citadel__fineprint">Educational illustrations and hypothetical examples do not constitute independently witnessed execution, verified environmental results, certification, or unrestricted production readiness.</p>
+ <nav className="ag-citadel__next" aria-label="Continue exploring Citadel rooms"><Link href={citadelBase}>← Back to the Citadel</Link><Link className="ag-citadel__button" href={exhibitPath(next.id)}>Next: {next.name} →</Link></nav>
+ </section>
  </CitadelShell>;
 }
 
