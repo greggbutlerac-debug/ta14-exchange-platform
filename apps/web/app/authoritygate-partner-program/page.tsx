@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PartnerRevenueCalculator from "./partner-revenue-calculator";
+import PartnerSamantha from "./partner-samantha";
 
 export const metadata: Metadata = {
   title: "AuthorityGate Partner Program | TA-14",
@@ -27,6 +28,68 @@ const exhibits: {name:string;image?:string;lesson:string}[] = [
   { name: "From Integration to Commercial Deployment", image: "TA-14 AuthorityGate_ From Integration to Deployment.png", lesson: "Demonstration qualification is not production readiness. Live deployment needs independent safety, security, uptime and performance qualification." },
   { name: "Become a Global TA-14 Partner", image: "TA-14 Global Partnership Infographic.png", lesson: "Begin with a scoped use case and written terms, then expand only after evidence supports deployment." },
 ];
+const guide = [
+  [
+    "Welcome to the AuthorityGate partner showroom. Your existing platform already has value: it observes, predicts, recommends and may control equipment. TA-14 proposes a complementary layer that independently evaluates whether a consequential action may proceed. The relationship is designed to preserve each partner's established technology and customer relationships, subject to written agreements. We are exploring a business architecture, not claiming a qualified deployment.",
+    "We will separate intelligence from independent execution authority."
+  ],
+  [
+    "On one side is your intelligence architecture. It interprets conditions and proposes an action. On the other is the AuthorityGate execution architecture. It examines admissible evidence, applicable authority and established standing for that exact action. Neither the sophistication of an AI model nor the accuracy of its prediction establishes permission. A properly integrated destination independently enforces the governing decision.",
+    "We will examine the boundary between a recommendation and an actual executed consequence."
+  ],
+  [
+    "The protected execution boundary is where a proposal becomes eligible, or fails to become eligible, to act. A proposed action must identify the destination and its relevant conditions. AuthorityGate evaluates the applicable evidence and authority and issues ALLOW, HOLD, DENY or ESCALATE within its supported scope. The destination must enforce the current decision independently. A command path that can bypass the boundary is not governed execution.",
+    "We will explore why the intelligence system cannot simply authorize itself."
+  ],
+  [
+    "Independent governance preserves the distinction between technical capability and legitimate permission. A model may be confident, accurate and fast, yet still lack authority for a particular action. A separate authority decision and destination-side enforcement prevent a proposal from becoming its own authorization. Independence must be established through the actual architecture, its controls and evidence, rather than asserted in a diagram.",
+    "We will examine how independent decisions can operate at machine speed without assuming performance."
+  ],
+  [
+    "Automated governance can evaluate a proposed action rapidly, but speed is never a substitute for authority. Evaluate latency, throughput, failure behavior, time integrity and changed conditions in the intended environment. Governance must preserve the ability to hold, refuse or escalate when predicates are not established. The illustration describes the objective; actual performance figures require reproducible measurements on the qualified baseline.",
+    "We will look at the value this can provide to customers when the integration is properly qualified."
+  ],
+  [
+    "A governed integration can help customers reconstruct what was proposed, why it was allowed or refused, what was executed and what remains unresolved. Environmental improvement or financial savings cannot be inferred merely because a decision was logged. Independent outcome measurement is required to establish whether the actual protection or performance objective was achieved. Accountability must include negative and unestablished outcomes.",
+    "We will apply these principles to an environmental monitoring and intervention example."
+  ],
+  [
+    "Imagine a sensor reporting elevated carbon dioxide or a particulate matter excursion. The monitoring platform identifies a condition and may recommend more ventilation or filtration. AuthorityGate independently examines whether the proposed intervention is admissible and authorized in the current context. The executed change and independently examined atmospheric outcome are distinct records. Sensors, command eligibility and verified protection are not interchangeable.",
+    "We will move beyond monitoring into AI agents, digital twins and connected infrastructure."
+  ],
+  [
+    "A digital twin may represent a building, an AI agent may optimize its operation, and an automation controller may be capable of changing equipment. Each architecture has a separate job. The governance boundary evaluates the specific proposed consequence and establishes whether it may proceed. A simulation can demonstrate useful behavior but does not by itself establish that a real physical deployment is safe or authorized.",
+    "We will trace a single proposed action through an illustrative governed workflow."
+  ],
+  [
+    "Follow a request from proposal to evaluation, determination and protected execution. A valid ALLOW is not the same thing as a verified outcome, and HOLD, DENY or ESCALATE must remain visible. Any material change may invalidate earlier eligibility and require reevaluation. Use controlled AuthorityGate demonstrations to examine actual decision behavior on simulated equipment; this illustration alone does not establish production readiness.",
+    "We will examine what a partner needs to define in the technical integration."
+  ],
+  [
+    "An integration starts by identifying the exact action, evidence source, relevant authority, standing, recipient and consequences. Define the interface, destination enforcement point, time and replay protections, changed-condition handling, interruptions and verification obligations. Named transports or protocols are candidate integration technologies, not universal compatibility claims. The actual implementation must be scoped and tested for its environment.",
+    "We will examine possible recurring revenue using transparent, adjustable assumptions."
+  ],
+  [
+    "A partner may choose to bundle a qualified governance capability into its own customer offering. The illustrated example assumes one hundred sites, a one hundred ninety-nine dollar monthly retail fee, a forty-nine dollar monthly site licensing fee and a four hundred ninety-nine dollar base partner fee. These are proposed illustrative figures, not binding prices or guaranteed demand. The calculator below lets you change every assumption and excludes other operational expenses.",
+    "We will explore the proposed sixty-day evaluation and what it does and does not include."
+  ],
+  [
+    "The proposed sixty-day evaluation begins when the agreed controlled environment is operational. Software licensing fees would be waived for the agreed evaluation period, not all costs. Engineering, hosting, hardware, travel and production rights may be separately scoped. Define a use case, success criteria, controls, evidence and termination process in writing before testing begins. No automatic paid conversion is implied.",
+    "We will distinguish the proposed partner subscription tiers from site licensing and production rights."
+  ],
+  [
+    "Discovery is proposed without charge. Technology and commercial partner access are proposed at different monthly levels, with enterprise and manufacturer arrangements quoted individually. Site licensing, engineering, production and resale rights require a written agreement. The program's example figures are designed to enable discussion, not to establish approved prices. Review the actual costs and obligations before making a commercial commitment.",
+    "We will examine the qualification path from evaluation to a possible commercial deployment."
+  ],
+  [
+    "A controlled evaluation is the beginning of an examination, not a production approval. Before deployment, establish safety and security responsibilities, operational support, failure behavior, uptime and performance, evidence retention, and independent outcome verification. Resolve material findings and agree on scope and responsibility. Changes and incidents must remain accountable throughout the lifecycle.",
+    "We will conclude by identifying how a prospective partner can begin a scoped collaboration."
+  ],
+  [
+    "The global partnership opportunity begins with a specific proposed consequential action. Together, prospective partners can examine where independent execution authority would add value, establish the evidence and interfaces needed, and determine whether a controlled evaluation is justified. Expansion should follow demonstrated results and written commercial terms, not assumed capabilities. Your next step is to explore the calculator, review the prospectus and request a written scope.",
+    "Now apply the lessons in the interactive partner revenue calculator, review the proposed commercial framework and explore the sixty-day evaluation."
+  ]
+] as const;
 const scopeRequest = "mailto:ta14admissibleexecution@gmail.com?subject=" + encodeURIComponent("AuthorityGate Partner Program — written scope request") + "&body=" + encodeURIComponent("Hello TA-14,\n\nPlease send the written partnership scope process.\n\nOrganization:\nProposed execution use case:\nIntelligence platform / integration:\nExpected customer or site scope:\nPreferred contact:\n\n");
 const prices = [
  ["Discovery", "Free", "Architecture overview, relevant demos and initial feasibility discussion."],
@@ -39,34 +102,33 @@ export default function AuthorityGatePartnerProgram() {
  return <main className="agp">
  <style>{`
 .agp{min-height:100vh;background:#06101d;color:#eaf6ff;font-family:Inter,system-ui,sans-serif;line-height:1.55}.agp *{box-sizing:border-box}.agp a{color:inherit}.agp .wrap{max-width:1150px;margin:0 auto;padding:0 24px}
-.agp header{background:radial-gradient(ellipse at 75% 0%,#173c58,#06101d 65%);padding:22px 0 56px}
+.agp header{background:radial-gradient(ellipse at 75% 0%,#173c58,#06101d 65%);padding:22px 0 28px}
 .agp nav{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:48px}.agp nav a{text-decoration:none}.agp .eyebrow{letter-spacing:.17em;text-transform:uppercase;font-size:12px;font-weight:800;color:#edc46c}
 .agp h1{font-size:clamp(39px,5.5vw,73px);line-height:1.07;letter-spacing:-.045em;max-width:1030px;margin:14px 0}.agp h2{font-size:clamp(27px,3.4vw,42px);line-height:1.17;letter-spacing:-.02em}
 .agp p{color:#c4d6e5;max-width:850px}.agp .lead{font-size:clamp(18px,2vw,22px)}.agp .cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
 .agp .button{display:inline-block;max-width:100%;overflow-wrap:anywhere;padding:12px 18px;border-radius:9px;text-decoration:none;background:#f0c76e;color:#0a1826;font-weight:800}.agp .button.alt{border:1px solid #68879d;color:#eaf6ff;background:transparent}
 .agp img{width:100%;height:auto;display:block;border-radius:13px;border:1px solid #3a5b75}.agp section{padding:54px 0}.agp section:nth-of-type(odd){background:#0b1c2b}
 .agp .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:15px}.agp .card{min-width:0;overflow-wrap:anywhere;padding:22px;background:#10283b;border:1px solid #355872;border-radius:12px}.agp .card h3{margin:0 0 10px;font-size:20px}
-.agp .exhibit{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(200px,.85fr);align-items:center;gap:24px;padding:25px 0;border-bottom:1px solid #29465a}
-.agp .exhibit h3{font-size:clamp(21px,2.3vw,28px);margin:6px 0}.agp .exhibit .num{color:#efc76d;font-weight:900;letter-spacing:.15em}.agp .missing{aspect-ratio:16/9;border:1px dashed #638098;border-radius:13px;display:grid;place-items:center;padding:24px;text-align:center;color:#bbcddd;background:#0f2637}
+.agp #illustrations{padding:0;background:#06101d}.agp .exhibit{display:block;width:100%;margin:0;padding:0;background:#06101d;border-bottom:1px solid #29465a}.agp .exhibit-image{margin:0;width:100%;background:#081522}.agp .exhibit-image img{width:100%;height:auto;aspect-ratio:auto 16/9;display:block;border:0;border-radius:0}.agp .exhibit-content{max-width:1150px;padding:26px 24px 42px;margin:0 auto}.agp .exhibit-content h3{font-size:clamp(27px,3.6vw,42px);margin:8px 0 22px}.agp .guide-intro{padding-bottom:28px}.agp .agp-guide{padding:22px;background:#0d2333;border:1px solid #31546a;border-radius:14px}.agp .agp-guide-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}.agp .agp-guide-heading h4{margin:6px 0 0;font-size:19px;color:#eaf6ff}.agp .agp-guide-controls{display:flex;flex-wrap:wrap;gap:8px}.agp .agp-guide-controls button{min-height:44px;padding:10px 18px;background:#143d50;border:1px solid #70c9dc;border-radius:8px;color:#f2fbff;font-size:14px;font-weight:800;cursor:pointer}.agp .agp-guide-controls button:first-child{background:#f0c76e;color:#0a1826;border-color:#f0c76e}.agp .agp-guide-controls button:disabled{opacity:.5;cursor:not-allowed}.agp .agp-guide-controls button:focus-visible{outline:3px solid #f1c26b;outline-offset:4px}.agp .agp-voice-status{font-size:12px;color:#b5c9d5;margin:10px 0}.agp .agp-transcript{font-size:clamp(16px,1.6vw,19px);line-height:1.7;max-width:none}.agp .agp-learning{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:#35546a;border:1px solid #35546a;border-radius:10px;overflow:hidden;margin-top:23px}.agp .agp-learning>div{background:#091d2b;padding:19px 22px}.agp .agp-learning p{margin:10px 0 0;line-height:1.6;color:#dce8ee}
+.agp .exhibit .num{color:#efc76d;font-weight:900;letter-spacing:.15em}.agp .missing{aspect-ratio:16/9;border:1px dashed #638098;border-radius:13px;display:grid;place-items:center;padding:24px;text-align:center;color:#bbcddd;background:#0f2637}
 .agp .price{font-size:25px;font-weight:900;color:#f3cd78}.agp .small{font-size:12px;color:#a9bdcb}.agp .agp-range-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px;margin:22px 0}
 .agp .agp-range-grid label{min-width:0;display:flex;flex-direction:column;gap:8px}.agp input[type=range]{accent-color:#eac16a;width:100%}.agp .agp-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin:23px 0}
 .agp .agp-results div{min-width:0;overflow-wrap:anywhere;background:#10283c;border:1px solid #31566e;border-radius:10px;padding:17px}.agp .agp-results span{display:block;font-size:13px;color:#a6c1d1}.agp .agp-results strong{display:block;color:#f3ca78;font-size:23px;margin-top:7px}
-.agp footer{padding:35px 0;border-top:1px solid #29475a}.agp footer p{font-size:12px}@media(max-width:760px){.agp .wrap{padding:0 16px}.agp h1{font-size:clamp(31px,8.6vw,46px);overflow-wrap:anywhere}.agp .exhibit{grid-template-columns:minmax(0,1fr);gap:15px}.agp section{padding:38px 0}.agp nav{align-items:flex-start;margin-bottom:30px}.agp .cta .button{flex:1 1 100%;text-align:center}.agp .agp-results strong{font-size:22px}}
+.agp footer{padding:35px 0;border-top:1px solid #29475a}.agp footer p{font-size:12px}@media(max-width:760px){.agp .wrap{padding:0 16px}.agp h1{font-size:clamp(31px,8.6vw,46px);overflow-wrap:anywhere}.agp .exhibit-content{padding:20px 16px 30px}.agp .agp-guide{padding:16px}.agp .agp-learning{grid-template-columns:minmax(0,1fr)}.agp .agp-learning>div{padding:16px}.agp .agp-guide-controls{width:100%}.agp .agp-guide-controls button{flex:1}.agp section{padding:38px 0}.agp nav{align-items:flex-start;margin-bottom:30px}.agp .cta .button{flex:1 1 100%;text-align:center}.agp .agp-results strong{font-size:22px}}
 `}</style>
  <header><div className="wrap">
  <nav><Link href="/start"><strong>TA-14 EXCHANGE</strong></Link><Link href="/professional-services">Professional services</Link></nav>
- <div className="eyebrow">AuthorityGate · Partner Program · Review draft v0.2</div>
+ <div className="eyebrow">AuthorityGate · Partner Program · Review draft v0.3</div>
  <h1>Your intelligence. Independent execution governance. A new offering for your customers.</h1>
  <p className="lead">For monitoring companies, AI developers, digital twin providers and automation manufacturers: keep your intelligence while adding an independent decision boundary for consequential actions.</p>
  <div className="cta"><a className="button" href="#contact">Explore a partnership</a><a className="button alt" href="#illustrations">Explore the architecture</a><a className="button alt" href="#pricing">Review proposed pricing</a><a className="button alt" href={illustration("TA14_AuthorityGate_Illustrated_Partner_Prospectus_v0.2_REVIEW.pdf")} download>Download illustrated prospectus (PDF)</a></div>
- <img src={illustration("TA-14 AuthorityGate Partnership Platform.png")} alt="TA-14 AuthorityGate partner program conceptual illustration" />
- <p className="small">Illustrative design. The artwork does not establish production qualification or independently measured outcomes.</p>
+ <p className="small">Follow the fifteen guided exhibits below. The artwork is conceptual; it does not establish production qualification or independently measured outcomes.</p>
  </div></header>
+ <section id="illustrations" aria-label="Fifteen guided AuthorityGate partner exhibits">
+ {exhibits.map((e,i)=><article id={`exhibit-${i+1}`} className="exhibit" key={e.name}><figure className="exhibit-image">{e.image?<img loading={i===0?"eager":"lazy"} fetchPriority={i===0?"high":"auto"} src={illustration(e.image)} alt={`Conceptual illustration: ${e.name}`}/>:<div className="missing">Approved artwork pending verification for {e.name}</div>}</figure><div className="exhibit-content"><div className="num">EXHIBIT {String(i+1).padStart(2,"0")} / 15</div><h3>{e.name}</h3><PartnerSamantha title={e.name} narration={guide[i]?.[0] ?? e.lesson} learned={e.lesson} next={guide[i]?.[1] ?? "Continue to the partner calculator and evaluation framework."}/></div></article>)}
+ </section>
  <section><div className="wrap"><div className="eyebrow">The complementary model</div><h2>Intelligence proposes. Independent authority governs execution.</h2>
  <div className="grid"><div className="card"><h3>Your platform</h3><p>Observes, detects, measures, models, recommends and optimizes.</p></div><div className="card"><h3>TA-14 AuthorityGate</h3><p>Evaluates admissible evidence, applicable authority and established standing at the destination execution boundary.</p></div><div className="card"><h3>Your customer</h3><p>Can gain governed execution records and accountability within a properly qualified integration.</p></div></div></div></section>
- <section id="illustrations"><div className="wrap"><div className="eyebrow">Fifteen exhibits</div><h2>A complete guided commercial and technical explanation</h2><p>These illustrations are conceptual. Detailed claims and product capability must be confirmed from live software and integration evidence.</p>
- {exhibits.map((e,i)=><article className="exhibit" key={e.name}><div>{e.image?<img loading="lazy" src={illustration(e.image)} alt={`Conceptual illustration: ${e.name}`}/>:<div className="missing">Approved artwork pending verification for {e.name}</div>}</div><div><div className="num">EXHIBIT {String(i+1).padStart(2,"0")}</div><h3>{e.name}</h3><p>{e.lesson}</p></div></article>)}
- </div></section>
  <section><div className="wrap"><PartnerRevenueCalculator /></div></section>
  <section id="pricing"><div className="wrap"><div className="eyebrow">Provisional commercial framework</div><h2>Easy to evaluate. Commercially scalable.</h2><p>The prices below are suggested, nonbinding terms for internal review; no published rate, licensing entitlement or guaranteed result is established.</p>
  <div className="grid">{prices.map(([name,cost,desc])=><div className="card" key={name}><h3>{name}</h3><div className="price">{cost}</div><p>{desc}</p></div>)}</div><p className="small">Illustrative per-site wholesale pricing in the calculator is not an approved universal rate. Production and resale rights require a signed agreement.</p></div></section>
@@ -76,6 +138,6 @@ export default function AuthorityGatePartnerProgram() {
  <div className="cta"><a className="button" href={scopeRequest}>Request a written scope by email</a><Link className="button alt" href="/professional-services">View professional services</Link></div>
  <div className="cta"><a className="button alt" href={illustration("TA14_AuthorityGate_Illustrated_Partner_Prospectus_v0.2_REVIEW.pdf")} download>Download review prospectus (PDF)</a></div><p className="small">The scope request opens your email application with a draft; review and send it yourself. Automatic email delivery is not configured. The illustrated prospectus is a review edition, not an approved commercial offer.</p>
  </div></section>
- <footer><div className="wrap">TA-14 Authority Governance Institution · AuthorityGate Partner Program · Draft v0.2<p>Preview-only. Not an approved commercial offer, certification, legal opinion, or claim of production readiness.</p></div></footer>
+ <footer><div className="wrap">TA-14 Authority Governance Institution · AuthorityGate Partner Program · Draft v0.3<p>Preview-only. Not an approved commercial offer, certification, legal opinion, or claim of production readiness.</p></div></footer>
  </main>;
 }
