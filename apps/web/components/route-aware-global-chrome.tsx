@@ -73,7 +73,8 @@ export function RouteAwareGlobalChrome() {
     pathname.startsWith('/atlas-environmental-integrity-fund/');
 
   const isGuidedEuClassifier = pathname === '/eu-ai-act/classifier-review' || pathname === '/eu-ai-act/classifier';
-  if (isTransparentAir || isPrivateEnvironmentalGateway || isPrivateGcea || isGuidedEuClassifier) return null;
+  // The Arabic-first Mauritania review has its own localized navigation and subtle attribution.
+  if (pathname === '/showrooms/iotday-2027-mauritania' || isTransparentAir || isPrivateEnvironmentalGateway || isPrivateGcea || isGuidedEuClassifier) return null;
 
   return (
     <>
