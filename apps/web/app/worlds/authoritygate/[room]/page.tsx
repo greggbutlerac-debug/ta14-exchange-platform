@@ -45,7 +45,19 @@ function CitadelShell({children,hideHeader=false}:{children:React.ReactNode,hide
  .ag-citadel__lobbyFoot{margin:14px 0 0;text-align:center;font-size:12px;color:#d5e0e4;text-shadow:0 2px 5px #000}
  @media(max-width:850px){.ag-citadel__lobby{min-height:calc(100svh - 58px)}.ag-citadel__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ag-citadel__card{aspect-ratio:1.75;min-height:100px}.ag-citadel__lobbyContent{padding:14px}.ag-citadel__lead{margin-bottom:12px}}
  @media(max-width:450px){.ag-citadel__lobby{min-height:100svh}.ag-citadel__backdrop{object-position:center top}.ag-citadel__lead p{font-size:13px}.ag-citadel__card{aspect-ratio:1.55;min-height:105px}.ag-citadel__cardText h2{font-size:16px}.ag-citadel__cardText{padding:9px}.ag-citadel__eyebrow{font-size:10px}}
- .ag-citadel__roomImage{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;background:#081a27}
+ .ag-citadel__roomHero{position:relative;isolation:isolate;min-height:min(850px,calc(100svh - 12px));background:#081a27;display:flex;align-items:flex-end;overflow:hidden}
+ .ag-citadel__roomImage{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+ .ag-citadel__roomHero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,rgba(1,12,26,.82),rgba(1,12,26,.24) 38%,transparent 72%)}
+ .ag-citadel__heroPanel{width:min(850px,calc(100% - 40px));margin:0 0 clamp(30px,5vw,80px) clamp(20px,6vw,95px);padding:clamp(20px,2.5vw,35px);background:linear-gradient(110deg,rgba(4,21,34,.89),rgba(4,21,34,.72));border:1px solid #cba365;border-radius:14px;box-shadow:0 15px 35px #0008;backdrop-filter:blur(7px)}
+ .ag-citadel__heroPanel h1{font-size:clamp(32px,4.5vw,68px);line-height:1.06;color:#fff0ce;margin:10px 0}
+ .ag-citadel__heroPanel p{font-size:clamp(16px,1.7vw,24px);margin:10px 0 22px;line-height:1.4}
+ .ag-citadel__heroActions{display:flex;flex-wrap:wrap;gap:12px}
+ .ag-citadel__heroActions a{display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:12px 17px;border:1px solid #e6bc71;border-radius:8px;background:#103048eb;color:#fff2d5;text-decoration:none;font-weight:700;font-size:clamp(13px,1.1vw,16px);min-height:44px}
+ .ag-citadel__heroActions a:first-child{background:linear-gradient(110deg,#ffe4aa,#d6a44d);color:#101e2c}
+ .ag-citadel__heroActions a:hover,.ag-citadel__heroActions a:focus-visible{outline:2px solid white;outline-offset:3px;background:#29516c;color:white}
+ .ag-citadel__detail section[id]{scroll-margin-top:20px}
+ @media(max-width:700px){.ag-citadel__roomHero{min-height:78svh}.ag-citadel__heroPanel{margin:0 14px 18px;width:calc(100% - 28px);padding:18px}.ag-citadel__heroPanel h1{font-size:clamp(28px,7vw,45px)}.ag-citadel__roomImage{object-position:center}.ag-citadel__heroActions a{flex:1 1 42%}}
+
  .ag-citadel__roomNav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:15px clamp(18px,4vw,66px);border-bottom:1px solid #4f6370;background:#081c2b}
  .ag-citadel__roomNav a{text-decoration:none;font-size:14px;color:#f6e7c9}
  .ag-citadel__detail{max-width:1200px;margin:0 auto;padding:clamp(34px,5vw,74px) clamp(20px,4vw,50px)}
@@ -138,15 +150,27 @@ function CitadelExhibit({room}:{room:(typeof citadelRooms)[number]}) {
  const index=citadelRooms.findIndex(r=>r.id===room.id);
  const next=citadelRooms[(index+1)%citadelRooms.length];
  return <CitadelShell hideHeader>
+ <section className="ag-citadel__roomHero" aria-label={'Room '+room.number+' — '+room.name}>
  <img className="ag-citadel__roomImage" src={room.image} alt={room.alt} fetchPriority="high"/>
+ <div className="ag-citadel__heroPanel">
+ <span className="ag-citadel__eyebrow">AuthorityGate™ · The Citadel · Room {room.number}</span>
+ <h1>{room.name}</h1>
+ <p>{room.headline}</p>
+ <nav className="ag-citadel__heroActions" aria-label="Room actions">
+ <a href="#principles">Explore the principles ↓</a>
+ <Link href={room.href}>Technical architecture ↗</Link>
+ <Link href={citadelBase}>← Return to Citadel</Link>
+ </nav>
+ </div>
+ </section>
  <nav className="ag-citadel__roomNav" aria-label="Citadel showroom navigation">
  <Link href={citadelBase}>← All four Citadel rooms</Link>
  <strong className="ag-citadel__eyebrow">AuthorityGate™ / Citadel / Room {room.number}</strong>
  <Link href="/worlds/authoritygate/evidence">Evidence &amp; limitations →</Link>
  </nav>
  <section className="ag-citadel__detail">
- <header className="ag-citadel__intro"><p className="ag-citadel__eyebrow">Room {room.number} · Educational examination</p><h1>{room.name}</h1><p style={{color:'#e5be79',fontWeight:700}}>{room.headline}</p><p>{room.body}</p></header>
- <section style={{marginTop:60}} aria-label="Governing questions"><h2 className="ag-citadel__sectionTitle">Three principles to examine</h2><div className="ag-citadel__lessons">{room.lessons.map(([title,body],i)=><article className="ag-citadel__lesson" key={title}><span className="ag-citadel__eyebrow">Principle 0{i+1}</span><h3>{title}</h3><p>{body}</p></article>)}</div></section>
+ <header className="ag-citadel__intro"><p className="ag-citadel__eyebrow">Inside the examination · Room {room.number}</p><h2 className="ag-citadel__sectionTitle">What must this boundary prove?</h2><p>{room.body}</p></header>
+ <section id="principles" style={{marginTop:60}} aria-label="Governing questions"><h2 className="ag-citadel__sectionTitle">Three principles to examine</h2><div className="ag-citadel__lessons">{room.lessons.map(([title,body],i)=><article className="ag-citadel__lesson" key={title}><span className="ag-citadel__eyebrow">Principle 0{i+1}</span><h3>{title}</h3><p>{body}</p></article>)}</div></section>
  <section aria-label="How the governed process operates"><h2 className="ag-citadel__sectionTitle">Follow the governing sequence</h2><div className="ag-citadel__sequence">{example.steps.map((step,i)=><div className="ag-citadel__step" key={step}><span>STEP 0{i+1}</span><strong>{step}</strong></div>)}</div></section>
  <section className="ag-citadel__example" aria-labelledby="example-title"><span className="ag-citadel__eyebrow">Illustrative examination / Not a live system test</span><h2 id="example-title">{example.question}</h2><p>{example.context}</p><dl><div><dt>Proposed action</dt><dd>{example.proposed}</dd></div><div><dt>Governed determination</dt><dd>{example.governed}</dd></div><div style={{gridColumn:'1 / -1'}}><dt>Consequence and verification</dt><dd>{example.consequence}</dd></div></dl></section>
  <section aria-label="Technical follow-through"><h2 className="ag-citadel__sectionTitle">Go deeper: technical architecture and evidence</h2><p style={{fontSize:18,lineHeight:1.7,maxWidth:920}}>This showroom teaches the governing principle; it is not itself a product qualification record. Follow the technical resource to examine the architecture, then consult the public evidence index to understand demonstrated scope and unresolved limitations.</p><Link className="ag-citadel__button" href={room.href}>{room.action} →</Link><p style={{marginTop:20}}><Link href="/worlds/authoritygate/evidence">View the public evidence and qualification boundary →</Link></p></section>
