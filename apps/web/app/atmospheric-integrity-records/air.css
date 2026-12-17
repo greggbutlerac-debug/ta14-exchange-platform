@@ -57,3 +57,30 @@
 @media print{.air-dossier,.air-dossier-panel,.air-funding-summary>div,.air-funding-delivery>div,.air-service-cost,.air-funding-examination,.air-investment-cta,.air-funding-cycle article,.air-evidence-list article{background:#fff;box-shadow:none;border-color:#888}.air-investment *{color:#111!important}.air-ledger-field input{background:#fff;border-color:#888}.air-dossier-columns{grid-template-columns:1fr}}
 
 .air-coverage-bar i.air-coverage-exception{background:#e4b16d}
+
+/* Full-width public investment teaching journey. The artwork is the opening of each chapter. */
+.air-funding-exhibits{display:flex;flex-direction:column;gap:clamp(42px,6vw,84px);margin:0 0 38px}
+.air-funding-chapter{min-width:0;scroll-margin-top:20px}
+.air-funding-figure{margin:0;border:1px solid #477687;border-radius:14px;overflow:hidden;background:#071722;box-shadow:0 18px 42px #00121c70}
+.air-funding-figure>a{display:block}
+.air-funding-figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
+.air-funding-figure figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:12px 18px;font-size:13px;color:#bbd3dd;background:#0c2836;border-top:1px solid #365563}
+.air-exhibit-lesson{padding:clamp(20px,3vw,38px) 0 0}
+.air-exhibit-lesson>h2,.air-exhibit-lesson>h3{font-size:clamp(26px,4vw,51px);margin-bottom:12px}
+.air-exhibit-lesson .air-lead{font-size:clamp(17px,2.2vw,24px);max-width:1120px}
+.air-narration-player{margin:22px 0;padding:clamp(12px,2vw,20px);border:1px solid #467a86;border-radius:10px;background:#112c38;max-width:1100px}
+.air-narration-info{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
+.air-narration-info strong{color:#c9f3fd;font-size:16px}.air-narration-info small{color:#bfdae3;font-size:12px}
+.air-narration-controls{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 6px}
+.air-narration-controls button:first-child:not(:disabled){background:#b7f3a1;color:#08251d;border-color:#b7f3a1}
+.air-narration-controls button{min-width:92px}
+.air-page .air-narration-status{font-size:12px;color:#a2c7d4;margin:8px 0}
+.air-narration-player .air-details{margin-top:8px;background:#0b2230}
+.air-learning-transition{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.air-learning-transition>div{padding:20px;border-radius:9px;background:#0e2937;border-left:3px solid #78d5d9;min-width:0}
+.air-learning-transition>div:last-child{border-left-color:#e6bb71;background:#343326}
+.air-learning-transition>div:last-child .air-kicker{color:#f2d49a}
+.air-learning-transition p:last-of-type{margin-bottom:0;font-size:15px}
+.air-learning-transition a{display:inline-block;margin-top:12px;font-weight:700;color:#f1d59f}
+@media(max-width:640px){.air-learning-transition{grid-template-columns:1fr}.air-learning-transition>div{padding:16px}.air-funding-figure figcaption{padding:10px 13px;font-size:12px}.air-narration-controls button{flex:1;min-width:68px}}
+@media print{.air-funding-figure,.air-narration-player,.air-learning-transition>div{background:#fff;box-shadow:none;border:1px solid #999}.air-funding-figure figcaption{background:#fff}.air-narration-controls,.air-narration-info,.air-narration-status{display:none}.air-funding-chapter{break-before:page}.air-learning-transition{grid-template-columns:1fr}}

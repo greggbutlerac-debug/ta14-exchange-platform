@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { fundingExhibits } from '../../apps/web/app/atmospheric-integrity-records/fundingExhibits';
 import { annualExample, deliveryMetrics, evidence, fundingScenarios, illustrativeDelivery, reconcileFunding } from '../../apps/web/app/atmospheric-integrity-records/fundingModel';
 
 describe('AIR illustrative public investment reconciliation',()=>{
@@ -46,6 +48,27 @@ describe('AIR illustrative public investment reconciliation',()=>{
       expect(scenario.disposition).not.toContain('APPROVED');
       for(const id of scenario.blocked) expect(evidence.some(e=>e.id===id)).toBe(true);
       if(scenario.id!=='complete') expect(scenario.blocked.length).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe('AIR public investment teaching exhibits',()=>{
+  it('preserves exactly the approved five owner-uploaded images in teaching order',()=>{
+    expect(fundingExhibits.map(e=>e.file)).toEqual([
+      'Public investment powers accountable infrastructure (1).png',
+      'Traceable funding to equipment.png',
+      'Classroom HVAC measurement cross-section.png',
+      'Independent verification of atmospheric outcomes.png',
+      'Evidence-Backed Infrastructure Investment Exhibit.png',
+    ]);
+    expect(new Set(fundingExhibits.map(e=>e.id)).size).toBe(5);
+    for(const exhibit of fundingExhibits){
+      expect(exhibit.alt.length).toBeGreaterThan(30);
+      expect(exhibit.narration.length).toBeGreaterThan(100);
+      expect(exhibit.learned.length).toBeGreaterThan(30);
+      expect(exhibit.next.length).toBeGreaterThan(30);
+      const artwork=readFileSync('apps/web/public/'+exhibit.file);
+      expect(artwork.subarray(0,8).toString('hex')).toBe('89504e470d0a1a0a');
     }
   });
 });

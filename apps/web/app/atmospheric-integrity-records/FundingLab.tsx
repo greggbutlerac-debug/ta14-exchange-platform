@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
+import FundingExhibits from './FundingExhibits';
 import { annualExample, deliveryMetrics, evidence, fundingScenarios, illustrativeDelivery, reconcileFunding, type FundingInput } from './fundingModel';
 
 const formatMoney=(cents:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2,minimumFractionDigits:0}).format(cents/100);
@@ -17,15 +18,6 @@ const ledgerFields=[
   ['filtration','Filtration remediation','Costed corrective scope'],
   ['verification','Additional independent verification','Costed corrective scope'],
   ['otherCommittedFunding','Other committed corrective funding','Distinct, non-duplicated funding source'],
-] as const;
-
-const cycle=[
- ['01','Authorized investment','Establish the award, funding purpose, applicable restrictions, decision authority and accountable recipient.'],
- ['02','Traceable expenditure','Reconcile every eligible cost category to attributable invoices, payment evidence, assets and dates. Preserve unsupported items separately.'],
- ['03','Measured service delivery','Connect occupancy person-hours, electricity kWh, tariffs, thermal BTU/h and kW, calibrated atmospheric measurements and documented coverage.'],
- ['04','Independent outcome examination','Test the actual environment against the applicable, declared criteria. Report achieved, not achieved and not established separately.'],
- ['05','Remaining obligation','Preserve each unresolved environmental obligation with a steward, corrective scope, cost estimate and priority.'],
- ['06','Funding decision and next record','Submit the bounded dossier for independent review. Only the applicable funding authority may determine eligibility, authorize funds or reject a claim.'],
 ] as const;
 
 export default function FundingLab(){
@@ -58,18 +50,7 @@ export default function FundingLab(){
     const url=URL.createObjectURL(new Blob([JSON.stringify(packet,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='TA14-AIR-Illustrative-Public-Investment-Dossier.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setExported(true);
   }
   return <section className="air-section air-investment" id="funding">
-    <header className="air-investment-header">
-      <p className="air-kicker">AIR · Public Investment &amp; Infrastructure Accountability</p>
-      <h2>Show the funder what its investment actually delivered.</h2>
-      <p className="air-lead">Not a charge for breathing. A defensible, independently examinable record of the resources entrusted to a building, the environmental services delivered and the remaining obligations requiring investment.</p>
-      <div className="air-actions"><a className="air-primary" href="#funding-lab">Explore the funding dossier →</a><Link href="/work-with-ta14">Discuss an AIR readiness assessment</Link></div>
-    </header>
-    <div className="air-funding-visual">
-      <figure><a className="air-exhibit-art" href="/Schools%20and%20Environmental%20Performance.png" target="_blank" rel="noopener noreferrer"><img src="/Schools%20and%20Environmental%20Performance.png" alt="Hypothetical school environmental performance comparison including cooling, energy and attendance" loading="lazy"/><span>Examine the full teaching illustration ↗</span></a><figcaption>Separate hypothetical school illustration. It is not the annual dossier below.</figcaption></figure>
-      <div><p className="air-kicker">For building owners and public funders</p><h3>Here is what you entrusted us with. Here is what we did. Here is what remains.</h3><p>AIR is designed to preserve the evidence connecting financial expenditure to environmental service. A funding request can then explain the relationship between resources, independently examined outcomes and unresolved deficiencies instead of relying exclusively on promises or equipment installation.</p><p><strong>Responsibility remains with institutions.</strong> The proposed funding model must not impose essential environmental protection costs on individual occupants as a condition of access.</p></div>
-    </div>
-    <h3>From public investment to publicly accountable outcomes</h3>
-    <div className="air-funding-cycle">{cycle.map(([num,title,desc])=><article key={num}><div className="air-cycle-number">{num}</div><h4>{title}</h4><p>{desc}</p></article>)}</div>
+    <FundingExhibits/>
     <div className="air-lab-heading" id="funding-lab"><p className="air-kicker">Interactive annual reconciliation · fictional public campus</p><h3>Build the case for the next investment.</h3><p>Change the hypothetical ledger and examine the remaining funding gap. Review dispositions are educational; they do not approve reimbursement, determine eligibility or transmit a financial request.</p></div>
     <div className="air-dossier">
       <div className="air-dossier-top"><div><p className="air-kicker">Illustrative funding record</p><h3>Public investment reconciliation</h3><p>Annual period · USD · No real grant or measurements</p></div><span className="air-dossier-status" data-hold={blocked.size>0}>{status}</span></div>
