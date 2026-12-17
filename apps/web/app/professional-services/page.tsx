@@ -1,91 +1,84 @@
 import Link from 'next/link';
-import { ProfessionalScopeLink } from '../../components/professional-scope-link';
 import type { Metadata } from 'next';
+import { offers } from './offers';
+import { InquiryForm } from './inquiry-form';
+import styles from './showroom.module.css';
 
 export const metadata: Metadata = {
-  title: 'AI Execution Authority Review & Building Automation Governance Services',
-  description: 'AI agent execution authority reviews from $1,500, building automation governance reviews from $1,500, and private institutional teaching rooms from $750. Request a written TA14 scope.',
+  title: 'Professional Services | AI Execution Authority & Building Automation Governance',
+  description: 'Request custom technical showrooms, independent AI execution authority and building automation reviews, environmental integrity examinations, private education and technical integration. Written paid scopes from $750.',
   alternates: { canonical: '/professional-services' },
-  openGraph: { title: 'AI Execution Authority Review | TA14 Professional Services', description: 'Independent examinations of AI agent authority, building automation actions and evidence-to-execution boundaries.', url: '/professional-services', type: 'website' },
+  openGraph: { title: 'TA-14 Professional Services', description: 'Defined engagements. Clear boundaries. Evidence-led findings.', url: '/professional-services', type: 'website' },
 };
 
-const offers = [
-  {
-    id: 'ai',
-    name: 'AI Execution Authority Review',
-    price: '$1,500',
-    tag: 'LEAD PROFESSIONAL OFFER',
-    description: 'A bounded independent review of one proposed AI-agent or automated-system action and the conditions under which it may proceed.',
-    scope: ['One defined proposed consequence and operating context', 'Submitted evidence and continuity assessment', 'Applicable authority and established standing analysis', 'Execution boundary, unresolved conditions, and documented findings'],
-    exclusions: 'Not a penetration test, legal opinion, certification, compliance guarantee, or authorization to execute.',
-    subject: 'AI Execution Authority Review — paid scope request',
-  },
-  {
-    id: 'building',
-    name: 'Building Automation Governance Review',
-    price: 'From $1,500',
-    tag: 'ENGINEERING & FACILITIES',
-    description: 'Examine one monitoring-to-action pathway such as an HVAC setpoint change, air-quality response, automated work order, or building-system intervention.',
-    scope: ['Defined asset, actors, and proposed physical action', 'Evidence provenance and continuity checkpoints', 'Authority, standing, and stop conditions', 'Bounded technical findings and recommended verification needs'],
-    exclusions: 'Does not replace field inspection, engineering design, licensed professional judgment, or jurisdictional approvals.',
-    subject: 'Building Automation Governance Review — paid scope request',
-  },
-  {
-    id: 'teaching',
-    name: 'Private Institutional Teaching Room',
-    price: 'From $750',
-    tag: 'TRAINING & INSTITUTIONS',
-    description: 'A private, subject-specific visual teaching experience explaining an agreed governance or accountability problem.',
-    scope: ['Written topic and audience brief', 'Proposed lesson sequence and technical boundaries', 'Private teaching-room deliverable after scope agreement', 'One defined review-and-correction cycle'],
-    exclusions: 'Training materials are educational and do not confer credentials, certification, or institutional endorsement.',
-    subject: 'Private Institutional Teaching Room — paid scope request',
-  },
+const base = '/professional-services/';
+const pdf = base + 'ta14-professional-engagement-guide.pdf';
+const pathways = [
+  ['Custom technical showroom', 'Explain complex systems through visual exhibits.', 'Individually quoted', 'showrooms'],
+  ['AI execution governance', 'Examine whether one proposed action may proceed.', '$1,500', 'ai'],
+  ['Building automation', 'Assess a defined monitoring-to-action pathway.', 'From $1,500', 'building'],
+  ['Environmental integrity', 'Examine evidence, continuity and proof boundaries.', 'Individually quoted', 'governance'],
+  ['Institutional education', 'Develop a private, subject-specific teaching experience.', 'From $750', 'teaching'],
+  ['Technical integration', 'Discuss execution boundaries and interoperability.', 'Individually quoted', 'governance'],
 ];
 
+function Art({ name, alt }: { name: string; alt: string }) {
+  return <img className={styles.art} src={base + name + '.webp'} alt={alt} width={1672} height={name === 'process' ? 527 : 941} loading="lazy" decoding="async" />;
+}
+
 export default function ProfessionalServicesPage() {
-  return <main className="professional-page"><style>{`\n.professional-page{min-height:100vh;background:radial-gradient(ellipse at 75% 0%,#153652 0%,#040b13 55%);color:#f1f7ff;font-family:Inter,system-ui,sans-serif;padding:1px 0 60px}\n.professional-page *{box-sizing:border-box}.professional-page a{color:inherit;text-decoration:none}.professional-page .mx-auto{margin-left:auto;margin-right:auto}.professional-page .max-w-6xl{max-width:1160px}.professional-page .max-w-4xl{max-width:850px}.professional-page .px-5{padding-left:24px;padding-right:24px}.professional-page .py-12,.professional-page .md\\:py-20{padding-top:68px;padding-bottom:68px}.professional-page nav{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:70px;border-bottom:1px solid #244055;padding-bottom:20px}.professional-page nav a:first-child{font-weight:800;color:#6ce5ff;letter-spacing:.08em}.professional-page nav a:last-child{color:#bdcbd9}.professional-page h1{font-size:clamp(42px,5vw,68px);line-height:1.06;letter-spacing:-.045em;font-weight:850;margin:16px 0 24px}.professional-page h2{font-size:25px;line-height:1.2;font-weight:800;margin:16px 0}.professional-page h3{font-size:15px;font-weight:800}.professional-page p{line-height:1.7}.professional-page .text-xs{font-size:12px}.professional-page .text-sm{font-size:14px}.professional-page .text-lg{font-size:19px}.professional-page .text-2xl{font-size:25px}.professional-page .text-3xl{font-size:36px}.professional-page .font-bold{font-weight:800}.professional-page .uppercase{text-transform:uppercase}.professional-page .tracking-\\[\\.24em\\]{letter-spacing:.24em}.professional-page .tracking-widest{letter-spacing:.12em}.professional-page .text-cyan-300{color:#6ce5ff}.professional-page .text-emerald-300{color:#64efbc}.professional-page .text-slate-300{color:#c5d3e2}.professional-page .text-slate-400{color:#a2b4c5}.professional-page .text-slate-200{color:#e0ebf6}.professional-page .text-white{color:white}.professional-page .mt-3{margin-top:12px}.professional-page .mt-4{margin-top:16px}.professional-page .mt-5{margin-top:20px}.professional-page .mt-6{margin-top:24px}.professional-page .mt-7{margin-top:28px}.professional-page .mt-8{margin-top:32px}.professional-page .mt-14{margin-top:56px}.professional-page .mb-4{margin-bottom:16px}.professional-page .rounded-xl{border-radius:16px}.professional-page .rounded-2xl{border-radius:22px}.professional-page .border{border:1px solid #34516a}.professional-page .bg-cyan-950\\/30{background:#0c2c3c}.professional-page .bg-\\[\\#0b1827\\]{background:#0b1827}.professional-page .p-5{padding:20px}.professional-page .p-7{padding:28px}.professional-page .p-8{padding:32px}.professional-page .grid{display:grid}.professional-page .gap-6{gap:24px}.professional-page article{display:flex;flex-direction:column;background:linear-gradient(160deg,#10253a,#091623);border:1px solid #31536a;border-radius:22px;padding:30px;box-shadow:0 20px 50px #0004}.professional-page section[aria-label]{grid-template-columns:repeat(3,minmax(0,1fr))}.professional-page ul{list-style:disc;padding-left:22px}.professional-page li{margin:10px 0;line-height:1.6}.professional-page .mt-auto{margin-top:auto}.professional-page .pt-8{padding-top:32px}.professional-page article a{display:block;background:#65dff1;color:#06131d;text-align:center;padding:15px 14px;border-radius:12px;font-weight:800}.professional-page article a:hover{background:#9cf1ff}.professional-page .flex{display:flex}.professional-page .flex-wrap{flex-wrap:wrap}.professional-page .gap-5{gap:20px}.professional-page .underline{text-decoration:underline}.professional-page section:last-child{background:#0a1b2c}.professional-page section:last-child a{color:#6ce5ff;text-decoration:underline}@media(max-width:850px){.professional-page section[aria-label]{grid-template-columns:1fr}.professional-page nav{flex-wrap:wrap;margin-bottom:40px}.professional-page .py-12{padding-top:35px}.professional-page article{padding:24px}}\n`}</style>
-    <div className="mx-auto max-w-6xl px-5 py-12 md:py-20">
-      <nav className="mb-14 flex flex-wrap items-center justify-between gap-4 text-sm">
-        <Link href="/" className="font-bold tracking-wider text-cyan-300">TA14 AUTHORITY GOVERNANCE INSTITUTION</Link>
-        <Link href="/start" className="text-slate-300 hover:text-white">Explore the Exchange →</Link>
+  return <main className={styles.page}>
+    <div className={styles.shell}>
+      <header className={styles.header}>
+        <Link href="/">TA-14 AUTHORITY GOVERNANCE INSTITUTION</Link>
+        <Link href="/start">Explore the Exchange →</Link>
+      </header>
+      <section className={styles.hero} aria-labelledby="welcome-title">
+        <div className={styles.heroText}>
+          <p className={styles.eyebrow}>PROFESSIONAL SERVICES</p>
+          <h1 id="welcome-title">What can we build together?</h1>
+          <p>Bring us a technical idea, a teaching challenge, or a consequential decision that needs independent examination.</p>
+          <p className={styles.statement}>Defined engagements. Clear boundaries. Evidence-led findings.</p>
+          <div className={styles.actions}><a className={styles.primary} href="#inquiry">Request a written scope</a><a className={styles.secondary} href={pdf} download>Download the engagement guide (PDF)</a></div>
+        </div>
+        <img src={base + 'welcome.webp'} className={styles.heroArt} alt="TA-14 professional engagement showroom entrance" width={1672} height={941} fetchPriority="high" />
+      </section>
+      <nav className={styles.navigation} aria-label="Professional services sections">
+        <a href="#pathways">Services</a><a href="#showrooms">Showrooms</a><a href="#governance">Governance</a><a href="#deliverables">Deliverables</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#inquiry">Get started</a>
       </nav>
-      <div className="max-w-4xl">
-        <p className="mb-4 text-xs font-bold uppercase tracking-[.24em] text-cyan-300">Professional services · Written engagements</p>
-        <h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">Before a system acts, establish who has authority.</h1>
-        <p className="mt-6 text-lg leading-8 text-slate-300">TA14 examines whether a proposed consequence has sufficient <strong className="text-white">Admissible Evidence, Applicable Authority, and Established Standing</strong> to become reality NOW. Buy a defined professional review, not a predetermined answer.</p>
-        <div className="mt-8 rounded-xl border border-cyan-800 bg-cyan-950/30 p-5 text-sm leading-7 text-slate-200">Every engagement begins with a written scope agreement. Advertised prices are starting prices, not an automatic charge. No work begins until scope, delivery terms, and payment arrangements are agreed in writing.</div>
-      </div>
-      <section aria-label="Professional service offers" className="mt-14 grid gap-6 lg:grid-cols-3">
-        {offers.map(offer => <article key={offer.id} id={offer.id} className="flex flex-col rounded-2xl border border-slate-700 bg-[#0b1827] p-7">
-          <p className="text-xs font-bold tracking-widest text-cyan-300">{offer.tag}</p>
-          <h2 className="mt-4 text-2xl font-bold">{offer.name}</h2>
-          <p className="mt-4 text-3xl font-bold text-emerald-300">{offer.price}</p>
-          <p className="mt-5 leading-7 text-slate-300">{offer.description}</p>
-          <h3 className="mt-7 font-semibold">Included in the proposed scope</h3>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-300">{offer.scope.map(item => <li key={item}>{item}</li>)}</ul>
-          <p className="mt-6 text-sm leading-6 text-slate-400"><strong className="text-slate-200">Boundary:</strong> {offer.exclusions}</p>
-          <div className="mt-auto pt-8"><ProfessionalScopeLink serviceId={offer.id} serviceName={offer.name} href={`mailto:ta14admissibleexecution@gmail.com?subject=${encodeURIComponent(offer.subject)}&body=${encodeURIComponent('Please send the written scope request process for this service.\nOrganization / name:\nProposed consequence or topic:\nRelevant jurisdiction:\nDesired delivery date:')}`} className="block rounded-lg bg-cyan-300 px-5 py-4 text-center font-bold text-slate-950 hover:bg-cyan-200">Request a written paid scope →</ProfessionalScopeLink></div>
-        </article>)}
+      <section id="pathways" className={styles.section}>
+        <div className={styles.sectionIntro}><div><p className={styles.eyebrow}>CHOOSE YOUR OBJECTIVE</p><h2>Start with what you need.</h2><p>Choose an engagement pathway or describe your situation. We will confirm fit and boundaries in writing.</p></div><Art name="objectives" alt="Professional engagement objectives and paths" /></div>
+        <div className={styles.cards}>{pathways.map(([title, description, price, target]) => <a key={title} href={'#' + target} className={styles.card}><h3>{title}</h3><p>{description}</p><strong>{price}</strong><span>Explore pathway →</span></a>)}</div>
       </section>
-      <section className="mt-14 rounded-2xl border border-slate-700 p-8">
-        <h2 className="text-2xl font-bold">Explore TA14 commercial and technical pathways</h2>
-        <p className="mt-4 text-slate-300">Start with the governance question that brought you here. These resources explain the boundaries before you request a paid review.</p>
-        <ul className="mt-5 text-sm text-slate-300">
-          <li><Link href="/ai-governance/ai-agent-executed-without-authority">AI agent executed without authority</Link></li>
-          <li><Link href="/ai-governance/prove-ai-agent-action-was-authorized">Proving an AI agent action was authorized</Link></li>
-          <li><Link href="/ai-governance/ai-agent-audit-trail">AI agent audit trails and evidence</Link></li>
-          <li><Link href="/eu-ai-act/commercial">EU AI Act commercial readiness</Link></li>
-          <li><Link href="/commercial">Other commercial governance examinations</Link></li>
-          <li><Link href="/work-with-ta14">Advisory, institutional pilots and integrations</Link></li>
-          <li><Link href="/transparent-air">Transparent Air HVAC field services</Link></li>
-        </ul>
+      <section id="showrooms" className={styles.section}>
+        <div className={styles.split}><Art name="showrooms" alt="Immersive technical education showroom" /><div><p className={styles.eyebrow}>CUSTOM DIGITAL SHOWROOMS</p><h2>Your expertise. Brought to life.</h2><p>Make complex technical ideas understandable and examinable through a custom visual teaching experience.</p><ul><li>Start with agreed technical material, diagrams and audience needs.</li><li>Build an exhibit sequence, illustrations and optional interactive scenarios.</li><li>Review technical boundaries, corrections, access and delivery format.</li></ul><p>Custom showrooms are individually scoped. No predetermined findings or implied certification.</p><a className={styles.secondary} href="#inquiry">Discuss a custom showroom →</a></div></div>
       </section>
-      <section className="mt-14 rounded-2xl border border-slate-700 p-8">
-        <h2 className="text-2xl font-bold">What happens next?</h2>
-        <p className="mt-4 leading-7 text-slate-300">Send a short written description of the proposed action, relevant actors, jurisdiction, available evidence, and the decision you need examined. TA14 will confirm fit, boundaries, deliverables, fees, and payment terms in writing before accepting an engagement. Sensitive or confidential material should not be sent until an appropriate handling arrangement is agreed.</p>
-        <p className="mt-5 text-sm text-slate-400">An examination can conclude ALLOW, HOLD, DENY, or ESCALATE within its defined governance scope. It cannot grant external legal or operational authority.</p>
-        <div className="mt-6 flex flex-wrap gap-5 text-sm"><Link href="/pricing" className="text-cyan-300 underline">Explore the $149 entry examination and institutional pricing</Link></div>
+      <section id="governance" className={styles.section}>
+        <div className={styles.split}><div><p className={styles.eyebrow}>CONSEQUENCE GOVERNANCE</p><h2>Capability is not authority.</h2><p>Examine the boundary between an intelligent recommendation and a permitted action.</p><ol><li>Identify the proposed action, affected system and evidence.</li><li>Examine Admissible Evidence, Applicable Authority and Established Standing.</li><li>Define the execution boundary and examine independently observed outcomes separately.</li></ol><p>Environmental integrity and integration engagements are individually scoped.</p></div><Art name="governance" alt="Governance architecture from evidence to execution and outcome" /></div>
+        <div className={styles.note}><h3>Example: a building automation action</h3><p>A controller proposes a ventilation adjustment. Examine evidence quality, baseline conditions and authority. If required evidence is missing, the review can return HOLD. If separately authorized and executed, compare observed results with the defined outcome window. This illustrative example establishes no claim of actual execution or occupant protection.</p></div>
       </section>
+      <section id="deliverables" className={styles.section}>
+        <div className={styles.split}><Art name="deliverables" alt="Documentation and digital professional deliverables" /><div><p className={styles.eyebrow}>DELIVERABLES</p><h2>More than a presentation.</h2><ul><li><strong>Technical documentation:</strong> written examination, prospectus or illustrated teaching document.</li><li><strong>Digital experiences:</strong> showroom, exhibit series or demonstration scenario.</li><li><strong>Optional media:</strong> narration, interactive learning activities or evidence record examples.</li></ul><p>Each deliverable is included only when specified in the written scope.</p></div></div>
+      </section>
+      <section id="process" className={styles.section}>
+        <p className={styles.eyebrow}>THE ENGAGEMENT PROCESS</p><h2>From your idea to reality.</h2><Art name="process" alt="Five-step professional engagement process" />
+        <ol className={styles.steps}>{[['Inquiry','Describe the need.'],['Scope','Agree on terms.'],['Develop','Build or examine.'],['Review','Check and correct.'],['Deliver','Receive the agreed work.']].map(([name,desc]) => <li key={name}><strong>{name}</strong><span>{desc}</span></li>)}</ol>
+        <p>Work begins only after written agreement on scope, delivery and payment arrangements.</p>
+      </section>
+      <section id="pricing" className={styles.section}>
+        <p className={styles.eyebrow}>DEFINED PROFESSIONAL OFFERS</p><h2>Clear starting prices. Written scope.</h2><p>Advertised entry scopes are not automatic charges; final fees are confirmed in writing.</p>
+        <div className={styles.cards}>{offers.map(offer => <article key={offer.id} id={offer.id} className={styles.card}>
+          <p className={styles.eyebrow}>{offer.tag}</p><h3>{offer.name}</h3><strong className={styles.price}>{offer.price}</strong><p>{offer.description}</p><h4>Proposed scope</h4><ul>{offer.scope.map(item => <li key={item}>{item}</li>)}</ul><p><strong>Boundary:</strong> {offer.exclusions}</p>
+          <a href="#inquiry" className={styles.primary}>Request a written scope →</a>
+        </article>)}</div>
+        <div className={styles.note}><h3>What a review can establish</h3><p>Evidence admissibility, applicable authority and standing, a bounded ALLOW / HOLD / DENY / ESCALATE determination, findings and unresolved conditions. A review is not a legal opinion, compliance guarantee, certification, penetration test or grant of operational authority. Field inspection, licensed professionals and jurisdictional approvals remain separate. Payment never purchases a favorable result.</p></div>
+      </section>
+      <section id="inquiry" className={styles.section}>
+        <div className={styles.split}><div><Art name="get-started" alt="Welcoming professional engagement station" /><p className={styles.eyebrow}>START A CONVERSATION</p><h2>Let’s get started.</h2><p>Tell us about your organization, proposed action or subject. We’ll confirm fit, boundaries, deliverables, pricing and payment terms before work begins.</p><a className={styles.secondary} href={pdf} download>Download the complete 10-page guide (PDF)</a></div><InquiryForm /></div>
+      </section>
+      <footer className={styles.footer}><h2>Explore related pathways</h2><div className={styles.related}>
+        <Link href="/ai-governance/ai-agent-executed-without-authority">AI agent executed without authority</Link><Link href="/ai-governance/prove-ai-agent-action-was-authorized">Proving AI action authorization</Link><Link href="/ai-governance/ai-agent-audit-trail">AI agent audit trails</Link><Link href="/eu-ai-act/commercial">EU AI Act readiness</Link><Link href="/commercial">Commercial examinations</Link><Link href="/work-with-ta14">Advisory and institutional pilots</Link><Link href="/transparent-air">Transparent Air HVAC field services</Link><Link href="/pricing">Entry examination and institutional pricing</Link>
+      </div></footer>
     </div>
   </main>;
 }
