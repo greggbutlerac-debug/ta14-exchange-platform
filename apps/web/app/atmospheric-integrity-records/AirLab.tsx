@@ -2,7 +2,6 @@
 import { useState } from 'react';
 import { baseline, calculate, scenarios } from './model';
 import FundingLab from './FundingLab';
-import AirNarration from './AirNarration';
 const controls = [
   ['kw', 'Average electrical demand', 'kW', 0, 60, 0.1],
   ['btuPerHour', 'Delivered thermal output', 'BTU/h', 0, 500000, 1000],
@@ -17,7 +16,6 @@ export default function AirLab() {
   const [scenario, setScenario] = useState('nominal');
   const current=scenarios.find(s=>s.id===scenario) || scenarios[0];
   const result=calculate(input);
-  const narrative='An Atmospheric Integrity Record links atmospheric observations, equipment and electrical evidence, thermal delivery, occupancy, tariffs and operational chronology. Evidence must be attributable and fit for a particular decision. Intelligence proposes; admissible execution architecture independently examines authority, evidence and established standing. The resulting environmental outcome must be verified independently. In this simulated example, twelve point six kilowatts over eight hours costs fourteen dollars and eleven cents at fourteen cents per kilowatt hour. With forty eight occupants, the electricity cost is about three point seven cents per person hour. That is not the total cost of protection, nor does expenditure alone prove protection. The proposed public investment accountability module reconciles awarded funding, expenditure, person-hours, environmental outcomes and remaining obligations. It helps institutions prepare an evidence-supported request for independent examination, without granting entitlement or authority to charge the people served.';
   return <>
     <section className="air-section" id="economics">
       <p className="air-kicker">Energy-to-environment coupling</p>
@@ -35,6 +33,5 @@ export default function AirLab() {
       <div className="air-scenarios" role="group" aria-label="Evidence scenario">{scenarios.map(s=><button type="button" key={s.id} aria-pressed={scenario===s.id} onClick={()=>setScenario(s.id)}>{s.label}</button>)}</div>
       <div className="air-scenario-panel" aria-live="polite"><p className="air-kicker">Illustrative disposition</p><h3>{current.disposition}</h3><div className="air-grid"><article><h4>Evidence</h4><p>{current.evidence}</p></article><article><h4>Execution boundary</h4><p>{current.action}</p></article><article><h4>Consequence record</h4><p>{current.outcome}</p></article></div></div>
     </section>
-    <section className="air-section" id="narration"><h2>Listen to the record walkthrough</h2><AirNarration title="Atmospheric Integrity Record walkthrough" transcript={narrative}/></section>
   </>;
 }
