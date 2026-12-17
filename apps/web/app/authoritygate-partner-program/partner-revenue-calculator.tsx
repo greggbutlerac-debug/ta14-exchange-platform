@@ -16,14 +16,14 @@ export default function PartnerRevenueCalculator() {
   const remainder = annualGross - annualTA14Fees;
   return (
     <section className="agp-calculator" aria-labelledby="agp-calc-title">
-      <div className="agp-eyebrow">Illustrative economics</div>
+      <div className="eyebrow">Illustrative economics</div>
       <h2 id="agp-calc-title">Explore a recurring-revenue opportunity</h2>
-      <p>Adjust the assumptions to see how an optional governed-execution offering might fit your current customer base. The starting assumptions match the illustrated review prospectus. These are examples, not promised results or binding prices.</p>
+      <p>Adjust the assumptions to see how an optional governed-execution offering might fit your current customer base. The starting assumptions match the illustrated review prospectus. All figures are USD; sites may be zero to examine the fixed subscription cost. These are examples, not promised results or binding prices.</p>
       <div className="agp-range-grid">
         <label>Participating customer sites <strong>{sites}</strong>
-          <input type="range" min="1" max="500" step="1" value={sites} onChange={(e) => setSites(Number(e.target.value))} />
+          <input type="range" min="0" max="500" step="1" value={sites} onChange={(e) => setSites(Number(e.target.value))} />
         </label>
-        <label>Illustrative customer retail fee <strong>{formatMoney(retail)} / month</strong>
+        <label>Illustrative customer retail fee <strong>{formatMoney(retail)} / site / month</strong>
           <input type="range" min="49" max="499" step="10" value={retail} onChange={(e) => setRetail(Number(e.target.value))} />
         </label>
         <label>Illustrative wholesale fee <strong>{formatMoney(wholesale)} / site / month</strong>
@@ -40,7 +40,7 @@ export default function PartnerRevenueCalculator() {
         <div><span>Total illustrative TA-14 fees</span><strong>{formatMoney(annualTA14Fees)}</strong></div>
         <div><span>Revenue less TA-14 fees</span><strong>{formatMoney(remainder)}</strong></div>
       </div>
-      <p className="agp-fine">Includes the entered base partner subscription and site licensing fees. Excludes integration, deployment, support, cloud hosting, taxes, discounts, and all other costs. The remainder is not profit. Actual licensing depends on a signed agreement.</p>
+      <p className="small">Includes the entered base partner subscription and site licensing fees. Excludes integration, deployment, support, cloud hosting, taxes, discounts, and all other costs. The remainder is not profit. Actual licensing depends on a signed agreement. A negative remainder means these assumed customer revenues do not cover the entered TA-14 fees.</p>
     </section>
   );
 }
