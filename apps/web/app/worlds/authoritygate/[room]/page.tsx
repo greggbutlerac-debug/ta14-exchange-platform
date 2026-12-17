@@ -27,19 +27,24 @@ function CitadelShell({children}:{children:React.ReactNode}) {
  .ag-citadel a{color:inherit}
  .ag-citadel__top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(18px,3vw,46px);background:#081a27;border-bottom:1px solid #867353}
  .ag-citadel__top a{text-decoration:none}
- .ag-citadel__hero{position:relative;isolation:isolate}
- .ag-citadel__hero img{display:block;width:100%;height:auto;max-height:76svh;object-fit:contain;object-position:center;background:#06121c}
- .ag-citadel__lead{text-align:center;padding:clamp(24px,4vw,50px) 20px;max-width:980px;margin:auto}
- .ag-citadel__lead h1{font-size:clamp(28px,4vw,52px);margin:0 0 14px}
- .ag-citadel__lead p{line-height:1.7;font-size:clamp(16px,1.4vw,20px)}
- .ag-citadel__grid{max-width:1500px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,30px);padding:0 clamp(18px,4vw,60px) clamp(36px,5vw,70px)}
- .ag-citadel__card{display:block;overflow:hidden;text-decoration:none;background:#0b2230;border:1px solid #94774a;border-radius:12px;transition:transform .16s,border-color .16s}
- .ag-citadel__card:hover,.ag-citadel__card:focus-visible{transform:translateY(-4px);border-color:#ffe0a0;outline-offset:4px}
- .ag-citadel__card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
- .ag-citadel__cardText{padding:clamp(14px,2vw,28px)}
- .ag-citadel__cardText h2{margin:7px 0;font-size:clamp(21px,2vw,30px)}
- .ag-citadel__cardText p{line-height:1.5}
- .ag-citadel__eyebrow{font-size:13px;font-weight:700;letter-spacing:.15em;color:#e7bf73;text-transform:uppercase}
+ .ag-citadel__lobby{position:relative;isolation:isolate;min-height:calc(100svh - 59px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#06121c}
+ .ag-citadel__backdrop{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+ .ag-citadel__lobby:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(2,12,24,.02) 16%,rgba(2,12,24,.14) 44%,rgba(2,12,24,.76) 72%,#06121ce8 100%);pointer-events:none}
+ .ag-citadel__lobbyContent{width:100%;padding:clamp(16px,2.1vw,32px) clamp(14px,3.4vw,60px) clamp(20px,2.2vw,36px)}
+ .ag-citadel__lead{text-align:center;max-width:900px;margin:0 auto clamp(14px,1.6vw,25px);padding:clamp(14px,2vw,25px);background:linear-gradient(110deg,rgba(6,21,34,.9),rgba(8,29,45,.79));border:1px solid #b08b56;border-radius:16px;box-shadow:0 12px 35px #0009;backdrop-filter:blur(7px)}
+ .ag-citadel__lead h1{font-size:clamp(21px,2.2vw,34px);margin:5px 0 8px;color:#ffdfa0;text-shadow:0 2px 12px #000}
+ .ag-citadel__lead p{margin:6px 0;line-height:1.5;font-size:clamp(13px,1.2vw,17px)}
+ .ag-citadel__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.3vw,21px);max-width:1600px;margin:auto}
+ .ag-citadel__card{position:relative;display:block;aspect-ratio:1.55;min-height:126px;overflow:hidden;text-decoration:none;background:#0b2230;border:1px solid #f4c36b;border-radius:11px;box-shadow:0 8px 22px #000b;transition:transform .16s,border-color .16s}
+ .ag-citadel__card:hover,.ag-citadel__card:focus-visible{transform:translateY(-5px);border-color:#fff4cf;outline:2px solid #fff3bf;outline-offset:3px}
+ .ag-citadel__card img{display:block;width:100%;height:100%;object-fit:cover}
+ .ag-citadel__cardText{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(10px,1.4vw,21px);text-align:center;background:linear-gradient(180deg,rgba(2,12,26,.04),rgba(2,12,26,.42) 37%,rgba(2,12,26,.94));text-shadow:0 2px 7px #000}
+ .ag-citadel__cardText h2{margin:4px 0;font-size:clamp(16px,1.6vw,27px);line-height:1.13;color:#fff0cf}
+ .ag-citadel__cardText strong{font-size:clamp(12px,1vw,15px);color:#ffda82}
+ .ag-citadel__eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;color:#e7bf73;text-transform:uppercase}
+ .ag-citadel__lobbyFoot{margin:14px 0 0;text-align:center;font-size:12px;color:#d5e0e4;text-shadow:0 2px 5px #000}
+ @media(max-width:850px){.ag-citadel__lobby{min-height:calc(100svh - 58px)}.ag-citadel__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ag-citadel__card{aspect-ratio:1.8;min-height:110px}.ag-citadel__lobbyContent{padding:14px}.ag-citadel__lead{margin-bottom:12px}}
+ @media(max-width:450px){.ag-citadel__lobby{min-height:100svh}.ag-citadel__backdrop{object-position:center top}.ag-citadel__lead p{font-size:13px}.ag-citadel__card{aspect-ratio:1.25;min-height:133px}.ag-citadel__cardText h2{font-size:16px}.ag-citadel__cardText{padding:9px}.ag-citadel__eyebrow{font-size:10px}}
  .ag-citadel__detail{max-width:1050px;margin:0 auto;padding:clamp(24px,5vw,70px) clamp(18px,3vw,36px)}
  .ag-citadel__detail h1{font-size:clamp(32px,4vw,56px);margin:12px 0}
  .ag-citadel__detail p{font-size:clamp(16px,1.5vw,20px);line-height:1.75}
@@ -51,7 +56,7 @@ function CitadelShell({children}:{children:React.ReactNode}) {
  .ag-citadel__button{display:inline-block;border:1px solid #ebc077;border-radius:8px;background:#153344;padding:14px 20px;text-decoration:none;font-weight:700}
  .ag-citadel__button:hover,.ag-citadel__button:focus-visible{background:#2b5266;outline:2px solid #ffeca5;outline-offset:3px}
  .ag-citadel__bottom{padding:24px clamp(18px,4vw,60px);border-top:1px solid #536270}
- @media(max-width:720px){.ag-citadel__grid{grid-template-columns:1fr}.ag-citadel__lessons{grid-template-columns:1fr}.ag-citadel__hero img{max-height:none}.ag-citadel__top{font-size:13px}}
+ @media(max-width:720px){.ag-citadel__lessons{grid-template-columns:1fr}.ag-citadel__top{font-size:13px}}
  `}</style>
  <header className="ag-citadel__top"><Link href="/worlds/authoritygate">← AuthorityGate</Link><strong>AUTHORITYGATE™ · THE CITADEL</strong><Link href="/worlds/authoritygate/evidence">Evidence &amp; qualification</Link></header>
  {children}
@@ -60,9 +65,19 @@ function CitadelShell({children}:{children:React.ReactNode}) {
 }
 function CitadelWorld() {
  return <CitadelShell>
- <div className="ag-citadel__hero"><img src="/Authoritygate_%20The%20Golden%20Citadel.png" alt="The Golden Citadel, a futuristic authority governance institution with a monumental luminous entrance." fetchPriority="high" /></div>
- <section className="ag-citadel__lead"><p className="ag-citadel__eyebrow">AuthorityGate™ / The Citadel</p><h1>Where Capability Encounters Authority.</h1><p>Enter four educational showrooms exploring the difference between what intelligent systems can do, what they are authorized to do, what the destination actually enforces, and what can be verified afterwards.</p><p style={{fontSize:14,color:'#c1cfd3'}}>Illustrative artwork. Architectural principles and demonstrations do not establish independent certification or unrestricted production readiness.</p></section>
- <nav className="ag-citadel__grid" aria-label="Four Citadel showrooms">{citadelRooms.map(r=><Link className="ag-citadel__card" href={exhibitPath(r.id)} key={r.id}><img src={r.image} alt={r.alt} loading="lazy"/><div className="ag-citadel__cardText"><span className="ag-citadel__eyebrow">Room {r.number}</span><h2>{r.name}</h2><p>{r.headline}</p><strong>Enter showroom →</strong></div></Link>)}</nav>
+ <section className="ag-citadel__lobby" aria-label="The Citadel grand entrance and four showrooms">
+ <img className="ag-citadel__backdrop" src="/Authoritygate_%20The%20Golden%20Citadel.png" alt="The Golden Citadel, a monumental futuristic authority governance institution." fetchPriority="high" />
+ <div className="ag-citadel__lobbyContent">
+ <div className="ag-citadel__lead"><p className="ag-citadel__eyebrow">AuthorityGate™ / The Citadel</p><h1>Where Capability Encounters Authority.</h1><p>Four doors. Four independent examinations of what an intelligent system may do, what the destination enforces, and what evidence remains afterward.</p></div>
+ <nav className="ag-citadel__grid" aria-label="Enter one of the four Citadel showrooms">
+ {citadelRooms.map(r=><Link className="ag-citadel__card" href={exhibitPath(r.id)} key={r.id} aria-label={'Enter Room '+r.number+': '+r.name}>
+ <img src={r.image} alt={r.alt} loading="eager"/>
+ <span className="ag-citadel__cardText"><span className="ag-citadel__eyebrow">Room {r.number}</span><h2>{r.name}</h2><strong>Enter showroom →</strong></span>
+ </Link>)}
+ </nav>
+ <p className="ag-citadel__lobbyFoot">Illustrative artwork and education, not independent software qualification or production certification. <Link href="/worlds/authoritygate/evidence">Examine public evidence and limitations →</Link></p>
+ </div>
+ </section>
  </CitadelShell>;
 }
 function CitadelExhibit({room}:{room:(typeof citadelRooms)[number]}) {
