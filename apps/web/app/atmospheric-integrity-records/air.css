@@ -84,3 +84,20 @@
 .air-learning-transition a{display:inline-block;margin-top:12px;font-weight:700;color:#f1d59f}
 @media(max-width:640px){.air-learning-transition{grid-template-columns:1fr}.air-learning-transition>div{padding:16px}.air-funding-figure figcaption{padding:10px 13px;font-size:12px}.air-narration-controls button{flex:1;min-width:68px}}
 @media print{.air-funding-figure,.air-narration-player,.air-learning-transition>div{background:#fff;box-shadow:none;border:1px solid #999}.air-funding-figure figcaption{background:#fff}.air-narration-controls,.air-narration-info,.air-narration-status{display:none}.air-funding-chapter{break-before:page}.air-learning-transition{grid-template-columns:1fr}}
+
+/* Continuous edge-to-edge teaching journey: only the artwork bleeds to the
+   viewport edges; captions, text and controls retain comfortable gutters. */
+.air-page{--air-gutter:clamp(12px,2vw,32px)}
+.air-shell{width:100%;max-width:none;padding-inline:var(--air-gutter)}
+.air-hero,.air-domain-grid .air-exhibit-art,.air-funding-figure{margin-inline:calc(-1 * var(--air-gutter));border-inline:0;border-radius:0;box-shadow:none}
+.air-hero figcaption,.air-domain-grid .air-exhibit-art span,.air-funding-figure figcaption{padding-inline:var(--air-gutter)}
+.air-domain-grid{display:flex;flex-direction:column;gap:clamp(42px,6vw,84px)}
+.air-domain-grid .air-domain-chapter{min-width:0;padding:0;border:0;border-radius:0;background:none;scroll-margin-top:20px}
+.air-domain-grid .air-exhibit-art{margin-bottom:0}
+.air-domain-grid .air-exhibit-art img,.air-funding-figure img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+.air-domain-chapter .air-exhibit-lesson>p{font-size:clamp(16px,1.6vw,20px);margin-bottom:14px}
+.air-narration-player{max-width:none}
+.air-learning-transition{grid-template-columns:1fr}
+.air-hero-lesson{margin-bottom:clamp(35px,5vw,65px)}
+@media(max-width:560px){.air-shell{width:100%;padding-inline:var(--air-gutter)}}
+@media print{.air-hero,.air-domain-grid .air-exhibit-art,.air-funding-figure{margin-inline:0}.air-domain-chapter{break-before:page}}
