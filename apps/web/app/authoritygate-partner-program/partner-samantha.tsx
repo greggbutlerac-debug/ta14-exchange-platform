@@ -44,9 +44,9 @@ export default function PartnerSamantha({title,narration,learned,next}:{title:st
   };
   const toggle=()=>{if(state==="idle")start();else if(state==="playing"){window.speechSynthesis.pause();setState("paused");}else{window.speechSynthesis.resume();setState("playing");}};
   return <div className="agp-guide" aria-label={"Samantha narration for "+title}>
-    <div className="agp-guide-heading"><div><div className="eyebrow">Samantha · Exhibit narration</div><h4>{title}</h4></div><div className="agp-guide-controls"><button type="button" onClick={toggle} disabled={!supported} aria-label={(state==="idle"?"Play":state==="playing"?"Pause":"Resume")+" Samantha narration: "+title}>{state==="idle"?"▶ Listen":state==="playing"?"Ⅱ Pause":"▶ Resume"}</button><button type="button" onClick={stop} disabled={!supported||state==="idle"} aria-label={"Stop Samantha narration: "+title}>■ Stop</button></div></div>
-    <p className="agp-voice-status" aria-live="polite">{!supported?"Audio is not supported in this browser.":error || (voiceName&&!/samantha/i.test(voiceName)?"English voice fallback: "+voiceName:"Samantha · manual playback")}</p>
-    <p className="agp-transcript">{narration}</p>
+    <div className="agp-narration-row"><div className="agp-guide-heading"><div className="eyebrow">Samantha · Exhibit narration</div><div className="agp-guide-controls"><button type="button" onClick={toggle} disabled={!supported} aria-label={(state==="idle"?"Play":state==="playing"?"Pause":"Resume")+" Samantha narration: "+title}>{state==="idle"?"▶ Listen":state==="playing"?"Ⅱ Pause":"▶ Resume"}</button><button type="button" onClick={stop} disabled={!supported||state==="idle"} aria-label={"Stop Samantha narration: "+title}>■ Stop</button></div>
+    <p className="agp-voice-status" aria-live="polite">{!supported?"Audio is not supported in this browser.":error || (voiceName&&!/samantha/i.test(voiceName)?"English voice fallback: "+voiceName:"Samantha · manual playback")}</p></div>
+    <p className="agp-transcript">{narration}</p></div>
     <aside className="agp-learning" aria-label={"Learning transition after "+title}><div><div className="eyebrow">What we just learned</div><p>{learned}</p></div><div><div className="eyebrow">What we're about to learn</div><p>{next}</p></div></aside>
   </div>;
 }
