@@ -1,7 +1,6 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import FundingExhibits from './FundingExhibits';
 import { annualExample, deliveryMetrics, evidence, fundingScenarios, illustrativeDelivery, reconcileFunding, type FundingInput } from './fundingModel';
 
 const formatMoney=(cents:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2,minimumFractionDigits:0}).format(cents/100);
@@ -49,8 +48,7 @@ export default function FundingLab(){
       limitations:['No actual award, source records, equipment or occupants represented','Estimates and simulated coverage are not verified outcomes','Unspent funding is not automatically transferable','No individual charges, eligibility determination or payment authority','No certification or health assurance']};
     const url=URL.createObjectURL(new Blob([JSON.stringify(packet,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='TA14-AIR-Illustrative-Public-Investment-Dossier.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setExported(true);
   }
-  return <section className="air-section air-investment" id="funding">
-    <FundingExhibits/>
+  return <section className="air-section air-investment" id="funding-reconciliation">
     <div className="air-lab-heading" id="funding-lab"><p className="air-kicker">Interactive annual reconciliation · fictional public campus</p><h3>Build the case for the next investment.</h3><p>Change the hypothetical ledger and examine the remaining funding gap. Review dispositions are educational; they do not approve reimbursement, determine eligibility or transmit a financial request.</p></div>
     <div className="air-dossier">
       <div className="air-dossier-top"><div><p className="air-kicker">Illustrative funding record</p><h3>Public investment reconciliation</h3><p>Annual period · USD · No real grant or measurements</p></div><span className="air-dossier-status" data-hold={blocked.size>0}>{status}</span></div>
