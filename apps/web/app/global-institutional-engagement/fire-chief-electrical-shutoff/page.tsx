@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import ConsequenceLab from '../../components/ConsequenceLab';
+import FireChiefSamantha, { FireChiefBridge } from './FireChiefSamantha';
 
 const institutionalTimeline=[['15 Sep 2026','ALN → TA-14','Michael Bordenaro invites TA-14 to a practical ALN web discussion.'],['17 Sep 2026','ALN → TA-14','Fire-chief electrical shutoff proposed as a step-by-step sandbox/workshop case for Kimon and possible NIST handoff.'],['17 Sep 2026','TA-14 → ALN','TA-14 accepts the bounded scenario and corrects the proposed date to Thursday, September 24.'],['18 Sep 2026','ALN → TA-14 + ONUMA','Michael confirms September 24 and adds Kimon to align the technical handoff toward NIST / ASHRAE.'],['24 Sep 2026 · 3 PM ET','WORKING SESSION','30-minute discussion + 30-minute workshop planned around authority-bound electrical shutoff.']];
 const chain=[
@@ -38,6 +39,7 @@ function Exhibit({ index, hero = false }: { index: number; hero?: boolean }) {
       <img src={'/' + encodeURIComponent(exhibit.file)} alt={exhibit.title + '. Educational illustration of the fire-chief shutoff case; conceptual, not an operational integration.'} loading={hero ? 'eager' : 'lazy'} />
     </a>
     <figcaption><span>{exhibit.title}</span><p>{exhibit.lesson}</p><small>CONCEPTUAL WORKSHOP ILLUSTRATION · NOT OPERATIONAL ENDORSEMENT</small></figcaption>
+    <FireChiefSamantha index={index} mode="exhibit" />
   </figure>;
 }
 
@@ -45,12 +47,15 @@ export const metadata={title:'Fire Chief Electrical Shutoff Sandbox | TA-14',des
 export default function Page(){return <main className="p"><div className="s">
 <nav><Link className="brand" href="/"><b>TA-14</b> AUTHORITY</Link><Link href="/global-institutional-engagement">GLOBAL INSTITUTIONAL ENGAGEMENT</Link><Link href="/global-institutional-engagement/responder-connection-boundary">CNS/CP × RESPONDER BOUNDARY</Link></nav>
 <Exhibit index={0} hero />
+<FireChiefBridge index={0} />
 <header><p className="eye">REUSABLE EXECUTION-AUTHORITY SANDBOX · ALN × ONUMA × TA-14</p><h1>The fire chief is the fire chief.<br/><em>Is the shutoff authorized now?</em></h1><p className="lead">Identity is necessary. Role is necessary. Neither, by itself, proves that a consequential electrical command is authorized for this asset, this condition and this moment. This sandbox isolates the missing transition from recognized authority to admissible execution.</p><div className="workshop-download"><Link href="/global-institutional-engagement/fire-chief-electrical-shutoff/workshop-brief.pdf">DOWNLOAD TECHNICAL WORKSHOP BRIEF (PDF) ↓</Link><span>Four-page workshop reference · five illustrations displayed in this room</span></div><div className="rule"><small>THE PRACTICAL QUESTION</small><b>How do we prove that the person who may authorize electrical shutoff is not only authentic, but currently and explicitly bound to this exact consequence before the electricity is turned off?</b></div></header>
 <section><div className="definition"><small>WHAT IS TA-14?</small><strong>TA-14 governs the boundary between a proposed consequence and reality by determining whether that consequence has <em>ADMISSIBLE EVIDENCE, APPLICABLE AUTHORITY, and ESTABLISHED STANDING</em> to become reality NOW.</strong><Link className="definition-link" href="/consequence-boundary">RUN THE GENERAL CONSEQUENCE BOUNDARY →</Link></div></section>
 <Exhibit index={1} />
+<FireChiefBridge index={1} />
 <section className="workshop"><p className="eye">24 SEP 2026 · 3 PM ET · WORKSHOP OPERATING SURFACE</p><h2>One asset. One proposed consequence. One reconstructable decision.</h2><div className="workshop-grid"><article><b>WORKSHOP CASE</b><p>Fire Chief / Electrical Shutoff</p></article><article><b>ONUMA ASSET</b><p>EISO-1 · ONUMA ID 3254365</p></article><article><b>PROPOSED ACTION</b><p>OPEN_POWER_DISCONNECT</p></article><article><b>WORKING PARTIES</b><p>Asset Leadership Network × ONUMA × TA-14</p></article></div><div className="run"><b>LIVE RUN ORDER</b><p>01 REQUEST → 02 ONUMA REALITY → 03 AUTHORITY + EVIDENCE TEST → 04 DETERMINATION → 05 CHANGED CONDITION → 06 REVALIDATION → 07 COMMIT → 08 EXECUTION / REFUSAL → 09 OUTCOME RECORD</p></div><p className="note">The workshop does not assume that a digital request, role assertion, or successful command path establishes authority to physically disconnect power. The examination asks what must be established before the consequence is eligible to execute.</p></section>
 <section><p className="eye">WHAT TA-14 BOLTS ON TO</p><h2>Keep the operating systems. Govern the consequence.</h2><div className="grid four"><article><b>ASSET / BIM / CMMS</b><p>Identifies the building, space, equipment and affected electrical asset.</p></article><article><b>IDENTITY / TRUST</b><p>Establishes who the fire chief or authorized delegate is and the asserted role.</p></article><article><b>BMS / CONTROLS / AI</b><p>Provides operational state, automation, recommendations or the physical command path.</p></article><article><b>TA-14 EXECUTION BOUNDARY</b><p>Tests evidence, continuity, scope, binding and current authority before consequence.</p></article></div></section>
 <Exhibit index={2} />
+<FireChiefBridge index={2} />
 <section><p className="eye">THE WORKSHOP QUESTION</p><h2>What changes when the request is real enough to cause consequence?</h2><div className="question-grid"><article><b>REQUEST</b><p>The Fire Chief requests electrical isolation.</p></article><article><b>REALITY</b><p>ONUMA identifies EISO-1 / 3254365 and exposes the available asset and operating context.</p></article><article><b>BOUNDARY</b><p>TA-14 asks whether this exact consequence has ADMISSIBLE EVIDENCE, APPLICABLE AUTHORITY and ESTABLISHED STANDING to become reality NOW.</p></article><article><b>RESPONSE</b><p>ALLOW, HOLD, DENY or ESCALATE — with the reason and evidence state preserved.</p></article></div></section>
 <section className="band"><div className="in"><p className="eye">STEP-BY-STEP WORKSHOP CASE</p><h2>Walk into the sandbox with one consequential action.</h2><div className="steps">
 <article><span>T₀</span><h3>FIRE CONDITION</h3><p>A condition is reported that may require electrical isolation.</p></article>
@@ -63,6 +68,7 @@ export default function Page(){return <main className="p"><div className="s">
 <article><span>T₆</span><h3>OUTCOME</h3><p>Preserve what physically happened. Restoration requires its own current authority chain.</p></article>
 </div></div></section>
 <Exhibit index={3} />
+<FireChiefBridge index={3} />
 <ConsequenceLab eyebrow="LIVE SHUTOFF CONSEQUENCE LAB" title="Change one authority condition. Watch the shutoff decision respond." intro="Begin with identity, role, scope, asset, condition, currentness and commit binding established. Break any one predicate before the electrical command and inspect the governed determination." actionLabel="CHANGE ONE MATERIAL CONDITION →" allowReason="Present evidence and bounded authority support eligibility to proceed to the exact protected shutoff commit. Outcome evidence is still required." conditions={[
 {id:'identity',label:'IDENTITY',question:'Is the requesting party the identified fire chief or authorized delegate?',healthy:'ESTABLISHED',failed:'UNRESOLVED',failure:'HOLD',failureReason:'Identity is no longer sufficiently established for this consequence.'},
 {id:'role',label:'ROLE',question:'Does that identity presently hold the relevant role?',healthy:'CURRENT',failed:'NOT CURRENT',failure:'DENY',failureReason:'The asserted role does not presently support this action.'},
