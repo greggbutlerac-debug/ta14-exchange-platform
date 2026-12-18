@@ -24,6 +24,7 @@ export default function CorpusIntegrityPage() {
       <div style={{ maxWidth: 1380, margin: '0 auto' }}>
         <nav style={{ display: 'flex', gap: 18, flexWrap: 'wrap', marginBottom: 44 }}>
           <Link href="/foundation/public-corpus">← Public Corpus</Link>
+          <Link href="/foundation/public-corpus/publications">External publication reconciliation</Link>
           <Link href="/foundation">Foundation</Link>
           <Link href="/registry">Registry</Link>
           <Link href="/workspace">Open Exchange</Link>
@@ -77,7 +78,7 @@ export default function CorpusIntegrityPage() {
         <section style={{ padding: 30, border: '1px solid #28556f', borderRadius: 24, background: 'linear-gradient(145deg,rgba(11,37,55,.96),rgba(5,18,30,.96))' }}>
           <div style={eyebrow}>ENGINE BOUNDARY</div>
           <h2 style={{ fontSize: 34, margin: '10px 0' }}>Integrity is a continuing condition, not a one-time cleanup.</h2>
-          <p style={{ lineHeight: 1.7, opacity: .75 }}>This first engine audits structured identity, source coverage, required provenance fields, and state consistency. The next layer should perform scheduled external-link verification, DOI resolution checks, repository reachability, patent-source reconciliation, and historical snapshots so corpus health itself becomes replayable evidence.</p>
+          <p style={{ lineHeight: 1.7, opacity: .75 }}>This engine audits structured identity, source coverage, required provenance fields, and state consistency. These checks do not establish external completeness. Inspect the publication continuity registry for external-source reconciliation and unresolved obligations. Scheduled link checks and independent evidence retrieval remain separate requirements.</p>
           <p style={{ marginBottom: 0, fontWeight: 800 }}>No admissible evidence. No admissible execution.</p>
         </section>
       </div>
