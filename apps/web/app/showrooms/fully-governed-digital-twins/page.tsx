@@ -117,7 +117,7 @@ export default function FGDTShowroom(){
   </section>
   <section className="fgdt-pad fgdt-overview"><h2>The three foundations of independent determination</h2><p>A proposed consequence must be examined against the evidence that supports it, the authority that governs it, and the standing of the requester.</p><div className="fgdt-foundations"><div><h3>Admissible Evidence (AE)</h3><p>Is the evidence reliable, current, relevant and adequate for this consequence?</p></div><div><h3>Applicable Authority (AA)</h3><p>Which current permission, rule or limitation actually governs this asset and action?</p></div><div><h3>Established Standing (ES)</h3><p>Does this particular requester have the delegated right to invoke that authority within scope?</p></div></div><p>AuthorityGate™ represents the independent execution boundary. Reality Execution Records (RER) preserve the chain of determination, release or refusal and observed consequence. Recursive Consequence Governance re-examines subsequent actions when new outcomes create obligations.</p></section>
   <p role="status" className="fgdt-pad fgdt-audio-status">{audioMessage}</p>
-  {exhibits.map((name,i)=>{const detail=exhibitLessons[i];const words=[name, 'What you are seeing. '+detail.see, 'How governance works. '+detail.explain, 'Practical example. '+detail.example, 'What we learned. '+detail.take, 'Next. '+detail.next].join(' ');return
+  {exhibits.map((name,i)=>{const detail=exhibitLessons[i];const words=[name, 'What you are seeing. '+detail.see, 'How governance works. '+detail.explain, 'Practical example. '+detail.example, 'What we learned. '+detail.take, 'Next. '+detail.next].join(' ');return (
    <article className="fgdt-exhibit" key={name} id={'exhibit-'+(i+1)}>
     <header className="fgdt-pad fgdt-exhibit-title"><span>EXHIBIT {String(i+1).padStart(2,'0')} / 18</span><h2>{name}</h2></header>
     <figure className="fgdt-exhibit-art">
@@ -129,7 +129,7 @@ export default function FGDTShowroom(){
      </div><p className="fgdt-narration-time">Approximately {Math.max(1,Math.ceil(words.split(/\s+/).length/155))} min</p></div><div className="fgdt-transcript"><h3>What you’re seeing</h3><p>{detail.see}</p><h3>How governance works</h3><p>{detail.explain}</p><div className="fgdt-example"><h3>Practical example</h3><p>{detail.example}</p></div></div>
     </div>
     <div className="fgdt-transition fgdt-pad"><div><h4>What we just learned</h4><p>{detail.take}</p></div><div><h4>What we’re about to learn</h4><p>{detail.next}</p><a href={i<17?'#exhibit-'+(i+2):'#lab'}>Continue →</a></div></div>
-   </article>})}
+   </article>);})}
   <section id="lab" className="fgdt-pad fgdt-section">
    <p className="fgdt-kicker">Interactive synthetic examination</p><h2>Can the twin act?</h2><p>Follow the same hypothetical outdoor-air damper request through eight distinct governance situations. Choose a scenario and compare the evidence, current authority, requester standing and destination conditions. The result distinguishes an independent determination from release and from actual consequence verification.</p><p className="fgdt-disclaimer">This is fixed, browser-only educational logic using hypothetical values. It is not connected to AuthorityGate software, a BMS or physical equipment, and does not establish the correct settings for any actual building.</p>
    <div className="fgdt-lab">
