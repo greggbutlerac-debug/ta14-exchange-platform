@@ -27,6 +27,7 @@ const chain = [
 
 const links = [
   {href:'/environmental-integrity-governance',title:'Environmental Integrity Governance',desc:'Examine the governance layer connecting environmental observations to accountable decisions.'},
+  {href:'/atmospheric-integrity-records',title:'Atmospheric Integrity Records (AIR)',desc:'Examine an illustrative AIR record linking atmospheric conditions, mechanical and electrical evidence, thermal output, occupancy and electricity cost per person-hour.'},
   {href:'/environmental-records',title:'Atmospheric and Environmental Records',desc:'Explore provenance, preservation, continuity and evidence limitations.'},
   {href:'/global-institutional-engagement/united-states-epa-indoor-air/school-air-quality-governance',title:'School Air: The Execution Boundary',desc:'Follow a hypothetical ventilation decision when outdoor wildfire smoke changes before execution.'},
   {href:'/showrooms/school-air-quality-governance',title:'School Air Quality Governance · Eight-Image Showroom',desc:'Explore the existing visual examination of monitoring, admissible evidence, authorized intervention and verified outcome.'},
