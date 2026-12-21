@@ -234,13 +234,9 @@ export default function FGDTShowroom(){
   {exhibits.map(([name,n1,n2,n3,n4,lesson,learned],i)=>
    <article className="fgdt-exhibit" key={name} id={'exhibit-'+(i+1)}>
     <header className="fgdt-pad fgdt-exhibit-title"><span>EXHIBIT {String(i+1).padStart(2,'0')} / 18</span><h2>{name}</h2></header>
-    <div className={'fgdt-illustration fgdt-tone-'+(i%4)} role="img" aria-label={[n1,n2,n3,n4].join(' → ')}>
-     <div className="fgdt-illustration-in">
-      <p className="fgdt-diagram-label">{i===9?'Possible decision results':'Conceptual governance pathway'}</p>
-      <div className={'fgdt-nodes '+(i===9?'fgdt-dispositions':'')}>{[n1,n2,n3,n4].map((node,j)=><div className="fgdt-node-wrap" key={node}>{j>0&&i!==9&&<span className="fgdt-arrow" aria-hidden="true">→</span>}<div className={'fgdt-node fgdt-node-'+j}><span className="fgdt-step" aria-hidden="true">{i===9?['✓','Ⅱ','×','↗'][j]:String(j+1).padStart(2,'0')}</span><strong>{node}</strong></div></div>)}</div>
-      <div className="fgdt-diagram-note">{learned}</div>
-     </div>
-    </div>
+    <figure className="fgdt-exhibit-art">
+     <img src={'/fgdt/exhibit-'+String(i+1).padStart(2,'0')+'.webp'} alt={name+': '+[n1,n2,n3,n4].join(' → ')+'. '+learned} width={i>=10&&i<=13?1672:1344} height={i>=10&&i<=13?941:756} loading="lazy" decoding="async"/>
+    </figure>
     <div className="fgdt-pad fgdt-narration">
      <div><h3>Guided narration</h3><p>Samantha when installed; English fallback.</p><div className="fgdt-audio-controls">
       {audio?.id===i?<><button onClick={togglePause}>{audio.state==='playing'?'Pause':'Resume'}</button><button onClick={stop}>Stop</button></>:<button onClick={()=>listen(i,name+'. '+lesson+' '+learned)}>▶ Listen</button>}
@@ -286,7 +282,7 @@ export default function FGDTShowroom(){
   </section>
   <footer className="fgdt-pad fgdt-footer">
    <h2>Architecture and examination resources</h2><div className="fgdt-links"><a href="/worlds/authoritygate">AuthorityGate™ →</a><a href="/showrooms/fully-governed-building-automation">Fully Governed Building Automation →</a><a href="/showrooms/recursive-consequence-governance">Recursive Consequence Governance →</a><a href="/indoor-air-governance">Indoor Air Quality Governance →</a><a href="/showrooms/fully-governed-autonomy-institute">Fully Governed Autonomy Institute →</a><a href="/showrooms">All TA-14 showrooms →</a></div>
-   <p>FGDT showroom review v0.1. This is an independent TA-14 architectural teaching and commercial-development proposal, not an independently certified implementation or an operational deployment. Concept illustration and synthetic outputs only. Research citations and full exhibit artwork are subject to final editorial and technical review.</p>
+   <p>FGDT showroom review v0.2. This is an independent TA-14 architectural teaching and commercial-development proposal, not an independently certified implementation or an operational deployment. All artwork is conceptual educational illustration, not operational screenshots or evidence of qualification. Synthetic outputs are illustrative. Research citations and readiness claims remain subject to final editorial and technical review.</p>
    <strong>TA-14 AUTHORITY GOVERNANCE INSTITUTION</strong>
   </footer>
  </main>;
