@@ -103,7 +103,7 @@ export default function FGDTShowroom(){
   </nav>
   <header className="fgdt-hero">
    <div className="fgdt-pad fgdt-hero-copy">
-    <p className="fgdt-kicker">TA-14 Authority Governance Institution · Review edition</p>
+    <p className="fgdt-kicker">TA-14 Authority Governance Institution · Educational showroom</p>
     <h1>Fully Governed<br/><em>Digital Twins.</em></h1>
     <p className="fgdt-lead">From physical reality to verified consequence.</p>
     <p>Intelligence proposes. Authority authorizes. Reality verifies.</p><p className="fgdt-hero-intro">A digital twin may model and optimize a building. TA-14’s proposed Fully Governed Digital Twin architecture establishes an independent boundary between that intelligence and real-world consequences — then requires the outcome to be independently observed.</p>
@@ -170,7 +170,7 @@ export default function FGDTShowroom(){
   </section>
   <footer className="fgdt-pad fgdt-footer">
    <h2>Architecture and examination resources</h2><div className="fgdt-links"><a href="/worlds/authoritygate">AuthorityGate™ →</a><a href="/showrooms/fully-governed-building-automation">Fully Governed Building Automation →</a><a href="/showrooms/recursive-consequence-governance">Recursive Consequence Governance →</a><a href="/indoor-air-governance">Indoor Air Quality Governance →</a><a href="/showrooms/fully-governed-autonomy-institute">Fully Governed Autonomy Institute →</a><a href="/showrooms">All TA-14 showrooms →</a></div>
-   <p>FGDT showroom review v0.3. This is an independent TA-14 architectural teaching and commercial-development proposal, not an independently certified implementation or an operational deployment. All artwork is conceptual educational illustration, not operational screenshots or evidence of qualification. Synthetic outputs are illustrative. Research citations and readiness claims remain subject to final editorial and technical review.</p>
+   <p>FGDT showroom v0.3. This is an independent TA-14 architectural teaching and commercial-development proposal, not an independently certified implementation or an operational deployment. All artwork is conceptual educational illustration, not operational screenshots or evidence of qualification. Synthetic outputs are illustrative. Architecture and software qualification remain distinct; any actual implementation requires separate examination.</p>
    <strong>TA-14 AUTHORITY GOVERNANCE INSTITUTION</strong>
   </footer>
  </main>;
