@@ -77,6 +77,12 @@ const foundationDomains = [
     text: "Declared claims, explicit non-claims, limitations, disputes, objections, corrections, superseded versions, and challenge routes.",
     href: "/registry/about",
   },
+  {
+    code: "13",
+    title: "Management Systems to Governed Consequences",
+    text: "A public educational showroom examining how management-system obligations relate to independently governed execution. Not a conformity or deployment approval.",
+    href: "/showrooms/management-systems-to-governed-consequences",
+  },
 ];
 
 const corpusRoutes = [
