@@ -1,3 +1,5 @@
+import type { InquiryService } from './inquiry-model';
+
 export const offers = [
   {
     id: 'ai',
@@ -29,6 +31,4 @@ export const offers = [
     exclusions: 'Training materials are educational and do not confer credentials, certification, or institutional endorsement.',
     subject: 'Private Institutional Teaching Room — paid scope request',
   },
-];
-
-
+] satisfies Array<{ id: InquiryService; name: string; price: string; tag: string; description: string; scope: string[]; exclusions: string; subject: string }>;
