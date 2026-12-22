@@ -31,3 +31,10 @@ reports unavailable observations as unknown rather than treating them as zero.
 Regression: run npm test -- publication-continuity.test.ts, npm run typecheck,
 and npm run build before merge. Confirm the prior corpus records and ordering
 are preserved and the new links resolve in the preview.
+
+## PCR-003 evidence admission and scope
+- Fixed policy TA14_ORCID_ALL_VERSIONS_V1: Zenodo query `creators.orcid:0009-0009-9526-9734` with `all_versions=true`; ORCID public works endpoint for that same ORCID. Validate the live service query semantics before admitting real evidence. The normalized projection includes only established Zenodo version DOIs; concept DOI roles must be separately evidenced.
+- Record the source-reported total and contiguous zero-based page offsets, source counts, projected counts, unique archived raw-response paths and SHA-256 digests. The total and projection must reconcile. Missing pages, invalid records or duplicate DOI identities cannot establish absence.
+- Independent examiner must rehash raw bytes, verify retrieval URLs and actual scope, validate source authority and exact DOI/ORCID mapping, and reproduce the normalized projection. Put their evidence reference and review date in the separate PUBLICATION_ADMISSIONS list, bound to snapshotDigest of the exact JSON projection (including coverage). No automatic authenticity or independence claim is made by the engine. The engine checks admission and manifest consistency; it does not fetch or rehash remote archives.
+- The engine checks predecessor cycles across institutional and external declarations and conflicts between independent source metadata. Conflicts keep the overall state HOLD even when an exact DOI match is observed.
+- No real snapshots or admissions are included in this increment. Synthetic fixture admissions are test-only.
