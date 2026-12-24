@@ -34,11 +34,9 @@ export default function AuthorityGateEvidence(){
         <Link href={section.href} style={{color:'#89dbed',fontWeight:700}}>{section.label} →</Link>
       </section>)}
       <section style={{borderTop:'1px solid #36505e',marginTop:42,paddingTop:24}}>
-        <h2>Public implementation references</h2>
-        <p>A public reviewer can inspect the bounded challenge's actual server and database source. These are implementation references, not independent certification reports. The links follow the public main branch; a formal examination must bind its evidence to an exact commit and deployment.</p>
+        <h2>Registered architecture references</h2>
+        <p>The registered architecture references below provide institutional context. Detailed implementation evidence is subject to controlled disclosure. These references do not constitute independent certification.</p>
         <ul style={{lineHeight:2}}>
-          <li><a href={source+'apps/web/app/api/afa-eaba-challenge/route.ts'} style={{color:'#89dbed'}}>Server-side challenge, effect observation and receipts</a></li>
-          <li><a href={source+'supabase/migrations/20260920130851_ta14_afa_eaba_challenge_durable_effect_sink.sql'} style={{color:'#89dbed'}}>Database effect gate migration</a></li>
           <li><Link href="/admissible-federation-architecture" style={{color:'#89dbed'}}>AFA architecture — registered RC1</Link></li>
           <li><Link href="/execution-authority-boundary-architecture" style={{color:'#89dbed'}}>EABA architecture — registered RC1</Link></li>
         </ul>
