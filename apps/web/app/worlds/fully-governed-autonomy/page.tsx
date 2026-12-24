@@ -1,3 +1,42 @@
-import WorldLobby from '../WorldLobby';
-export const metadata={title:"Fully Governed Autonomy | TA-14 Exchange"};
-export default function Page(){return <WorldLobby title={"Fully Governed Autonomy"} image={"Futuristic Governed Autonomy Architecture (1).png"} links={[["Institute & founding charter","/showrooms/fully-governed-autonomy-institute"],["Justified autonomy","/showrooms/justified-autonomy"],["Governed continuity","/showrooms/governed-continuity"],["Governance commissioning","/showrooms/governance-commissioning"]]} side="left"/>}
+import InstitutionRoom from "../../institution/InstitutionRoom";
+
+export const metadata = {
+  title: "Fully Governed Systems"
+};
+
+export default function Page() {
+  return (
+    <InstitutionRoom
+      title="Fully Governed Systems"
+      description="Explore the architectures governing autonomy, execution and consequence."
+      image="/Futuristic%20Governed%20Autonomy%20Architecture%20%281%29.png"
+      back="/institution/ai-and-governed-systems"
+      doors={[
+  {
+    "title": "Fully Governed Autonomy Institute",
+    "description": "From capability to permission.",
+    "href": "/showrooms/fully-governed-autonomy-institute",
+    "image": "/Fully%20Governed%20Autonomy%20Institute%20Atrium.png"
+  },
+  {
+    "title": "Fully Governed Digital Twins",
+    "description": "Intelligence proposes. Authority authorizes. Reality verifies.",
+    "href": "/showrooms/fully-governed-digital-twins",
+    "image": "/fgdt/hero.webp"
+  },
+  {
+    "title": "Fully Governed Building Automation",
+    "description": "The evolution of intelligent and smart buildings.",
+    "href": "/showrooms/fully-governed-building-automation",
+    "image": "/Governed%20Automation_%20Intelligent%20Buildings.png"
+  },
+  {
+    "title": "AuthorityGate",
+    "description": "Independent governance at the execution boundary.",
+    "href": "/worlds/authoritygate",
+    "image": "/TA-14%20AuthorityGate_%20Neon%20Portal%20Lobby.png"
+  }
+]}
+    />
+  );
+}

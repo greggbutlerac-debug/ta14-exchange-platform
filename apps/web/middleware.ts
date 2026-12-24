@@ -43,6 +43,24 @@ export async function middleware(request: NextRequest) {
   // authentication is unavailable or intentionally absent.
   if (
     request.nextUrl.pathname === "/" ||
+    request.nextUrl.pathname === "/connect" ||
+    request.nextUrl.pathname === "/institution/ai-and-governed-systems" ||
+    request.nextUrl.pathname === "/institution/environmental-human-integrity" ||
+    request.nextUrl.pathname === "/institution/research-standards-education" ||
+    request.nextUrl.pathname === "/institution/commercial-global-engagement" ||
+    request.nextUrl.pathname === "/worlds/ai-governance" ||
+    request.nextUrl.pathname === "/worlds/fully-governed-autonomy" ||
+    request.nextUrl.pathname === "/worlds/authoritygate" ||
+    request.nextUrl.pathname === "/worlds/authoritygate/citadel" ||
+    request.nextUrl.pathname === "/worlds/authoritygate/citadel-consequence-governance" ||
+    request.nextUrl.pathname === "/worlds/authoritygate/citadel-protected-execution" ||
+    request.nextUrl.pathname === "/worlds/authoritygate/citadel-evidence-authority-standing" ||
+    request.nextUrl.pathname === "/worlds/authoritygate/citadel-execution-boundary" ||
+    request.nextUrl.pathname === "/worlds/authoritygate/laboratory" ||
+    request.nextUrl.pathname === "/worlds/authoritygate/vault" ||
+    request.nextUrl.pathname === "/worlds/authoritygate/exchange" ||
+    request.nextUrl.pathname === "/worlds/authoritygate/evidence" ||
+    request.nextUrl.pathname === "/execution-authority-infrastructure/integration-boundary" ||
     request.nextUrl.pathname === FRONT_DOOR_PREVIEW ||
     request.nextUrl.pathname === ARCHITECTURE_SHOWROOM ||
     request.nextUrl.pathname.startsWith(`${ARCHITECTURE_SHOWROOM}/`) ||

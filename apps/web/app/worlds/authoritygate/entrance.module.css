@@ -1,0 +1,87 @@
+
+.entrance {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  background: #061320 url("/TA-14%20AuthorityGate_%20Neon%20Portal%20Lobby.png") center/cover no-repeat;
+  color: white;
+}
+.nav {
+  padding: 18px 24px;
+}
+.nav a, .evidence {
+  display: inline-block;
+  background: #071b2aee;
+  border: 1px solid #c9aa65;
+  border-radius: 7px;
+  color: #ffe2a2;
+  padding: 10px 16px;
+  text-decoration: none;
+}
+.bottom {
+  margin-top: auto;
+  padding: 20px 4vw 24px;
+  text-align: center;
+}
+.bottom h1 {
+  font-size: clamp(22px, 2.5vw, 38px);
+  color: #ffe2a2;
+  text-shadow: 0 2px 12px #000;
+  margin: 0 0 18px;
+}
+.doors {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 14px;
+}
+.door {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 155px;
+  height: 22vh;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid #c9aa65;
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  color: white;
+}
+.caption {
+  width: 100%;
+  padding: 28px 10px 12px;
+  background: linear-gradient(transparent,#031321f5 45%);
+}
+.caption strong {
+  display: block;
+  color: #ffe2a2;
+  font-size: clamp(14px,1.3vw,21px);
+}
+.caption span {
+  display: block;
+  font-size: 13px;
+  margin-top: 5px;
+}
+.door:hover, .door:focus-visible {
+  outline: 2px solid #ffe2a2;
+  outline-offset: 3px;
+}
+.evidence {
+  margin-top: 14px;
+}
+@media(max-width: 800px) {
+  .entrance {
+    background-size: auto 55vh;
+    background-position: center top;
+  }
+  .bottom {
+    padding-top: 28vh;
+  }
+  .doors {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
