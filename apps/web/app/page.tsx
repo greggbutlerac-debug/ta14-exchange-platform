@@ -39,6 +39,7 @@ export default function Home() {
       <nav className="utility" aria-label="Institutional navigation">
         <Link href="/foundation">About TA-14</Link>
         <Link href="/showrooms">Showroom Library</Link>
+        <Link href="/ambassadors">International Ambassador Hall</Link>
         <Link href="/connect">Contact</Link>
       </nav>
 
