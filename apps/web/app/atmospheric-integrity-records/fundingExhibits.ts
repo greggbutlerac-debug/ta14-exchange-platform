@@ -1,0 +1,48 @@
+/** One educational sequence. All illustration files are owner-uploaded public assets. */
+export const fundingExhibits = [
+  {
+    id:'public-investment', title:'Public investment. Publicly accountable outcomes.',
+    file:'Public investment powers accountable infrastructure (1).png',
+    alt:'A civic funding institution authorizes investment in a building with exposed mechanical systems; an evidence trail leads from the occupied building to an outcome evidence dossier.',
+    lesson:'Public investment must be connected to what the infrastructure actually delivers. A building can preserve a defensible record of the resources entrusted to it, the services delivered and the obligations still requiring investment.',
+    narration:'Welcome to public investment and infrastructure accountability. Imagine a school, hospital, library, airport or another public-facing facility receiving resources to improve its environment. The award, the physical work, the electricity consumed, the atmospheric observations and the service delivered are not separate stories. They belong in one traceable record. Building owners, engineers, technology providers, operators, independent examiners and funding authorities all have complementary responsibilities. Atmospheric Integrity Records are intended to connect the evidence, not to grant entitlement to funding. This pathway is about institutional stewardship, not charging individuals for breathing.',
+    learned:'The institution is accountable for public resources and environmental service. A funding record must explain the relationship between investment, evidence and outcomes.',
+    next:'Follow the award through approved scope, invoices, payments and the actual installation. Separate supported costs from unresolved expenditure.',
+  },
+  {
+    id:'traceable-expenditure', title:'Follow the public money.',
+    file:'Traceable funding to equipment.png',
+    alt:'A chain of funding award, approved scope, invoice and payment, asset and work record leads to installed HVAC equipment; an amber branch identifies unreconciled expenditure.',
+    lesson:'Link the award and approved cost categories to documented expenditures, payment records, asset identity and actual work. Unreconciled expenditure stays visible rather than disappearing into a reported total.',
+    narration:'A funding award establishes the applicable purpose, reporting period, eligible scope and restrictions. The building must connect each claimed expenditure to invoices, payment evidence, the assets or services purchased, acceptance records and the dates on which work occurred. An invoice or payment shows that a transaction was recorded; it does not independently establish that equipment works or that an environmental condition improved. Unsupported or duplicate costs remain separate and require reconciliation. This is how a building gives the funder a traceable explanation of what was spent and what is still unresolved.',
+    learned:'Documented expenditure is not the same as verified performance. Unreconciled items and funding restrictions are retained for independent review.',
+    next:'Measure electricity input, thermal delivery, occupancy and atmospheric conditions over compatible boundaries to explain the environmental service and its energy cost.',
+  },
+  {
+    id:'measure-delivery', title:'Measure what was delivered.',
+    file:'Classroom HVAC measurement cross-section.png',
+    alt:'Classroom and connected HVAC equipment, with electrical kW and kWh, thermal BTU per hour and kW, occupancy person-hours and atmospheric observations; electricity cost divided by person-hours gives cost per person-hour.',
+    lesson:'Connect calibrated atmospheric, mechanical and electrical observations with energy, thermal output, tariff and person-hours. Electricity cost per person-hour is an institutional accounting metric, not a bill to occupants or proof of protection.',
+    narration:'Electricity demand is measured in kilowatts and energy in kilowatt-hours. Delivered thermal power may be measured in B T U per hour and converted to thermal kilowatts. Preserve equipment boundaries, synchronized measurements, tariffs and the duration and aggregate occupancy of the service. In our fictional annual example, six hundred thousand kilowatt-hours at fourteen point eight cents per kilowatt-hour equals eighty-eight thousand eight hundred dollars. Dividing by two point four million person-hours gives three point seven cents of electricity expenditure per person-hour. This does not include every cost of environmental service and does not establish individual exposure or health protection. Atmospheric observations and independent outcome evidence are separate, essential parts of the account.',
+    learned:'Physical performance and expenditure can be compared only when evidence and reporting periods align. Cost, coverage and health outcomes must not be conflated.',
+    next:'Distinguish an achieved environmental outcome from one that was not achieved or cannot yet be established.',
+  },
+  {
+    id:'independent-outcome', title:'Independently verify the outcome.',
+    file:'Independent verification of atmospheric outcomes.png',
+    alt:'A building-side operational record and independent measurement station preserve three outcome classifications: achieved, not achieved, and not established.',
+    lesson:'An independently examined outcome is classified against declared applicable criteria and evidence. Preserve achievement, observed failure and insufficient evidence as different states.',
+    narration:'A building may have spent its entire award, installed new equipment and generated impressive reports without establishing whether the intended environmental outcome was achieved. Independent outcome examination is therefore necessary. Use attributable measurements, appropriate criteria, documented calibration, uncertainty, continuity and the actual scope of service. The record must preserve three distinct findings: achieved, when sufficient evidence supports the specified outcome; not achieved, when the evidence shows the specified outcome was not met; and not established, when evidence is missing or insufficient. Missing evidence is neither success nor demonstrated failure. The obligation to protect people remains, and the parties responsible for evaluating and correcting conditions must remain identifiable.',
+    learned:'An expenditure record or a dashboard is not independent proof of protection. Unachieved and unestablished outcomes must remain visible with their evidence boundaries.',
+    next:'Carry unresolved obligations into a costed corrective plan, reconcile other available funds and establish a conditional request for the next investment.',
+  },
+  {
+    id:'justify-investment', title:'Justify the next investment.',
+    file:'Evidence-Backed Infrastructure Investment Exhibit.png',
+    alt:'A corrective building upgrade plan shows 135,000 dollars of requirements minus 15,000 dollars of potentially reusable balance, yielding a conditional 120,000 dollar funding gap, subject to funding authority review.',
+    lesson:'Use established outcomes and unresolved obligations to prepare a costed corrective scope. Money that remains unspent may not be transferable. A conditional funding gap is an evidence-supported request, not a payment authorization.',
+    narration:'The accountability cycle continues when the first award is reconciled. In the illustrative dossier, five hundred thousand dollars was awarded and four hundred eighty-five thousand dollars was documented as spent, leaving fifteen thousand dollars unspent. The costed corrective scope is one hundred thirty-five thousand dollars. If the funding authority permits the remaining balance to be reused for that purpose, the conditional new funding gap is one hundred twenty thousand dollars. If reuse is not permitted and no other funds are committed, the gap is one hundred thirty-five thousand dollars. Every actual request must preserve the evidence, limitations, costs, funding terms, non-duplicated commitments and remaining environmental obligations. Evidence supports the request. The applicable authority decides. Now test the fictional ledger yourself.',
+    learned:'The building can substantiate what it received, spent, delivered and still needs. Eligibility and allocation require independent examination and an applicable funding authority’s decision.',
+    next:'Enter the interactive laboratory. Change funding balances, expenditure, remedial costs and the evidence scenarios to see how the dossier responds.',
+  },
+] as const;
