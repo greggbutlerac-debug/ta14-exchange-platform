@@ -59,5 +59,144 @@ const exhibits = [
     "Shared learning can coexist with independent standing and explicit authority boundaries."
   ]
 ];
-const panel = {padding:24,border:'1px solid #426477',borderRadius:14,margin:'20px 0',background:'#102733',color:'#f1f5f7'};
-export default function Page() { return <main style={{maxWidth:1100,margin:'auto',padding:'32px 20px',lineHeight:1.65}}><header><p>TA-14 AUTHORITY GOVERNANCE INSTITUTION · MICHIGAN AMBASSADOR</p><h1>Sandrea (Sandy) West · Michigan</h1><h2>Governed Enterprise Continuity — Protecting Crew, Value and Legacy</h2><p>Published with Sandrea (Sandy) West’s approval. This honorary, voluntary ambassador appointment preserves IKG’s independence and does not establish a commercial partnership or authority to bind TA-14.</p><p><a href="/TA14_MI_Ambassador_Sandrea_West_v0.3_Private_Review%20(1).pdf">Read the ten-page approved companion PDF (v0.3)</a></p><p>Eight guided exhibits. Read the introduction, explore the visual, listen to Samantha and review the lesson before moving forward.</p></header>{exhibits.map(([file,title,preview,narration,lesson],i)=><section key={file} style={{margin:'48px 0'}}><div style={panel}><p>EXHIBIT {String(i+1).padStart(2,'0')} / 08 · WHAT WE ARE ABOUT TO LEARN</p><h2>{title}</h2><p>{preview}</p></div><img src={'/'+encodeURIComponent(file)} alt={title+' — illustrative exhibit'} style={{width:'100%',height:'auto',borderRadius:12,display:'block'}}/><p>Illustrative educational material.</p><Samantha text={'Exhibit '+(i+1)+'. '+title+'. '+narration+' What we just learned: '+lesson}/><p>{narration}</p><div style={panel}><h3>What we just learned</h3><p>{lesson}</p>{i<exhibits.length-1?<><h3>Coming next</h3><p>{exhibits[i+1][1]}</p></>:<><h3>Next: Independent review challenge</h3><p>Apply evidence, authority and standing to hypothetical decisions.</p></>}</div></section>)}<section style={panel}><h2>Connect with Sandrea (Sandy) West</h2><p>Sandy Clarity · Founder, The Infinite Knowledge Group · Governed Enterprise Continuity (GEC)</p><p><a style={{color:'#8ee5ff'}} href="https://infinite-knowledge-group.lovable.app/" target="_blank" rel="noopener noreferrer">The Infinite Knowledge Group — website</a></p><p><a style={{color:'#8ee5ff'}} href="https://www.linkedin.com/in/sandrea-w-b9925a2a7" target="_blank" rel="noopener noreferrer">Sandrea (Sandy) West — LinkedIn</a></p><p><a style={{color:'#8ee5ff'}} href="https://buy.stripe.com/7sY5kCbbr6oE6AMdQwcfK09" target="_blank" rel="noopener noreferrer">$150 48-Hour Exit Readiness Diagnostic — independent paid service (external checkout)</a></p><p>External resources are independently operated. TA-14 does not sell, administer or endorse this independent service.</p></section><footer>Publication approved by Sandrea (Sandy) West.</footer></main>; }
+export default function Page() {
+  return (
+    <main className="sandy-showroom">
+      <style>{`
+        .sandy-showroom {
+          background: #050c18;
+          color: #edf1f8;
+          min-height: 100vh;
+          line-height: 1.8;
+        }
+        .sandy-nav {
+          padding: 20px 4%;
+          font-size: 12px;
+          letter-spacing: 2px;
+          color: #e4c17b;
+        }
+        .sandy-artwork {
+          display: block;
+          width: 100%;
+          height: auto;
+        }
+        .sandy-copy {
+          max-width: 1050px;
+          margin: auto;
+          padding: 40px 6% 60px;
+        }
+        .sandy-copy h1,
+        .sandy-copy h2,
+        .sandy-copy h3 {
+          color: #f4d698;
+        }
+        .sandy-copy h1 {
+          font-size: clamp(30px,4vw,48px);
+        }
+        .sandy-copy h2 {
+          font-size: clamp(25px,3vw,38px);
+        }
+        .sandy-copy p {
+          font-size: 17px;
+          color: #d4deeb;
+        }
+        .sandy-label {
+          color: #d4af69;
+          font-size: 12px;
+          letter-spacing: 2px;
+        }
+        .sandy-lesson {
+          border-top: 1px solid #92764a;
+          margin-top: 30px;
+          padding-top: 20px;
+        }
+        .sandy-showroom a {
+          color: #f4d698;
+          overflow-wrap: anywhere;
+        }
+        .sandy-exhibit {
+          border-bottom: 1px solid #403a30;
+        }
+      `}</style>
+
+      <nav className="sandy-nav">
+        <a href="/ambassadors">
+          INTERNATIONAL AMBASSADOR HALL
+        </a>
+        <span> / MICHIGAN</span>
+      </nav>
+
+      {exhibits.map(([file,title,preview,narration,lesson],i)=>(
+        <article key={file} className="sandy-exhibit">
+          <img
+            className="sandy-artwork"
+            src={'/'+encodeURIComponent(file)}
+            alt={title+' - illustrative exhibit'}
+            loading={i===0?'eager':'lazy'}
+          />
+
+          <div className="sandy-copy">
+
+            {i===0 && (
+              <header>
+                <div className="sandy-label">
+                  TA-14 AUTHORITY GOVERNANCE INSTITUTION
+                </div>
+                <h1>Sandrea (Sandy) West</h1>
+                <h2>Michigan Ambassador</h2>
+                <h3>Governed Enterprise Continuity — Protecting Crew, Value and Legacy</h3>
+                <p>Published with Sandrea (Sandy) West’s approval. This honorary, voluntary ambassador appointment preserves IKG’s independence and does not establish a commercial partnership or authority to bind TA-14.</p>
+                <p>
+                  <a href="/TA14_MI_Ambassador_Sandrea_West_v0.3_Private_Review%20(1).pdf">
+                    Read the ten-page approved companion PDF (v0.3)
+                  </a>
+                </p>
+              </header>
+            )}
+
+            <div className="sandy-label">
+              EXHIBIT {String(i+1).padStart(2,'0')} / 08
+            </div>
+
+            <h2>{title}</h2>
+            <p>{preview}</p>
+
+            <Samantha text={'Exhibit '+(i+1)+'. '+title+'. '+narration+' What we just learned: '+lesson}/>
+
+            <p>{narration}</p>
+
+            <div className="sandy-lesson">
+              <h3>What we just learned</h3>
+              <p>{lesson}</p>
+              {i<exhibits.length-1 && (
+                <>
+                  <h3>Coming next</h3>
+                  <p>{exhibits[i+1][1]}</p>
+                </>
+              )}
+              <small>Illustrative educational material.</small>
+            </div>
+          </div>
+        </article>
+      ))}
+
+      <section className="sandy-copy">
+        <h2>Connect with Sandrea (Sandy) West</h2>
+        <p>Sandy Clarity · Founder, The Infinite Knowledge Group · Governed Enterprise Continuity (GEC)</p>
+
+        <p><a href="https://infinite-knowledge-group.lovable.app/" target="_blank" rel="noopener noreferrer">The Infinite Knowledge Group — website</a></p>
+
+        <p><a href="https://www.linkedin.com/in/sandrea-w-b9925a2a7" target="_blank" rel="noopener noreferrer">Sandrea (Sandy) West — LinkedIn</a></p>
+
+        <p><a href="https://buy.stripe.com/7sY5kCbbr6oE6AMdQwcfK09" target="_blank" rel="noopener noreferrer">$150 48-Hour Exit Readiness Diagnostic — independent paid service (external checkout)</a></p>
+
+        <p>External resources are independently operated. TA-14 does not sell, administer or endorse this independent service.</p>
+
+        <footer>
+          <p>Publication approved by Sandrea (Sandy) West.</p>
+          <a href="/ambassadors">Return to International Ambassador Hall</a>
+        </footer>
+      </section>
+    </main>
+  );
+}

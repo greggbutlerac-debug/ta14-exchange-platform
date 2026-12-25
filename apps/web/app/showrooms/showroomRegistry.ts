@@ -80,6 +80,8 @@ export const showroomRooms=[
 ['Michael Bordenaro','/showrooms/michael-bordenaro','PEOPLE & PRACTITIONERS','practitioner buildings'],
 ['John Kay · Career Tribute','/showrooms/john-kay','PEOPLE & PRACTITIONERS','John Kay career tribute healthy homes indoor air quality building science education leadership Contractor Nation CN Air Group'],
 ['Lisa Greenfield','/showrooms/lisa-greenfield','PEOPLE & PRACTITIONERS','indoor air quality schools education AAA assess address assure Center for Green Schools USGBC'],
+['Rajneesh Sheth - India Ambassador','/showrooms/rajneesh-sheth','PEOPLE & PRACTITIONERS','VEORA Labs enterprise AI governance professional leadership India ambassador'],
+['Sandrea West - Michigan Ambassador','/showrooms/sandy-clarity','PEOPLE & PRACTITIONERS','The Infinite Knowledge Group governed enterprise continuity Michigan ambassador'],
 ['Bruno Tudal','/showrooms/bruno-tudal','PEOPLE & PRACTITIONERS','France indoor air practitioner'],
 ['Steven Stobo · WeRAI','/showrooms/steven-stobo-werai','PEOPLE & PRACTITIONERS','WeRAI AHIA human router AI'],
 ['Geoff Crawford','/showrooms/eight24-solutions/geoff-crawford','PEOPLE & PRACTITIONERS','Eight24 HVAC training'],
