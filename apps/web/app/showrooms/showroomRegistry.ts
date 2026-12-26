@@ -13,6 +13,9 @@ export const showroomCollections=[
 ] as const;
 
 export const showroomRooms=[
+
+['Admissible Computation Architecture (ACA) · Data Center Research','/showrooms/aca-data-center-research','GOVERNANCE & ARCHITECTURES','13 illustrated research exhibits, Samantha browser narration, interactive computational economics calculator, research prospectus v0.4, computational commitment, energy and environmental attribution, proposed independent examination; no measured facility savings or third-party validation claimed'],
+
 ['Fully Governed Digital Twins (FGDT) · From Physical Reality to Verified Consequence','/showrooms/fully-governed-digital-twins','GOVERNANCE & ARCHITECTURES','18 illustrated educational exhibits, guided narration, independent admissible execution authority, synthetic examination, Reality Execution Records, recursive consequence governance, illustrative economics and partner inquiry; not implementation conformity or production qualification'],
 ['Independent HVAC Diagnostic Determination · TA14-IHDD-001','/showrooms/ihdd','BUILDINGS & HVAC','Enterprise Presentation Edition v1.1 · eight illustrated guided exhibits, nine existing artworks, 21-page PDF, Samantha narration, TA-14 Academy free learning, structured independent HVAC evidence examination, governed execution, verification and bounded pilot; commercial concept, no validated service outcomes'],
 ['Admissible Machine-Speed Governance Architecture · AMSGA','/showrooms/amsga','GOVERNANCE & ARCHITECTURES','TA14-AMSGA-001 v2.1 · eight exhibits · narration · Zenodo DOI 10.5281/zenodo.24868441 · 20 proposed requirements · 52 unexamined protocols'],
