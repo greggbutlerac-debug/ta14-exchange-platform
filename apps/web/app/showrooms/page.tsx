@@ -7,7 +7,7 @@ import {showroomCollections as collections, showroomRooms as registeredRooms} fr
 import {fgegEducationalRoom} from './fgegEducationalRoom';
 
 // Educational directory entry only; the canonical registry remains unchanged.
-const rooms = registeredRooms.some(room => room[1] === fgegEducationalRoom[1])
+const rooms = registeredRooms.some(room => String(room[1]) === fgegEducationalRoom[1])
   ? registeredRooms
   : [fgegEducationalRoom, ...registeredRooms];
 
