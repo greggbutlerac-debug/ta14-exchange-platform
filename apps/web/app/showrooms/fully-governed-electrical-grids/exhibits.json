@@ -1,0 +1,152 @@
+[
+  {
+    "id": "01",
+    "title": "Fully Governed Electrical Grids",
+    "image": "fgeg-01-entrance.webp",
+    "narration": "Electricity connects essential services. Intelligence can improve decisions, but making a decision is not permission to impose its consequences. This research asks how evidence, authority and standing can be established before discretionary electrical commitments and effects.",
+    "lesson": "Capability is not authority.",
+    "next": "Eight Architectural Boundaries",
+    "note": "Conceptual infrastructure illustration. The gateway concerns discretionary proposals; it is not a physical grid protection device.",
+    "nextId": "02"
+  },
+  {
+    "id": "02",
+    "title": "Eight Architectural Boundaries",
+    "image": "fgeg-02-architectural-boundaries.webp",
+    "narration": "Governance is not one approval screen. Evidence, authority and standing, determination, resource commitment, execution, consequence, protection and federation are eight distinct boundaries. Each has a different responsibility; validity in one does not establish validity in another.",
+    "lesson": "Separate responsibilities before integrating them.",
+    "next": "Admissible Evidence",
+    "note": "",
+    "nextId": "03"
+  },
+  {
+    "id": "03",
+    "title": "Admissible Evidence",
+    "image": "fgeg-03-admissible-evidence.webp",
+    "narration": "A measurement is useful only within its declared scope. Provenance, continuity, uncertainty and unresolved contradictions matter. Forecasts are predictions, not observations of present reality.",
+    "lesson": "Available data is not automatically admissible evidence.",
+    "next": "Applicable Authority",
+    "note": "The charts and dashboard readings are illustrative, not collected measurements or performance evidence.",
+    "nextId": "04"
+  },
+  {
+    "id": "04",
+    "title": "Applicable Authority",
+    "image": "fgeg-04-applicable-authority.webp",
+    "narration": "An effect may be technically feasible but outside the authority of the requesting party. Applicable instruments, conflicts and revocation must be considered within the declared scope. The intelligence proposing the effect cannot create its own authority.",
+    "lesson": "Authority must come from outside the proposal.",
+    "next": "Established Standing",
+    "note": "",
+    "nextId": "05"
+  },
+  {
+    "id": "05",
+    "title": "Established Standing",
+    "image": "fgeg-05-established-standing.webp",
+    "narration": "Standing concerns who may act in a particular capacity and relationship. A verified identity alone does not establish standing for every proposed effect. Delegation must remain bounded, with present standing established separately from equipment readiness.",
+    "lesson": "Identity and standing are distinct.",
+    "next": "Independent Determination",
+    "note": "",
+    "nextId": "06"
+  },
+  {
+    "id": "06",
+    "title": "Independent Determination",
+    "image": "fgeg-06-independent-determination.webp",
+    "narration": "Evidence, applicable authority and established standing are separate predicates. An independent determination evaluates them for the exact proposed discretionary effect. Only a valid ALLOW supports that effect. HOLD, DENY and ESCALATE remain distinct dispositions; inappropriate restraint must also be examined.",
+    "lesson": "Permission is effect-specific.",
+    "next": "Electrical Resource Commitment",
+    "note": "The arrows are illustrative. Evidence, authority and standing are separate predicates that must each be established; one does not establish another. A valid ALLOW is limited to the declared effect and does not prove execution.",
+    "nextId": "07"
+  },
+  {
+    "id": "07",
+    "title": "Electrical Resource Commitment",
+    "image": "fgeg-07-resource-commitment.webp",
+    "narration": "A recommendation is not a reservation. A reservation is not physical execution. Available capacity alone does not establish allocation authority. Resource obligations must be recorded and reconciled when their state becomes uncertain.",
+    "lesson": "Commitment creates obligations.",
+    "next": "Protected Execution",
+    "note": "Available and reserved capacity are conceptual states; the artwork is not a capacity or operating-status report.",
+    "nextId": "08"
+  },
+  {
+    "id": "08",
+    "title": "Protected Execution",
+    "image": "fgeg-08-protected-execution.webp",
+    "narration": "Conditions can change after approval. The proposed execution boundary preserves the binding to the declared effect and applicable present conditions. A command acknowledgment is not independent evidence that an effect occurred.",
+    "lesson": "Past permission does not establish present admissibility.",
+    "next": "Consequence Governance",
+    "note": "Approval and acknowledgment are not proof of a safe or completed effect. The scene depicts the proposed boundary, not an approved operating procedure.",
+    "nextId": "09"
+  },
+  {
+    "id": "09",
+    "title": "Consequence Governance",
+    "image": "fgeg-09-consequence-governance.webp",
+    "narration": "Independent observation may reveal a difference between expected and actual outcomes. Unresolved corrective obligations remain visible rather than disappearing when a command is acknowledged.",
+    "lesson": "Execution is not closure.",
+    "next": "Independent Protection",
+    "note": "The charts are illustrative, not observed grid performance. Independent consequence evidence is necessary to determine closure.",
+    "nextId": "10"
+  },
+  {
+    "id": "10",
+    "title": "Independent Protection",
+    "image": "fgeg-10-independent-protection.webp",
+    "narration": "Existing qualified electrical protection must remain independent of the proposed discretionary governance architecture. Recovery and emergency scope require qualified review. This research prescribes neither protective settings nor operational procedures.",
+    "lesson": "Governance must not interfere with protection.",
+    "next": "Infrastructure Federation",
+    "note": "The protection devices are symbolic. No protective settings, wiring, timing or operational procedures are prescribed.",
+    "nextId": "11"
+  },
+  {
+    "id": "11",
+    "title": "Infrastructure Federation",
+    "image": "fgeg-11-infrastructure-federation.webp",
+    "narration": "Infrastructure domains retain their own authority and evidence. A valid decision in one domain cannot automatically grant permission in another. Linked commitments and dependencies require reconciliation rather than automatic transfer of permission.",
+    "lesson": "Federation is not authority transfer.",
+    "next": "Electrical Grids and Data Centers",
+    "note": "The infrastructure domains and benefits are conceptual aims, not evidence of achieved reliability or deployed federation.",
+    "nextId": "12"
+  },
+  {
+    "id": "12",
+    "title": "Electrical Grids and Data Centers",
+    "image": "fgeg-12-electrical-grids-and-data-centers.webp",
+    "narration": "Admissible Computation Architecture addresses computational proposals. Fully Governed Data Centers addresses facility resources, and Fully Governed Electrical Grids addresses electrical allocation and commitments. Each domain retains its own authority. The interface is a research proposal, not a deployed integration.",
+    "lesson": "Justified computation does not guarantee electrical resource availability.",
+    "next": "Synthetic Research Environment",
+    "note": "This interface is a proposed research boundary, not an implemented integration or compliance claim.",
+    "nextId": "13"
+  },
+  {
+    "id": "13",
+    "title": "Synthetic Research Environment",
+    "image": "fgeg-13-synthetic-research-environment.webp",
+    "narration": "Four matched comparison arms illustrate how a research hypothesis could be evaluated: existing controls, technical feasibility, bounded delegation and the proposed FGEG architecture. These are conceptual comparison arms, not descriptions of all current grid practice. No live grid or measured results are represented.",
+    "lesson": "A hypothesis is not a result.",
+    "next": "Independent Examination",
+    "note": "The four panels are proposed comparisons; the experimental-results display is fictional. No measured research results are presented.",
+    "nextId": "14"
+  },
+  {
+    "id": "14",
+    "title": "Independent Examination",
+    "image": "fgeg-14-independent-examination.webp",
+    "narration": "Independent examination declares acceptance criteria, observes outcomes and documents findings. PASS requires evidence; FAIL records a discrepancy; NOT RUN means no execution evidence exists. Uncertainty remains unresolved. This educational exhibit does not report completed formal examinations.",
+    "lesson": "Claims cannot exceed evidence.",
+    "next": "Future of Governed Infrastructure",
+    "note": "This fictional illustration describes an examination concept, not a photograph of a real examination or a validated laboratory.",
+    "nextId": "15"
+  },
+  {
+    "id": "15",
+    "title": "Future of Governed Infrastructure",
+    "image": "fgeg-15-future-of-governed-infrastructure.webp",
+    "narration": "The research vision is infrastructure where capability, permission and verified consequences are distinguished. Qualified engineering review, independent examination and operational validation are separate steps. This illustration is a possible future, not a deployed system.",
+    "lesson": "Research readiness is not deployment readiness.",
+    "next": null,
+    "note": "A possible future vision; not evidence of a deployed or validated governed grid.",
+    "nextId": ""
+  }
+]

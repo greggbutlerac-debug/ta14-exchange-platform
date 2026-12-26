@@ -1,0 +1,33 @@
+.fgeg-room {--ink:#f2f5f3;--muted:#b4c5ce;--gold:#e3bc72;--panel:#122331;background:#08151f;color:var(--ink);min-height:100vh;font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+.fgeg-room * {box-sizing:border-box}
+.fgeg-room a {color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.fgeg-room .fgeg-shell {max-width:1280px;margin:auto;padding:clamp(16px,3vw,44px)}
+.fgeg-room .fgeg-nav,.fgeg-room .fgeg-controls,.fgeg-room .fgeg-related {display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.fgeg-room .fgeg-nav {justify-content:space-between;margin-bottom:32px}
+.fgeg-room .fgeg-label {color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:.09em;font-weight:650}
+.fgeg-room h1 {font-size:clamp(34px,5vw,72px);line-height:1.08;letter-spacing:-.025em;margin:12px 0}
+.fgeg-room h2 {font-size:clamp(26px,3vw,42px);line-height:1.18;margin:8px 0 20px}
+.fgeg-room p {margin:12px 0;max-width:82ch}
+.fgeg-room .fgeg-status {background:#2f281e;border-left:4px solid var(--gold);padding:14px 18px;margin:26px 0;color:#ffe1a9}
+.fgeg-room .fgeg-intro {font-size:clamp(17px,2vw,21px);color:var(--muted)}
+.fgeg-room .fgeg-index {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:24px 0 40px}
+.fgeg-room .fgeg-index a {border:1px solid #304654;background:var(--panel);padding:10px 13px;border-radius:6px;text-decoration:none;color:var(--ink)}
+.fgeg-room .fgeg-exhibit {scroll-margin-top:24px;border-top:1px solid #425864;padding:36px 0 40px}
+.fgeg-room .fgeg-art {display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;background:#06101a;border:1px solid #405363;border-radius:7px;margin:0}
+.fgeg-room .fgeg-reading {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.50fr);gap:24px;align-items:start;margin-top:20px}
+.fgeg-room .fgeg-takeaway {border-left:3px solid var(--gold);background:var(--panel);padding:14px 20px;color:var(--ink)}
+.fgeg-room .fgeg-takeaway p {font-size:21px;font-weight:650;margin:4px 0}
+.fgeg-room .fgeg-muted {color:var(--muted);font-size:14px}
+.fgeg-room button,.fgeg-room .fgeg-button {border:1px solid #d7ae66;background:#203543;color:var(--ink);padding:10px 15px;font:inherit;font-weight:600;border-radius:6px;cursor:pointer;text-decoration:none}
+.fgeg-room button:hover,.fgeg-room a:hover {color:#fff}
+.fgeg-room :focus-visible {outline:3px solid #ffdc99;outline-offset:3px}
+.fgeg-room footer {border-top:1px solid #425864;padding:24px 0}
+@media(max-width:720px){.fgeg-room .fgeg-reading {grid-template-columns:1fr;gap:12px}.fgeg-room .fgeg-nav {justify-content:flex-start}.fgeg-room .fgeg-index {grid-template-columns:1fr}.fgeg-room .fgeg-exhibit {padding:24px 0 30px}.fgeg-room .fgeg-art {border-radius:3px}}
+
+.fgeg-room .fgeg-note{max-width:100%;background:#152b3b;border-left:3px solid #83bce5;padding:12px 16px;margin:12px 0;color:var(--ink);font-size:15px}
+.fgeg-room .fgeg-voice-notice:empty{display:none}
+.fgeg-room .fgeg-controls button{min-height:44px}
+
+.fgeg-room .fgeg-directory{margin:24px 0;border:1px solid #304654;border-radius:6px;background:var(--panel);padding:12px 16px}
+.fgeg-room .fgeg-directory summary{cursor:pointer;font-weight:650;color:var(--gold)}
+.fgeg-room .fgeg-directory .fgeg-index{margin:16px 0 4px}
