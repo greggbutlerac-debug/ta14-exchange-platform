@@ -19,7 +19,7 @@ export default function Page() {
         },
         {
           title: "Fully Governed Systems",
-          description: "Justified autonomy, governed digital twins, building automation, data centers and independent execution governance.",
+          description: "Justified autonomy, governed digital twins, building automation, data centers, electrical grids and independent execution governance.",
           image: "/Futuristic%20Governed%20Autonomy%20Architecture%20(1).png",
           href: "/worlds/fully-governed-autonomy"
         }
