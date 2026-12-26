@@ -3,7 +3,13 @@ import Link from 'next/link';
 import AcaResearchEntrance from '../components/AcaResearchEntrance';
 import {useMemo,useState} from 'react';
 
-import {showroomCollections as collections, showroomRooms as rooms} from './showroomRegistry';
+import {showroomCollections as collections, showroomRooms as registeredRooms} from './showroomRegistry';
+import {fgegEducationalRoom} from './fgegEducationalRoom';
+
+// Educational directory entry only; the canonical registry remains unchanged.
+const rooms = registeredRooms.some(room => room[1] === fgegEducationalRoom[1])
+  ? registeredRooms
+  : [fgegEducationalRoom, ...registeredRooms];
 
 const collectionCounts=Object.fromEntries(collections.map(([name])=>[name,rooms.filter(r=>r[2]===name).length]));
 export default function Showrooms(){
