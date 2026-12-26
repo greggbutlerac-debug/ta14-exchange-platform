@@ -25,6 +25,12 @@ export default function Page() {
     "image": "/showrooms/fully-governed-data-centers/fgdc-01-entrance.webp"
   },
   {
+    "title": "Fully Governed Electrical Grids",
+    "description": "Research candidate: evidence, authority and standing before discretionary electrical commitments.",
+    "href": "/showrooms/fully-governed-electrical-grids",
+    "image": "/showrooms/fully-governed-electrical-grids/fgeg-01-entrance.webp"
+  },
+  {
     "title": "Fully Governed Digital Twins",
     "description": "Intelligence proposes. Authority authorizes. Reality verifies.",
     "href": "/showrooms/fully-governed-digital-twins",
