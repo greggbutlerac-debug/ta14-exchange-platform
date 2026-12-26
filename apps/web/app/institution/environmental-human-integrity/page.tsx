@@ -28,6 +28,12 @@ export default function Page() {
                 "description": "Create, examine and interpret environmental records.",
                 "image": "/Environmental%20Atmospheric%20Monitoring%20Landscape.png",
                 "href": "/environmental-records"
+        },
+        {
+                "title": "Atmospheric Integrity Records (AIR)",
+                "description": "Connect atmospheric evidence, delivered environmental service, energy and accountable outcomes.",
+                "image": "/Environmental%20Atmospheric%20Monitoring%20Landscape.png",
+                "href": "/atmospheric-integrity-records"
         }
 ]}
     />
