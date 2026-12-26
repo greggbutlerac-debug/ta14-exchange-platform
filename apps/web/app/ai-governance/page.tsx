@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AcaResearchEntrance from '../components/AcaResearchEntrance';
 
 export const metadata = {
   title: "AI Governance | TA-14 Exchange",
@@ -175,6 +176,10 @@ export default function AiGovernancePage() {
             </Link>
           </div>
         </div>
+      </section>
+
+      <section aria-label="Admissible computation research showroom">
+        <div><AcaResearchEntrance /></div>
       </section>
 
       <section className="px-6 py-16 sm:px-10 lg:px-16">
