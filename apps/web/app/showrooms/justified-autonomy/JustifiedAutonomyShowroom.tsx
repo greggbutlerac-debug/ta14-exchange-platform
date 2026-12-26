@@ -210,7 +210,8 @@ export default function JustifiedAutonomyShowroom(){
   return <main className="ja-room">
     <div className="ja-wrap">
       <nav className="ja-nav" aria-label="Showroom navigation">
-        <Link href="/">← TA-14 EXCHANGE</Link>
+        <Link href="/showrooms/fully-governed-autonomy-institute">← FULLY GOVERNED AUTONOMY INSTITUTE</Link>
+        <Link href="/">TA-14 EXCHANGE</Link>
         <Link href="/showrooms">ALL SHOWROOMS</Link>
         <span>PUBLIC EDUCATIONAL EXPLORATION · NOVEMBER 2026</span>
       </nav>

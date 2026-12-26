@@ -246,7 +246,8 @@ export default function FGAIShowroom() {
     <main style={{ minHeight: '100vh', background: 'radial-gradient(circle at 55% 0%,#13294a 0%,#060f21 38%,#030814 100%)', color: '#f6f1e7', fontFamily: 'Inter,system-ui,sans-serif', padding: '22px 16px 90px' }}>
       <div style={{ maxWidth: 1250, margin: '0 auto' }}>
         <nav style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', padding: '11px 0 20px', borderBottom: '1px solid rgba(237,199,119,.25)' }}>
-          <Link href="/" style={{ color: gold, textDecoration: 'none', fontWeight: 800 }}>← TA-14 Exchange</Link>
+          <Link href="/worlds/fully-governed-autonomy" style={{ color: gold, textDecoration: 'none', fontWeight: 800 }}>← Fully Governed Systems</Link>
+          <Link href="/" style={{ color: gold, textDecoration: 'none', fontWeight: 800 }}>TA-14 Exchange</Link>
           <div style={{ fontSize: 11, letterSpacing: '.13em', color: '#aebdd1', fontWeight: 800 }}>FGAI · EDUCATIONAL SHOWROOM · v1.0</div>
           <a href="https://www.linkedin.com/groups/42843654/" target="_blank" rel="noopener noreferrer" style={{ color: '#cce0ff', textDecoration: 'none', fontWeight: 800 }}>Official Community ↗</a>
         </nav>
@@ -265,6 +266,16 @@ export default function FGAIShowroom() {
             <p style={{ fontSize: 13, color: '#9eb0c9', marginTop: 20, lineHeight: 1.7 }}>Founded November 26, 2026. The founding charter remains a draft pending formal adoption. Level 5 is a TA-14 proposed classification, not an adopted industry standard. Lessons and challenges are educational demonstrations, not operational authorizations or certification.</p>
           </div>
         </header>
+
+        <Link href="/showrooms/justified-autonomy" style={{ ...panel, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%, 320px),1fr))', alignItems: 'center', marginTop: 22, overflow: 'hidden', color: 'inherit', textDecoration: 'none' }}>
+          <Image src="/Justified%20Autonomy%20Framework%20at%20Dusk.png" alt="" width={1648} height={928} sizes="(max-width: 700px) 100vw, 625px" style={{ display: 'block', width: '100%', height: 'auto' }} />
+          <div style={{ padding: 'clamp(22px,4vw,42px)', minWidth: 0 }}>
+            <div style={{ fontSize: 11, color: gold, fontWeight: 900, letterSpacing: '.17em' }}>FOUNDATIONAL TEACHING SHOWROOM</div>
+            <h2 style={{ fontSize: 'clamp(27px,4.5vw,45px)', lineHeight: 1.15, margin: '14px 0' }}>Justified Autonomy</h2>
+            <p style={{ color: '#c4d3e5', fontSize: 17, lineHeight: 1.65 }}>Explore eight guided lessons and the interactive execution-boundary challenge. Capability is not permission.</p>
+            <span style={{ color: gold, fontWeight: 900 }}>Explore Justified Autonomy →</span>
+          </div>
+        </Link>
 
         <section style={{ ...panel, marginTop: 22, padding: 'clamp(22px,4vw,42px)' }}>
           <div style={{ fontSize: 11, color: gold, letterSpacing: '.17em', fontWeight: 900 }}>FOUNDATIONAL DOCTRINE</div>

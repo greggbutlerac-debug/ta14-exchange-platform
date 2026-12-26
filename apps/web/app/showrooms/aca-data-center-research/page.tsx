@@ -93,6 +93,7 @@ export default function Page() {
     <main className={styles.page}>
       <div className={styles.shell}>
         <nav className={styles.nav}>
+          <Link href="/worlds/fully-governed-autonomy">Fully Governed Systems</Link>
           <Link href="/showrooms">Exchange Showrooms</Link>
           <Link href={aca}>Canonical ACA Architecture</Link>
         </nav>

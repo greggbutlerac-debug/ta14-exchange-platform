@@ -19,7 +19,7 @@ export default function Page() {
         },
         {
           title: "Fully Governed Systems",
-          description: "Autonomy, digital twins, building automation and AuthorityGate.",
+          description: "Autonomy, digital twins, building automation, AuthorityGate and admissible computation.",
           image: "/Futuristic%20Governed%20Autonomy%20Architecture%20(1).png",
           href: "/worlds/fully-governed-autonomy"
         }
