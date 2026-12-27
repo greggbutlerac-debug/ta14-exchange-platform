@@ -1,0 +1,152 @@
+[
+  {
+    "id": "01",
+    "title": "Fully Governed Critical Infrastructure",
+    "image": "exhibit-01.jpg",
+    "narration": "Critical infrastructure connects electricity, water, communications, transportation, buildings and computational systems. Their interdependence creates consequences that extend beyond individual assets.",
+    "lesson": "Governance must account for consequences across infrastructure boundaries.",
+    "note": "Conceptual illustration. The written teaching text governs interpretation.",
+    "next": "Infrastructure Is Interdependent",
+    "nextId": "02"
+  },
+  {
+    "id": "02",
+    "title": "Infrastructure Is Interdependent",
+    "image": "exhibit-02.jpg",
+    "narration": "Electrical grids, water systems, buildings and data centers depend on one another. A proposed action within one domain can create obligations in another. Local optimization does not establish permission across infrastructure boundaries.",
+    "lesson": "Infrastructure decisions must account for external dependencies.",
+    "note": "Conceptual illustration. The written teaching text governs interpretation.",
+    "next": "Independent Authority Boundaries",
+    "nextId": "03"
+  },
+  {
+    "id": "03",
+    "title": "Independent Authority Boundaries",
+    "image": "exhibit-03.jpg",
+    "narration": "Each infrastructure operator retains its legitimate operational and statutory authority. Shared evidence supports coordination without transferring authority to another operator or to an artificial intelligence system.",
+    "lesson": "Coordination does not confer authority.",
+    "note": "Conceptual illustration. The written teaching text governs interpretation.",
+    "next": "From Request to Authorized Commitment",
+    "nextId": "04"
+  },
+  {
+    "id": "04",
+    "title": "From Request to Authorized Commitment",
+    "image": "exhibit-04.jpg",
+    "narration": "A proposed resource commitment requires admissible evidence, applicable authority and established standing. Only an ALLOW determination permits the bounded proposed execution. Independent verification follows execution.",
+    "lesson": "A request is not an authorization.",
+    "note": "Conceptual illustration. The written teaching text governs interpretation.",
+    "next": "Capacity Is Not Authority",
+    "nextId": "05"
+  },
+  {
+    "id": "05",
+    "title": "Capacity Is Not Authority",
+    "image": "exhibit-05.jpg",
+    "narration": "Available electrical, computational or water capacity establishes what may be technically possible. It does not establish permission to consume that capacity. Permission requires admissible evidence, applicable authority and established standing.",
+    "lesson": "CAN and MAY are independent determinations.",
+    "note": "Conceptual illustration. The written teaching text governs interpretation.",
+    "next": "Conflicting Infrastructure Obligations",
+    "nextId": "06"
+  },
+  {
+    "id": "06",
+    "title": "Conflicting Infrastructure Obligations",
+    "image": "exhibit-06.jpg",
+    "narration": "Hospitals, data centers, water systems and buildings may compete for limited resources. Existing obligations must be examined before new commitments are authorized. Conflicts requiring higher authority must be escalated.",
+    "lesson": "New commitments must respect established obligations.",
+    "note": "Conceptual illustration. The written teaching text governs interpretation.",
+    "next": "Cascading Consequences",
+    "nextId": "07"
+  },
+  {
+    "id": "07",
+    "title": "Cascading Consequences",
+    "image": "exhibit-07.jpg",
+    "narration": "An intervention in one infrastructure domain can create downstream consequences in other domains. These consequences are possible, not inevitable. Governance must examine dependencies and independently verify actual outcomes.",
+    "lesson": "Consequences extend beyond the execution boundary.",
+    "note": "Conceptual illustration. The written teaching text governs interpretation.",
+    "next": "Evidence Across Infrastructure Boundaries",
+    "nextId": "08"
+  },
+  {
+    "id": "08",
+    "title": "Evidence Across Infrastructure Boundaries",
+    "image": "exhibit-08.jpg",
+    "narration": "Evidence exchanged between infrastructure domains must retain its provenance, context and limitations. A receiving institution must establish whether that evidence is admissible for its own determination.",
+    "lesson": "Interoperability must preserve evidence integrity.",
+    "note": "Conceptual illustration. The written teaching text governs interpretation.",
+    "next": "Time-Bounded Resource Commitments",
+    "nextId": "09"
+  },
+  {
+    "id": "09",
+    "title": "Time-Bounded Resource Commitments",
+    "image": "exhibit-09.jpg",
+    "narration": "Resource commitments must be bounded by scope, duration and legitimate authority. Expired authorization cannot justify new discretionary execution. Existing operations remain subject to applicable safety and operating rules. TA-14 is not the grid operator or statutory authority.",
+    "lesson": "Authorization is not an indefinite entitlement.",
+    "note": "The legitimate infrastructure operator or applicable statutory authority retains operational authority. TA-14 is not the grid operator or statutory authority.",
+    "next": "Emergency Authority and Safe Degradation",
+    "nextId": "10"
+  },
+  {
+    "id": "10",
+    "title": "Emergency Authority and Safe Degradation",
+    "image": "exhibit-10.jpg",
+    "narration": "Emergency operations require predefined authority and appropriate safety boundaries. Existing protective systems must remain capable of performing their established safety functions.",
+    "lesson": "Governance must not obstruct independently authorized protective functions.",
+    "note": "Conceptual illustration. The written teaching text governs interpretation.",
+    "next": "Independent Consequence Verification",
+    "nextId": "11"
+  },
+  {
+    "id": "11",
+    "title": "Independent Consequence Verification",
+    "image": "exhibit-11.jpg",
+    "narration": "Execution records establish what was attempted. Independent outcome evidence establishes whether the intended consequence actually occurred and whether unexpected consequences emerged.",
+    "lesson": "A successful command is not proof of a successful outcome.",
+    "note": "Conceptual illustration. The written teaching text governs interpretation.",
+    "next": "Unresolved Obligations and Institutional Memory",
+    "nextId": "12"
+  },
+  {
+    "id": "12",
+    "title": "Unresolved Obligations and Institutional Memory",
+    "image": "exhibit-12.jpg",
+    "narration": "Unverified outcomes, exceptions and outstanding obligations must remain visible in institutional records until appropriately resolved. Subsequent activity must not erase previous uncertainty.",
+    "lesson": "Continuity precedes admissibility.",
+    "note": "Conceptual illustration. The written teaching text governs interpretation.",
+    "next": "Coordination Without Centralized Control",
+    "nextId": "13"
+  },
+  {
+    "id": "13",
+    "title": "Coordination Without Centralized Control",
+    "image": "exhibit-13.jpg",
+    "narration": "Independent infrastructure operators can exchange admissible evidence and coordinate bounded commitments while retaining their respective operational and statutory authority.",
+    "lesson": "Coordination does not require surrendering legitimate authority.",
+    "note": "Conceptual illustration. The written teaching text governs interpretation.",
+    "next": "Infrastructure Governance in Practice",
+    "nextId": "14"
+  },
+  {
+    "id": "14",
+    "title": "Infrastructure Governance in Practice",
+    "image": "exhibit-14.jpg",
+    "narration": "A proposed infrastructure intervention moves through evidence examination, authority validation, standing determination, bounded execution and independent consequence verification. Unresolved obligations remain recorded.",
+    "lesson": "Only ALLOW permits the proposed execution; other determinations preserve the boundary.",
+    "note": "Conceptual illustration. The written teaching text governs interpretation.",
+    "next": "Fully Governed Critical Infrastructure - Architectural Synthesis",
+    "nextId": "15"
+  },
+  {
+    "id": "15",
+    "title": "Fully Governed Critical Infrastructure - Architectural Synthesis",
+    "image": "exhibit-15.jpg",
+    "narration": "The proposed architecture integrates admissible evidence, applicable authority, established standing, governed execution, independent consequence verification and institutional continuity. Infrastructure operators retain their legitimate authority.",
+    "lesson": "No admissible evidence, no admissible execution.",
+    "note": "Conceptual illustration. The written teaching text governs interpretation.",
+    "next": "",
+    "nextId": ""
+  }
+]
