@@ -25,11 +25,11 @@ export const metadata={title:'TA-14 Integration Boundary | What TA-14 Bolts On T
 export default function Page(){return <main className="p"><header className="integration-hero">
 <img className="integration-art" src="/Secure%20Execution%20Pipeline%20Control%20Chamber.png" alt="" fetchPriority="high"/>
 <div className="integration-panel">
-<p className="eye">TA-14 AuthorityGate™ · The Integration Boundary</p>
+<p className="eye">TA-14 AuthorityGate™ · The Citadel · Room 05 · The Integration Boundary</p>
 <h1>TA-14 does not replace the system.<br/><em>It governs the consequence.</em></h1>
 <p className="integration-statement">Intelligence proposes. Authority determines. The destination enforces.</p>
 <div className="principle">NO ADMISSIBLE EVIDENCE. NO ADMISSIBLE EXECUTION.</div>
-<div className="integration-actions" role="group" aria-label="Integration Boundary navigation"><a href="#integration-architecture">Explore the Integration Architecture ↓</a><Link href="/worlds/authoritygate/citadel">← Return to the Citadel</Link></div>
+<div className="integration-actions" role="group" aria-label="Integration Boundary navigation"><a href="#integration-architecture">Explore the Integration Architecture ↓</a><Link href="/worlds/authoritygate/citadel">← Return to the Citadel</Link><Link href="/worlds/authoritygate/citadel-consequence-governance">← Room 04: Consequence Governance</Link></div>
 </div></header><div className="s">
 <nav><Link className="brand" href="/"><b>TA-14</b> AUTHORITY</Link><Link href="/global-institutional-engagement/fire-chief-electrical-shutoff">EXECUTION SANDBOX</Link><Link href="/global-institutional-engagement">INSTITUTIONAL WORLD</Link></nav>
 <header className="integration-intro" id="integration-architecture"><p className="eye">CANONICAL INTEGRATION BOUNDARY · ADMISSIBLE EXECUTION ARCHITECTURE</p><p className="lead">TA-14 is an execution-governance layer between systems that know, calculate, recommend, authorize or command and the consequential action those systems are about to cause. Native infrastructure remains native. TA-14 tests whether the evidence and authority supporting the exact consequence remain admissible at commit and execution.</p><p className="integration-note">Conceptual artwork and architecture explanation; not evidence of a qualified customer integration or unrestricted production readiness. <Link href="/worlds/authoritygate/evidence">Review public evidence and limitations →</Link></p></header>

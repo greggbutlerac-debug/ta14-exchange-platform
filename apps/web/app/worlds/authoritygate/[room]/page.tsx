@@ -17,6 +17,9 @@ const citadelRooms = [
  {id:'consequence-governance',number:'04',name:'Consequence Governance',headline:'Execution Is Not the Outcome.',image:'/Futuristic%20Global%20Governance%20Cycle.png',alt:'A luminous global governance cycle around Earth.',body:'A valid execution decision is not proof that the intended physical or digital outcome occurred. Consequence governance separates a proposal, authorization, execution, observation and independently verified outcome.',lessons:[['What was authorized?','Preserve the authorizing record, action binding and decision context.'],['What actually occurred?','Distinguish execution acknowledgement from an independent measurement or examination of the result.'],['What remains unresolved?','Retain interruptions, uncertainty, deviations and outstanding obligations for follow-up rather than hiding them.']],action:'Review public evidence and limitations',href:'/worlds/authoritygate/evidence'}
 ] as const;
 
+// Room 05 is the established Integration Boundary showroom at its existing address (no duplicate entrance).
+const integrationRoom={id:'integration-boundary',number:'05',name:'Integration Boundary',image:'/TA-14%20AuthorityGate%20Integration%20Architecture.png',alt:'The AuthorityGate integration architecture between existing systems and verified outcomes.',href:'/execution-authority-infrastructure/integration-boundary'} as const;
+
 const citadelBase='/worlds/authoritygate/citadel';
 const exhibitPath=(id:string)=>'/worlds/authoritygate/citadel-'+id;
 function CitadelShell({children,hideHeader=false}:{children:React.ReactNode,hideHeader?:boolean}) {
@@ -34,7 +37,7 @@ function CitadelShell({children,hideHeader=false}:{children:React.ReactNode,hide
  .ag-citadel__lead{text-align:center;max-width:900px;margin:0 auto clamp(14px,1.6vw,25px);padding:clamp(14px,2vw,25px);background:linear-gradient(110deg,rgba(6,21,34,.9),rgba(8,29,45,.79));border:1px solid #b08b56;border-radius:16px;box-shadow:0 12px 35px #0009;backdrop-filter:blur(7px)}
  .ag-citadel__lead h1{font-size:clamp(21px,2.2vw,34px);margin:5px 0 8px;color:#ffdfa0;text-shadow:0 2px 12px #000}
  .ag-citadel__lead p{margin:6px 0;line-height:1.5;font-size:clamp(13px,1.2vw,17px)}
- .ag-citadel__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,15px);max-width:1080px;margin:auto}
+ .ag-citadel__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1vw,15px);max-width:1280px;margin:auto}
  .ag-citadel__card{position:relative;display:block;aspect-ratio:1.8;min-height:95px;overflow:hidden;text-decoration:none;background:#0b2230;border:1px solid #f4c36b;border-radius:11px;box-shadow:0 8px 22px #000b;transition:transform .16s,border-color .16s}
  .ag-citadel__card:hover,.ag-citadel__card:focus-visible{transform:translateY(-5px);border-color:#fff4cf;outline:2px solid #fff3bf;outline-offset:3px}
  .ag-citadel__card img{display:block;width:100%;height:100%;object-fit:cover}
@@ -43,7 +46,7 @@ function CitadelShell({children,hideHeader=false}:{children:React.ReactNode,hide
  .ag-citadel__cardText strong{font-size:clamp(10px,.85vw,13px);color:#ffda82}
  .ag-citadel__eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;color:#e7bf73;text-transform:uppercase}
  .ag-citadel__lobbyFoot{margin:14px 0 0;text-align:center;font-size:12px;color:#d5e0e4;text-shadow:0 2px 5px #000}
- @media(max-width:850px){.ag-citadel__lobby{min-height:calc(100svh - 58px)}.ag-citadel__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ag-citadel__card{aspect-ratio:1.75;min-height:100px}.ag-citadel__lobbyContent{padding:14px}.ag-citadel__lead{margin-bottom:12px}}
+ @media(max-width:850px){.ag-citadel__lobby{min-height:calc(100svh - 58px)}.ag-citadel__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ag-citadel__grid>:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:3.6}.ag-citadel__card{aspect-ratio:1.75;min-height:100px}.ag-citadel__lobbyContent{padding:14px}.ag-citadel__lead{margin-bottom:12px}}
  @media(max-width:450px){.ag-citadel__lobby{min-height:100svh}.ag-citadel__backdrop{object-position:center top}.ag-citadel__lead p{font-size:13px}.ag-citadel__card{aspect-ratio:1.55;min-height:105px}.ag-citadel__cardText h2{font-size:16px}.ag-citadel__cardText{padding:9px}.ag-citadel__eyebrow{font-size:10px}}
  .ag-citadel__roomHero{position:relative;isolation:isolate;min-height:min(850px,calc(100svh - 12px));background:#081a27;display:flex;align-items:flex-end;overflow:hidden}
  .ag-citadel__roomImage{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
@@ -96,15 +99,19 @@ function CitadelShell({children,hideHeader=false}:{children:React.ReactNode,hide
 }
 function CitadelWorld() {
  return <CitadelShell>
- <section className="ag-citadel__lobby" aria-label="The Citadel grand entrance and four showrooms">
+ <section className="ag-citadel__lobby" aria-label="The Citadel grand entrance and five showrooms">
  <img className="ag-citadel__backdrop" src="/Authoritygate_%20The%20Golden%20Citadel.png" alt="The Golden Citadel, a monumental futuristic authority governance institution." fetchPriority="high" />
  <div className="ag-citadel__lobbyContent">
- <div className="ag-citadel__lead"><p className="ag-citadel__eyebrow">AuthorityGate™ / The Citadel</p><h1>Where Capability Encounters Authority.</h1><p>Four doors. Four independent examinations of what an intelligent system may do, what the destination enforces, and what evidence remains afterward.</p></div>
- <nav className="ag-citadel__grid" aria-label="Enter one of the four Citadel showrooms">
+ <div className="ag-citadel__lead"><p className="ag-citadel__eyebrow">AuthorityGate™ / The Citadel</p><h1>Where Capability Encounters Authority.</h1><p>Five doors. Five independent examinations of what an intelligent system may do, what the destination enforces, what evidence remains afterward, and where AuthorityGate meets the systems it governs.</p></div>
+ <nav className="ag-citadel__grid" aria-label="Enter one of the five Citadel showrooms">
  {citadelRooms.map(r=><Link className="ag-citadel__card" href={exhibitPath(r.id)} key={r.id} aria-label={'Enter Room '+r.number+': '+r.name}>
  <img src={r.image} alt={r.alt} loading="eager"/>
  <span className="ag-citadel__cardText"><span className="ag-citadel__eyebrow">Room {r.number}</span><h2>{r.name}</h2><strong>Enter showroom →</strong></span>
  </Link>)}
+ <Link className="ag-citadel__card" href={integrationRoom.href} aria-label={'Enter Room '+integrationRoom.number+': '+integrationRoom.name}>
+ <img src={integrationRoom.image} alt={integrationRoom.alt} loading="eager"/>
+ <span className="ag-citadel__cardText"><span className="ag-citadel__eyebrow">Room {integrationRoom.number}</span><h2>{integrationRoom.name}</h2><strong>Enter showroom →</strong></span>
+ </Link>
  </nav>
  <p className="ag-citadel__lobbyFoot">Illustrative artwork and education, not independent software qualification or production certification. <Link href="/worlds/authoritygate/evidence">Examine public evidence and limitations →</Link></p>
  </div>
@@ -148,7 +155,8 @@ const citadelScenarios:Record<string,{question:string,context:string,proposed:st
 function CitadelExhibit({room}:{room:(typeof citadelRooms)[number]}) {
  const example=citadelScenarios[room.id];
  const index=citadelRooms.findIndex(r=>r.id===room.id);
- const next=citadelRooms[(index+1)%citadelRooms.length];
+ const last=index===citadelRooms.length-1;
+ const next=last?{name:integrationRoom.name,href:integrationRoom.href}:{name:citadelRooms[index+1].name,href:exhibitPath(citadelRooms[index+1].id)};
  return <CitadelShell hideHeader>
  <section className="ag-citadel__roomHero" aria-label={'Room '+room.number+' — '+room.name}>
  <img className="ag-citadel__roomImage" src={room.image} alt={room.alt} fetchPriority="high"/>
@@ -164,7 +172,7 @@ function CitadelExhibit({room}:{room:(typeof citadelRooms)[number]}) {
  </div>
  </section>
  <nav className="ag-citadel__roomNav" aria-label="Citadel showroom navigation">
- <Link href={citadelBase}>← All four Citadel rooms</Link>
+ <Link href={citadelBase}>← All five Citadel rooms</Link>
  <strong className="ag-citadel__eyebrow">AuthorityGate™ / Citadel / Room {room.number}</strong>
  <Link href="/worlds/authoritygate/evidence">Evidence &amp; limitations →</Link>
  </nav>
@@ -175,7 +183,7 @@ function CitadelExhibit({room}:{room:(typeof citadelRooms)[number]}) {
  <section className="ag-citadel__example" aria-labelledby="example-title"><span className="ag-citadel__eyebrow">Illustrative examination / Not a live system test</span><h2 id="example-title">{example.question}</h2><p>{example.context}</p><dl><div><dt>Proposed action</dt><dd>{example.proposed}</dd></div><div><dt>Governed determination</dt><dd>{example.governed}</dd></div><div style={{gridColumn:'1 / -1'}}><dt>Consequence and verification</dt><dd>{example.consequence}</dd></div></dl></section>
  <section aria-label="Technical follow-through"><h2 className="ag-citadel__sectionTitle">Go deeper: technical architecture and evidence</h2><p style={{fontSize:18,lineHeight:1.7,maxWidth:920}}>This showroom teaches the governing principle; it is not itself a product qualification record. Follow the technical resource to examine the architecture, then consult the public evidence index to understand demonstrated scope and unresolved limitations.</p><Link className="ag-citadel__button" href={room.href}>{room.action} →</Link><p style={{marginTop:20}}><Link href="/worlds/authoritygate/evidence">View the public evidence and qualification boundary →</Link></p></section>
  <p className="ag-citadel__fineprint">Educational illustrations and hypothetical examples do not constitute independently witnessed execution, verified environmental results, certification, or unrestricted production readiness.</p>
- <nav className="ag-citadel__next" aria-label="Continue exploring Citadel rooms"><Link href={citadelBase}>← Back to the Citadel</Link><Link className="ag-citadel__button" href={exhibitPath(next.id)}>Next: {next.name} →</Link></nav>
+ <nav className="ag-citadel__next" aria-label="Continue exploring Citadel rooms"><Link href={citadelBase}>← Back to the Citadel</Link><Link className="ag-citadel__button" href={next.href}>Next: {next.name} →</Link></nav>
  </section>
  </CitadelShell>;
 }
