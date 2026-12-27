@@ -1,0 +1,122 @@
+[
+  {
+    "exhibit": 1,
+    "file": "iehi-01.webp",
+    "sha256": "f9489fdc0aaf9b8f153759c99e5f4f19cf81667d92fddc637451d426299d3575",
+    "bytes": 163896,
+    "width": 1248,
+    "height": 832
+  },
+  {
+    "exhibit": 2,
+    "file": "iehi-02.webp",
+    "sha256": "dad35c558812e4807b03128ead0d4606998311262a7e911790d98207069f9b54",
+    "bytes": 93970,
+    "width": 1248,
+    "height": 832
+  },
+  {
+    "exhibit": 3,
+    "file": "iehi-03.webp",
+    "sha256": "237053b04fd84ae0961ee7163b33f9d3d9fd873ceaee13cd99317be3e6b48829",
+    "bytes": 93426,
+    "width": 1248,
+    "height": 832
+  },
+  {
+    "exhibit": 4,
+    "file": "iehi-04.webp",
+    "sha256": "a5dd9a34da2041b976276038b5728a4087e8df7fce3a195b9499e071306859ed",
+    "bytes": 84814,
+    "width": 1248,
+    "height": 832
+  },
+  {
+    "exhibit": 5,
+    "file": "iehi-05.webp",
+    "sha256": "6d99fe523ef0b190bdbd88564d5033247438ba15ec7087bab0974a163654700c",
+    "bytes": 81794,
+    "width": 1248,
+    "height": 832
+  },
+  {
+    "exhibit": 6,
+    "file": "iehi-06.webp",
+    "sha256": "72f758a96f46ad981eb4430515448f0d9a8d68a401dac5f2da6a532d7f5b3d58",
+    "bytes": 71284,
+    "width": 1248,
+    "height": 832
+  },
+  {
+    "exhibit": 7,
+    "file": "iehi-07.webp",
+    "sha256": "db2ffb3b0d72cf6c18403ed915e4667b47d4996a41fd54b1cd02f0dbe920c3e7",
+    "bytes": 80496,
+    "width": 1248,
+    "height": 832
+  },
+  {
+    "exhibit": 8,
+    "file": "iehi-08.webp",
+    "sha256": "3168c090a9c2ce2527ec588c171a5473df8ef687bf7152740180d9ac38f2613f",
+    "bytes": 82826,
+    "width": 1248,
+    "height": 832
+  },
+  {
+    "exhibit": 9,
+    "file": "iehi-09.webp",
+    "sha256": "df9e4047487ac9efa11de4ce772209a5f7ca9d94ccf625adb763aa853fd5e0af",
+    "bytes": 93750,
+    "width": 1248,
+    "height": 832
+  },
+  {
+    "exhibit": 10,
+    "file": "iehi-10.webp",
+    "sha256": "bec5c0b280c1d58f6d614d7cf183e1ea316f77ec0cc813d5a4c494219f114f13",
+    "bytes": 86938,
+    "width": 1248,
+    "height": 832
+  },
+  {
+    "exhibit": 11,
+    "file": "iehi-11.webp",
+    "sha256": "e3eb7c37980c781051396df4e77f5745f829e712cc7b529f227b602158225d14",
+    "bytes": 83530,
+    "width": 1248,
+    "height": 832
+  },
+  {
+    "exhibit": 12,
+    "file": "iehi-12.webp",
+    "sha256": "954b2551f2d8c704533d7a57651c0af957b8c62ca68ddf71cd64052580150b83",
+    "bytes": 107294,
+    "width": 1248,
+    "height": 832
+  },
+  {
+    "exhibit": 13,
+    "file": "iehi-13.webp",
+    "sha256": "31056dbe4b3b87b1b3342b79a0f844a6cc9b3bf647fd99cd473b29db2295ec84",
+    "bytes": 133580,
+    "width": 1248,
+    "height": 832
+  },
+  {
+    "exhibit": 14,
+    "file": "iehi-14.webp",
+    "sha256": "c0937fed4e7be5c4f0fd6b91a500328e8d5fd34207f0fe2769c9fc6efb952192",
+    "bytes": 144050,
+    "width": 1248,
+    "height": 832
+  },
+  {
+    "exhibit": 15,
+    "file": "iehi-15.webp",
+    "sha256": "1841f92f73b5245e6b0b9ed8e5055a42b750d4031f7e34a8a7b439c0af70e3df",
+    "bytes": 159328,
+    "width": 1248,
+    "height": 832
+  }
+]
