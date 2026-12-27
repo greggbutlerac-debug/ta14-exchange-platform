@@ -13,6 +13,8 @@ export const showroomCollections=[
 ] as const;
 
 export const showroomRooms=[
+['Environmental Evidence Integrity for the Indoor Environmental Health Index · TA14-IEHI-001','/showrooms/indoor-environmental-health-index-research','ENVIRONMENT & ATMOSPHERIC INTEGRITY','Private educational research preview · 15 teaching exhibits · browser narration · three illustrative calculators · protocols NOT RUN · no official IEHI, field validation or institutional endorsement claimed'],
+
 ['Fully Governed Data Centers (FGDC) · From Admissible Computation to Independently Governed Infrastructure','/showrooms/fully-governed-data-centers','GOVERNANCE & ARCHITECTURES','TA14-FGDC-001 v0.3 · 15 educational exhibits · 21 proposed architectural requirements · foundational research PDF · local narration · coordinated resource admissibility examination · ACA and ADCWG lineage · no field validation or implementation certification'],
 
 ['Admissible Computation Architecture (ACA) · Data Center Research','/showrooms/aca-data-center-research','GOVERNANCE & ARCHITECTURES','13 illustrated research exhibits, Samantha browser narration, interactive computational economics calculator, research prospectus v0.4, computational commitment, energy and environmental attribution, proposed independent examination; no measured facility savings or third-party validation claimed'],
