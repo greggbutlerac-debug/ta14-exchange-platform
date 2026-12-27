@@ -5,11 +5,20 @@ import {useMemo,useState} from 'react';
 
 import {showroomCollections as collections, showroomRooms as registeredRooms} from './showroomRegistry';
 import {fgegEducationalRoom} from './fgegEducationalRoom';
+import {fgciEducationalRoom} from './fgciEducationalRoom';
 
 // Educational directory entry only; the canonical registry remains unchanged.
-const rooms = registeredRooms.some(room => String(room[1]) === fgegEducationalRoom[1])
-  ? registeredRooms
-  : [fgegEducationalRoom, ...registeredRooms];
+const educationalRooms = [
+  fgciEducationalRoom,
+  fgegEducationalRoom,
+];
+
+const rooms = [
+  ...educationalRooms.filter(entry =>
+    !registeredRooms.some(room => String(room[1]) === entry[1])
+  ),
+  ...registeredRooms,
+];
 
 const collectionCounts=Object.fromEntries(collections.map(([name])=>[name,rooms.filter(r=>r[2]===name).length]));
 export default function Showrooms(){

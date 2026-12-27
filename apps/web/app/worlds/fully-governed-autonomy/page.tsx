@@ -31,6 +31,12 @@ export default function Page() {
     "image": "/showrooms/fully-governed-electrical-grids/fgeg-01-entrance.webp"
   },
   {
+    "title": "Fully Governed Critical Infrastructure",
+    "description": "Proposed governance architecture spanning interconnected critical infrastructure domains.",
+    "href": "/showrooms/fully-governed-critical-infrastructure",
+    "image": "/showrooms/fgci/exhibit-01.jpg"
+  },
+  {
     "title": "Fully Governed Digital Twins",
     "description": "Intelligence proposes. Authority authorizes. Reality verifies.",
     "href": "/showrooms/fully-governed-digital-twins",
