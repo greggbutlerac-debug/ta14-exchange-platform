@@ -17,6 +17,7 @@ type Pathway = {
   academy: string;
   capabilities: string[];
   outputs: string[];
+  research?: boolean;
 };
 
 const pathways: Pathway[] = [
@@ -90,6 +91,56 @@ const pathways: Pathway[] = [
       "Activity-validity determination",
       "Facility restoration record",
       "Verified reopening package",
+    ],
+  },
+  {
+    id: "lighting",
+    code: "LIGHT",
+    title: "Lighting Integrity Governance",
+    subtitle: "Proposed research · measure light as delivered to the occupant",
+    description:
+      "A proposed extension for reproducible assessment of visual and spectral lighting conditions at the occupied position. Establish the original scene and its variability, identify a relevant target, govern any consequential change, and verify the delivered result. No lighting standard, health benefit, or live control capability is claimed.",
+    href: "/environmental-integrity-governance/light-sound#lighting",
+    accent: "#ffdc82",
+    glow: "rgba(255, 220, 130, .35)",
+    academy: "Proposed lighting research pathway",
+    research: true,
+    capabilities: [
+      "Eye-level spectral and photopic measurements with fixed measurement geometry",
+      "Daylight, blind position, scene, activity, time, calibration, and uncertainty",
+      "Predeclared comparison targets, repeated baseline observations, and bounded intervention",
+      "Matched post-change verification and energy use where independently measured",
+    ],
+    outputs: [
+      "Proposed lighting baseline record",
+      "Evidence sufficiency and intervention determination",
+      "Proposed lighting post-performance record",
+      "Bounded comparison with uncertainty and unresolved obligations",
+    ],
+  },
+  {
+    id: "acoustics",
+    code: "SOUND",
+    title: "Acoustic Integrity Governance",
+    subtitle: "Proposed research · govern sound and acoustic conditions",
+    description:
+      "Build on the existing sound evidence channel with a proposed acoustic pathway for occupied spaces. Preserve the sound measurement context, compare against a declared activity-specific objective, govern an authorized change, and independently retest. It does not certify hearing safety, acoustic compliance, or health outcomes.",
+    href: "/environmental-integrity-governance/light-sound#acoustics",
+    accent: "#b69eff",
+    glow: "rgba(182, 158, 255, .35)",
+    academy: "Proposed acoustic research pathway",
+    research: true,
+    capabilities: [
+      "Sound level and time history at declared measurement positions",
+      "Frequency content, averaging interval, background noise, occupancy, and equipment state",
+      "Room reverberation or speech-related measurements where required by the purpose",
+      "Calibrated repeat measurements and matched pre/post verification without recording conversations by default",
+    ],
+    outputs: [
+      "Proposed acoustic baseline record",
+      "Evidence sufficiency and intervention determination",
+      "Proposed acoustic post-performance record",
+      "Bounded comparison with uncertainty and unresolved obligations",
     ],
   },
   {
@@ -282,6 +333,7 @@ const evidenceChannels = [
   "Carbon monoxide",
   "Radon",
   "Sound",
+  "Lighting / spectral exposure (research)",
   "Moisture",
   "Water quality",
   "Soil and land evidence",
@@ -338,7 +390,7 @@ export default function EnvironmentalIntegrityOperationsPage() {
       </section>
 
       <div className="shell"><GuidedShowroom eyebrow="ENVIRONMENTAL INTEGRITY · GUIDED TOUR" title="From environmental measurement to defensible consequence." intro="Environmental data becomes governance only when the record preserves what was measured, whether it remained continuous and admissible, what authority may rely on it, and what happened after intervention." accent="#6fe8ff" gold="#ffd15c" steps={[
-       {label:'01 · REALITY',title:'Measure the environment',plain:'Air, water, land, building, HVAC, or personal exposure begins with a bounded observation at a place, time, condition, and instrument state.'},
+       {label:'01 · REALITY',title:'Measure the environment',plain:'Air, water, land, building, HVAC, light, sound, or personal exposure begins with a bounded observation at a place, time, condition, and instrument state.'},
        {label:'02 · RECORD',title:'Turn observation into attributable evidence',plain:'Identity, location, chronology, method, instrument context, limitations, and relevant conditions remain attached to the record.',why:'A number without provenance is not enough.'},
        {label:'03 · TEST',title:'Ask what the evidence can actually support',plain:'Continuity and admissibility separate supported environmental interpretation from assumption, diagnosis, or unsupported certainty.'},
        {label:'04 · BIND',title:'Bind evidence to the right authority and action',plain:'Environmental evidence does not itself grant intervention authority. The contemplated consequence must be bound to competent authority and current conditions.',result:'ADMISSIBLE EVIDENCE ≠ INTERVENTION AUTHORITY'},
@@ -353,7 +405,7 @@ export default function EnvironmentalIntegrityOperationsPage() {
             <em> before intervention becomes consequence.</em>
           </h1>
           <p className="heroLead">
-            Environmental Integrity Governance is the institutional division that preserves environmental reality from measurement through outcome. It brings Atmospheric Integrity Records, Personal Atmospheric Integrity Records, buildings, HVAC, air, water, land, pollution, environmental entity review, records, registries, national technical showrooms, and Academy pathways under one governed roof.
+            Environmental Integrity Governance is the institutional division that preserves environmental reality from measurement through outcome. It brings Atmospheric Integrity Records, Personal Atmospheric Integrity Records, buildings, HVAC, air, water, land, pollution, environmental entity review, records, registries, national technical showrooms, and Academy pathways under one governed roof. Lighting and acoustic integrity are proposed research extensions, not live operational services.
           </p>
           <div className="heroActions">
             <Link className="button primary" href="#pathways">Enter Environmental Integrity Governance <span>↓</span></Link>
@@ -379,7 +431,7 @@ export default function EnvironmentalIntegrityOperationsPage() {
           <div className="orbit orbitD"><i>HVAC</i></div>
           <div className="orbit orbitE"><i>Evidence</i></div>
           <div className="instrumentReadout">
-            <span><b>09</b> governed pathways</span>
+            <span><b>09 + 02</b> existing + research pathways</span>
             <span><b>04</b> determination states</span>
             <span><b>01</b> preserved route</span>
           </div>
@@ -390,7 +442,7 @@ export default function EnvironmentalIntegrityOperationsPage() {
         <article>
           <span>WHAT IT GOVERNS</span>
           <strong>Environmental reality across people, places, systems, and time</strong>
-          <p>Air, water, land, buildings, HVAC, sensors, laboratories, facilities, contamination, interventions, restoration, and verified outcomes.</p>
+          <p>Air, water, land, buildings, HVAC, sensors, laboratories, facilities, contamination, interventions, restoration, and verified outcomes, with light and sound as explicit research subjects.</p>
         </article>
         <article>
           <span>WHAT IT SEPARATES</span>
@@ -407,8 +459,8 @@ export default function EnvironmentalIntegrityOperationsPage() {
       <section className="pathwaySection shell" id="pathways">
         <div className="sectionHeading centered">
           <p className="eyebrow">THE ENVIRONMENTAL INSTITUTION</p>
-          <h2>One governed division. Nine connected pathways.</h2>
-          <p>Atmospheric records, national technical showrooms, and HVAC do not stand outside Environmental Integrity Governance. They are specialized pathways inside the division, connected to records, entity review, Academy instruction, intervention governance, and outcome verification.</p>
+          <h2>One governed division. Nine connected pathways and two research extensions.</h2>
+          <p>Atmospheric records, national technical showrooms, and HVAC are specialized pathways inside Environmental Integrity Governance. The proposed lighting and acoustic extensions apply the same evidence-to-outcome discipline and require domain-specific examination before live reliance.</p>
         </div>
 
         <div className="pathwayLayout">
@@ -448,26 +500,27 @@ export default function EnvironmentalIntegrityOperationsPage() {
             </div>
             <div className="detailCopy">
               <p className="pathKicker">{selected.subtitle}</p>
+              {selected.research && <span className="miniHeading">RESEARCH PROPOSAL · NOT VALIDATED OR LIVE</span>}
               <h3>{selected.title}</h3>
               <p className="pathDescription">{selected.description}</p>
               <div className="detailColumns">
                 <div>
-                  <span className="miniHeading">CAPABILITIES</span>
+                  <span className="miniHeading">{selected.research ? "PROPOSED EVIDENCE SCOPE" : "CAPABILITIES"}</span>
                   <ul>{selected.capabilities.map((item) => <li key={item}><i>✦</i>{item}</li>)}</ul>
                 </div>
                 <div>
-                  <span className="miniHeading">GOVERNED OUTPUTS</span>
+                  <span className="miniHeading">{selected.research ? "PROPOSED RECORDS" : "GOVERNED OUTPUTS"}</span>
                   <ul>{selected.outputs.map((item) => <li key={item}><i>◆</i>{item}</li>)}</ul>
                 </div>
               </div>
               <div className="academyBridge">
-                <span>ACADEMY PATHWAY</span>
+                <span>{selected.research ? "RESEARCH LEARNING SCOPE" : "ACADEMY PATHWAY"}</span>
                 <strong>{selected.academy}</strong>
-                <p>Learn the evidence, boundaries, failure modes, examples, and readiness requirements before entering the live pathway.</p>
+                <p>{selected.research ? "Review the research proposition, evidence requirements, standards references, and examination plan; no live pathway is available." : "Learn the evidence, boundaries, failure modes, examples, and readiness requirements before entering the live pathway."}</p>
               </div>
               <div className="detailActions">
-                <Link className="button primary" href={selected.href}>Enter {selected.title} <Arrow /></Link>
-                <Link className="button secondary" href="/academy">Open Academy Pathway <Arrow /></Link>
+                <Link className="button primary" href={selected.href}>{selected.research ? "Inspect research proposal" : `Enter ${selected.title}`} <Arrow /></Link>
+                {!selected.research && <Link className="button secondary" href="/academy">Open Academy Pathway <Arrow /></Link>}
               </div>
             </div>
           </article>
@@ -538,7 +591,7 @@ export default function EnvironmentalIntegrityOperationsPage() {
         <div className="recordsCopy">
           <p className="eyebrow">ENVIRONMENTAL RECORDS</p>
           <h2>Environmental data becomes governable only when its identity, continuity, meaning, and limits are preserved.</h2>
-          <p>The institution accepts many evidence channels, but it does not flatten them into one generic score. Each channel remains connected to its instrument, location, activity, chronology, calibration, authority, interpretation boundary, and intended use.</p>
+          <p>The institution distinguishes evidence channels rather than flattening them into one generic score. Lighting is a proposed research channel; sound is already listed, with a proposed dedicated acoustic pathway. Each channel remains connected to its instrument, location, activity, chronology, calibration, authority, interpretation boundary, and intended use.</p>
           <button type="button" className="textButton" onClick={() => setExpandedEvidence((current) => !current)}>
             {expandedEvidence ? "Show core evidence channels" : "Show all evidence channels"} <span>{expandedEvidence ? "↑" : "↓"}</span>
           </button>

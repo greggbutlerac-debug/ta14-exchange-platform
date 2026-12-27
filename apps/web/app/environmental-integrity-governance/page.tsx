@@ -4,10 +4,10 @@ import type { CSSProperties } from "react";
 const doors=[
 ["AIR","ATMOSPHERIC INTEGRITY RECORDS","Preserve where, when, how, and under what operating conditions atmospheric evidence was measured, interpreted, challenged, and relied upon.","/atmospheric-integrity-records","#6fe8ff"],
 ["PAIR","PERSONAL ATMOSPHERIC INTEGRITY","Follow person-centered atmospheric exposure across location, chronology, activity, instruments, transitions, and declared limitations.","/environmental-records","#b08cff"],
-["BLDG","BUILDING & FACILITY INTEGRITY","Enter hospitals, laboratories, schools, housing, data centers, cleanrooms, public buildings, and other governed facility environments.","/built-environment","#39f2a1"],
+["BLDG","BUILDING & FACILITY INTEGRITY","Enter hospitals, laboratories, schools, housing, data centers, cleanrooms, public buildings, and other governed facility environments. Explore proposed lighting and acoustic integrity research.","/built-environment","#39f2a1"],
 ["HVAC","HVAC & FIELD OPERATIONS","Connect diagnostic evidence, electrical integrity, refrigerant governance, airflow, moisture, technician action, intervention authority, and verified outcome.","/built-environment","#ffd15c"],
 ["ENV","ENVIRONMENTAL EVIDENCE & RECORDS","Inspect air, water, land, pollution, contamination, sampling, custody, remediation, environmental records, and preserved outcomes.","/workspace/environmental-records","#71d58d"],
-["OPS","ENVIRONMENTAL GOVERNANCE CENTER","Enter the complete Environmental Integrity operating showroom, including entity review, evidence channels, determinations, academies, UAE examination, and the governed environmental chain.","/environmental-integrity-governance/operations","#ff9f68"]
+["OPS","ENVIRONMENTAL GOVERNANCE CENTER","Enter the complete operating showroom, including entity review, evidence channels, determinations, academies, and proposed lighting and acoustic research pathways.","/environmental-integrity-governance/operations","#ff9f68"]
 ] as const;
 
 export default function EnvironmentalIntegrityWorld(){return <main className="world"><style>{`

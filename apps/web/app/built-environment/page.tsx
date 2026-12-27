@@ -1409,12 +1409,20 @@ export default function BuiltEnvironmentPage() {
               <h2>Build, inspect, preserve, replay, and verify.</h2>
               <p>
                 The domain landing page is the entry point. Every action leads
-                into a bounded operating surface within the Built Environment
-                Exchange.
+                into a bounded operating surface or clearly labeled research proposition within the Built Environment Exchange.
               </p>
             </div>
 
             <div className="action-grid">
+              <a className="action-card" href="/environmental-integrity-governance/light-sound">
+                <span>PROPOSED RESEARCH</span>
+                <h3>Lighting &amp; Acoustic Integrity</h3>
+                <p>
+                  Examine proposed performance-record pathways for light delivered at
+                  occupied positions and sound within occupied spaces. Not a live
+                  measurement or control service.
+                </p>
+              </a>
               <a className="action-card" href="/workspace/routes/new?domain=built-environment">
                 <span>LIVE PATH</span>
                 <h3>Create Governed Route</h3>
