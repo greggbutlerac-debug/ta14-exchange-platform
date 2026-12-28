@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { exhibits } from "./exhibits";
 import { determine, invalidateStanding } from "./governance";
 import styles from "./showroom.module.css";
@@ -18,34 +18,38 @@ const unchecked = {
 export default function Page() {
   const [request, setRequest] = useState(initial);
   const [checks, setChecks] = useState(unchecked);
-  const [speechStatus, setSpeechStatus] = useState("");
-
+  const [active, setActive] = useState<number | null>(null);
+  const [supported, setSupported] = useState(false);
+  const [notice, setNotice] = useState<{ id: number; message: string } | null>(null);
+  const token = useRef(0);
   useEffect(() => {
-    return () => window.speechSynthesis?.cancel();
+    setSupported("speechSynthesis" in window && "SpeechSynthesisUtterance" in window);
+    return () => { token.current++; window.speechSynthesis?.cancel(); };
   }, []);
-
-  function speak(text: string) {
+  function stop() {
+    token.current++;
+    window.speechSynthesis.cancel();
+    setActive(null);
+    setNotice(null);
+  }
+  function speak(id: number, text: string) {
+    stop();
+    const current = token.current;
     const synth = window.speechSynthesis;
-    if (!synth) {
-      setSpeechStatus("Narration is unavailable on this device.");
-      return;
-    }
-
-    const voices = synth.getVoices().filter(v => v.localService);
-    const voice = voices.find(v => v.name.includes("Samantha")) ||
-      voices.find(v => v.lang === "en-US");
-
+    const voice = synth.getVoices().find(v => v.name === "Samantha" && v.lang.startsWith("en"));
     if (!voice) {
-      setSpeechStatus("No local English narration voice is available.");
+      setNotice({ id, message: "Samantha is unavailable on this device. Read the complete narration above." });
       return;
     }
-
-    synth.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.voice = voice;
-    utterance.lang = "en-US";
-    synth.speak(utterance);
-    setSpeechStatus("");
+    utterance.lang = voice.lang;
+    utterance.rate = 0.92;
+    utterance.onend = () => { if (token.current === current) setActive(null); };
+    const failed = () => { if (token.current === current) { setActive(null); setNotice({ id, message: "Narration could not play. The full transcript remains available." }); } };
+    utterance.onerror = failed;
+    setActive(id);
+    try { synth.speak(utterance); } catch { failed(); }
   }
 
   const { powerMargin, thermalMargin, waterMargin, decision } =
@@ -122,15 +126,11 @@ export default function Page() {
           <p className={styles.explanation}>{exhibit.technical}</p>
 
           <div className={styles.controls}>
-            <button onClick={() => speak(
-              `${exhibit.title}. ${exhibit.technical} What we learned. ${exhibit.lesson} Next examination. ${exhibit.next}`
-            )}>Listen to narration</button>
-            <button onClick={() => window.speechSynthesis?.pause()}>Pause</button>
-            <button onClick={() => window.speechSynthesis?.resume()}>Resume</button>
-            <button onClick={() => window.speechSynthesis?.cancel()}>Stop</button>
+            {supported && <button type="button" aria-pressed={active === exhibit.number} onClick={() => active === exhibit.number ? stop() : speak(exhibit.number,
+              `${exhibit.title}. ${exhibit.technical} Key lesson: ${exhibit.lesson} Next examination: ${exhibit.next}`
+            )}>{active === exhibit.number ? "Stop narration" : "Listen to narration"}</button>}
           </div>
-
-          {speechStatus && <p role="status">{speechStatus}</p>}
+          <p role="status" aria-live="polite">{notice?.id === exhibit.number ? notice.message : ""}</p>
 
           <p className={styles.status}>
             Requirements: FGDC-{exhibit.requirements}.
