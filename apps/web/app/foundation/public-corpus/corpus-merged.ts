@@ -32,6 +32,7 @@ const standardZenodoRecords: CorpusRecord[] = TA14_ZENODO_STANDARDS.map((record)
   href: record.recordUrl,
   relationship: record.relationship,
   sourceClass: 'Zenodo DOI deposit',
+  publication: { version: record.version },
   tags: ['Zenodo', 'DOI', 'TA-14', record.shortName, `v${record.version}`],
 }));
 
@@ -48,6 +49,7 @@ const standardProtocolRecords: CorpusRecord[] = TA14_ZENODO_STANDARDS.map((recor
   href: record.recordUrl,
   relationship: record.relationship,
   sourceClass: 'TA-14 standard or protocol',
+  publication: { version: record.version },
   tags: ['TA-14 standard', record.shortName, `v${record.version}`],
 }));
 

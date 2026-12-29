@@ -1,3 +1,5 @@
+import type { PublicationMetadata } from './publication-continuity';
+
 export type CorpusCategory =
   | 'BOOK'
   | 'ARTICLE'
@@ -34,6 +36,7 @@ export type CorpusRecord = {
   relationship?: string;
   sourceClass?: string;
   tags?: string[];
+  publication?: PublicationMetadata;
 };
 
 export const CORPUS_CATEGORY_LABELS: Record<CorpusCategory, string> = {
