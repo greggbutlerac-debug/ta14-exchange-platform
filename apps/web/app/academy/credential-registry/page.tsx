@@ -1039,7 +1039,7 @@ export default function CredentialRegistryPage() {
   }
 
   return (
-    <main className="page-shell">
+    <main className="page-shell ta14-credential-registry">
       <div role="note" style={{padding:"10px 20px",fontSize:"13px",color:"#a8bacb",background:"#101b2b",borderBottom:"1px solid #294052"}}>Illustrative workspace · Synthetic demonstration records; not evidence of actual enrollment, credentials, accreditation or institutional authorization.</div>
       <div className="stars stars-a" />
       <div className="stars stars-b" />
@@ -1074,6 +1074,12 @@ export default function CredentialRegistryPage() {
         </div>
       </header>
 
+      <section className="registry-quick-actions" aria-label="Credential registry primary actions">
+        <button type="button" onClick={() => setTab("verification")}><span>01 · VERIFY</span><strong>Check credential standing</strong><small>Inspect a credential record and its current limitations →</small></button>
+        <button type="button" onClick={() => setTab("registry")}><span>02 · EXAMINE</span><strong>Open the credential register</strong><small>View holders, programs, evidence and status →</small></button>
+        <button type="button" onClick={() => setTab("standing")}><span>03 · GOVERN</span><strong>Review standing actions</strong><small>See renewals, suspensions and revocations →</small></button>
+      </section>
+
       <section className="hero">
         <div className="hero-copy">
           <span className="eyebrow">Academy institutional infrastructure</span>
@@ -1089,7 +1095,7 @@ export default function CredentialRegistryPage() {
         <div className="hero-panel">
           <div className="hero-panel-head">
             <span>Institutional standing</span>
-            <Badge tone="green">Operational</Badge>
+            <Badge tone="blue">Illustrative workspace</Badge>
           </div>
           <div className="hero-grid">
             <div><span>Registered</span><strong>{state.credentials.length}</strong></div>
@@ -1109,7 +1115,7 @@ export default function CredentialRegistryPage() {
       {notice ? <div className="notice" role="status">{notice}</div> : null}
 
       <section className="metrics-grid">
-        <MetricCard label="Active credentials" value={activeCount} detail="Current and independently verifiable" tone="good" />
+        <MetricCard label="Active credentials" value={activeCount} detail="Active in this local demonstration workspace" tone="good" />
         <MetricCard label="Standing actions" value={actionCount} detail="Review, renewal, condition, or suspension" tone={actionCount ? "warn" : "default"} />
         <MetricCard label="Accepted evidence" value={acceptedEvidence} detail={`${pendingEvidence} evidence item(s) still pending`} tone={pendingEvidence ? "warn" : "good"} />
         <MetricCard label="Credential programs" value={state.programs.length} detail={`${state.programs.filter((program) => program.status === "Active").length} active program definitions`} />
@@ -1277,179 +1283,199 @@ export default function CredentialRegistryPage() {
         </div>
       </footer>
 
-      <style jsx>{`
-        :global(*) { box-sizing: border-box; }
-        :global(html) { background: #050816; }
-        :global(body) { margin: 0; background: #050816; color: #edf4ff; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-        :global(button), :global(input), :global(select), :global(textarea) { font: inherit; }
-        :global(a) { color: inherit; text-decoration: none; }
-        .page-shell { min-height: 100vh; position: relative; overflow: hidden; background: radial-gradient(circle at 10% 0%, rgba(30, 115, 190, .20), transparent 28%), radial-gradient(circle at 88% 12%, rgba(126, 77, 255, .15), transparent 30%), linear-gradient(180deg, #07101f 0%, #050816 42%, #060913 100%); }
-        .stars { position: fixed; inset: 0; pointer-events: none; opacity: .5; background-image: radial-gradient(circle, rgba(255,255,255,.75) 0 1px, transparent 1.5px); background-size: 90px 90px; }
-        .stars-b { background-size: 145px 145px; background-position: 33px 48px; opacity: .23; }
-        .orb { position: fixed; width: 340px; height: 340px; border-radius: 999px; filter: blur(80px); opacity: .12; pointer-events: none; }
-        .orb-one { background: #1ec8ff; top: 18%; left: -160px; }
-        .orb-two { background: #7659ff; right: -140px; top: 48%; }
-        .topbar { position: sticky; top: 0; z-index: 40; min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px clamp(18px, 4vw, 58px); background: rgba(4, 8, 20, .86); border-bottom: 1px solid rgba(151, 181, 220, .14); backdrop-filter: blur(18px); }
-        .brand { display: flex; align-items: center; gap: 12px; min-width: 210px; }
-        .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; border: 1px solid rgba(104, 208, 255, .45); background: linear-gradient(145deg, rgba(19, 110, 174, .56), rgba(85, 42, 176, .45)); font-weight: 900; letter-spacing: -.04em; }
-        .brand strong, .brand small { display: block; }
-        .brand strong { font-size: 14px; letter-spacing: .03em; }
-        .brand small { color: #91a3bd; margin-top: 2px; font-size: 11px; }
-        .topnav { display: flex; gap: 6px; flex: 1; justify-content: center; }
-        .topnav a { padding: 9px 12px; color: #aebbd0; border-radius: 9px; font-size: 13px; }
-        .topnav a:hover { color: white; background: rgba(255,255,255,.06); }
-        .top-actions { display: flex; gap: 8px; }
-        .button { appearance: none; border: 1px solid rgba(132, 164, 205, .26); background: linear-gradient(180deg, rgba(49, 139, 213, .30), rgba(29, 78, 136, .28)); color: white; border-radius: 10px; padding: 9px 13px; cursor: pointer; font-weight: 750; font-size: 12px; }
-        .button:hover { transform: translateY(-1px); border-color: rgba(117, 202, 255, .55); }
-        .button.ghost { background: rgba(255,255,255,.035); color: #d6e1f0; }
-        .button.primary { background: linear-gradient(135deg, #1d8ac4, #6452cc); border-color: rgba(126, 211, 255, .4); }
-        .button.warn { background: rgba(215, 147, 38, .14); border-color: rgba(251, 191, 68, .34); color: #ffd98b; }
-        .button.danger { background: rgba(190, 48, 65, .18); border-color: rgba(255, 91, 111, .38); color: #ffb0bc; }
-        .button.danger-soft { background: rgba(180, 60, 78, .08); border-color: rgba(255, 106, 126, .22); color: #eab3ba; }
-        .button.full { width: 100%; }
-        .hero { position: relative; z-index: 1; max-width: 1540px; margin: 0 auto; padding: 66px clamp(20px, 5vw, 74px) 34px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(340px, .65fr); gap: 48px; align-items: end; }
-        .hero h1 { font-size: clamp(42px, 6vw, 76px); letter-spacing: -.055em; line-height: .98; margin: 10px 0 18px; }
-        .hero-lead { max-width: 850px; color: #b8c6da; font-size: clamp(16px, 1.7vw, 21px); line-height: 1.7; margin: 0; }
-        .eyebrow { color: #7fd6ff; text-transform: uppercase; letter-spacing: .13em; font-size: 10px; font-weight: 900; }
-        .principle { margin-top: 24px; padding: 15px 18px; display: inline-flex; flex-direction: column; gap: 4px; border-left: 3px solid #46c7ff; background: rgba(18, 64, 101, .18); border-radius: 0 10px 10px 0; }
-        .principle span { color: #7f91aa; font-size: 10px; text-transform: uppercase; letter-spacing: .11em; }
-        .principle strong { font-size: 14px; }
-        .hero-panel { border: 1px solid rgba(120, 177, 224, .20); background: linear-gradient(180deg, rgba(14, 27, 49, .86), rgba(8, 15, 30, .88)); border-radius: 18px; padding: 20px; box-shadow: 0 26px 70px rgba(0,0,0,.26); }
-        .hero-panel-head { display: flex; justify-content: space-between; align-items: center; color: #aab9cd; font-size: 12px; }
-        .hero-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 18px 0; }
-        .hero-grid div { border: 1px solid rgba(255,255,255,.07); border-radius: 12px; padding: 13px; background: rgba(255,255,255,.025); }
-        .hero-grid span, .hero-grid strong { display: block; }
-        .hero-grid span { color: #7f91ab; font-size: 10px; }
-        .hero-grid strong { margin-top: 4px; font-size: 25px; }
-        .decision-strip { display: flex; flex-wrap: wrap; gap: 7px; }
-        .notice { position: relative; z-index: 4; max-width: 1400px; margin: 0 auto 18px; padding: 12px 16px; background: rgba(40, 138, 190, .14); border: 1px solid rgba(94, 198, 255, .26); border-radius: 11px; color: #d7f1ff; font-size: 13px; }
-        .metrics-grid { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto 20px; padding: 0 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-        .metric { min-height: 126px; padding: 18px; border-radius: 15px; border: 1px solid rgba(142, 173, 214, .14); background: rgba(12, 20, 38, .76); }
-        .metric span, .metric strong, .metric small { display: block; }
-        .metric span { color: #91a2ba; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
-        .metric strong { font-size: 31px; margin: 9px 0 5px; letter-spacing: -.03em; }
-        .metric small { color: #788aa4; line-height: 1.4; }
-        .metric-good { border-color: rgba(80, 213, 151, .22); }
-        .metric-warn { border-color: rgba(247, 186, 74, .22); }
-        .metric-risk { border-color: rgba(255, 96, 116, .22); }
-        .workspace { position: relative; z-index: 2; max-width: 1400px; min-height: 760px; margin: 0 auto 54px; padding: 0 20px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; }
-        .sidebar { align-self: start; position: sticky; top: 88px; border: 1px solid rgba(143, 173, 211, .14); background: rgba(8, 14, 28, .82); border-radius: 16px; padding: 14px; backdrop-filter: blur(16px); }
-        .sidebar-title { padding: 8px 8px 14px; border-bottom: 1px solid rgba(255,255,255,.07); }
-        .sidebar-title span, .sidebar-title small { display: block; }
-        .sidebar-title span { font-weight: 850; }
-        .sidebar-title small { color: #7f91aa; margin-top: 4px; }
-        .tab-list { display: grid; gap: 5px; margin: 12px 0; }
-        .tab-list button { display: flex; align-items: center; justify-content: space-between; width: 100%; border: 0; background: transparent; color: #9caec5; padding: 11px 10px; border-radius: 9px; cursor: pointer; text-align: left; font-size: 12px; }
-        .tab-list button:hover { background: rgba(255,255,255,.045); color: white; }
-        .tab-list button.active { color: white; background: linear-gradient(90deg, rgba(30, 139, 198, .22), rgba(107, 79, 207, .14)); box-shadow: inset 2px 0 #50c9ff; }
-        .tab-list small { min-width: 24px; text-align: center; color: #80d7ff; }
-        .sidebar-card { margin: 16px 0 12px; padding: 13px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07); }
-        .sidebar-card strong { display: block; margin: 7px 0; font-size: 12px; word-break: break-word; }
-        .sidebar-card p { color: #8798b0; font-size: 11px; line-height: 1.45; }
-        .content-panel { min-width: 0; border: 1px solid rgba(143, 173, 211, .14); background: rgba(8, 14, 28, .78); border-radius: 18px; padding: clamp(18px, 3vw, 30px); box-shadow: 0 28px 80px rgba(0,0,0,.22); backdrop-filter: blur(14px); }
-        .section-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
-        .section-header h2 { margin: 6px 0 8px; font-size: clamp(24px, 3vw, 36px); letter-spacing: -.035em; }
-        .section-header p { color: #91a2b9; max-width: 760px; line-height: 1.6; margin: 0; }
-        .section-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-        .panel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-        .panel-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .panel { border: 1px solid rgba(143, 173, 211, .13); background: rgba(255,255,255,.025); border-radius: 14px; padding: 17px; }
-        .panel h3 { margin: 0 0 6px; font-size: 16px; }
-        .panel p { color: #899bb3; line-height: 1.55; margin: 0; font-size: 12px; }
-        .panel-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
-        .list { display: grid; gap: 8px; }
-        .list-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
-        .list-row:last-child { border-bottom: 0; }
-        .list-row strong, .list-row span, .list-row small { display: block; }
-        .list-row strong { font-size: 12px; }
-        .list-row span, .list-row small { color: #8193aa; font-size: 11px; margin-top: 3px; }
-        .badge { display: inline-flex; align-items: center; white-space: nowrap; border: 1px solid rgba(152, 176, 207, .22); border-radius: 999px; padding: 4px 8px; font-size: 9px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: #c6d1df; background: rgba(255,255,255,.04); }
-        .badge-green { color: #8af0bd; border-color: rgba(74, 220, 147, .29); background: rgba(44, 180, 117, .10); }
-        .badge-amber { color: #ffd889; border-color: rgba(250, 184, 58, .30); background: rgba(225, 149, 24, .10); }
-        .badge-red { color: #ffadb9; border-color: rgba(255, 88, 110, .30); background: rgba(203, 54, 75, .11); }
-        .badge-blue { color: #8ddaff; border-color: rgba(77, 190, 247, .30); background: rgba(47, 144, 201, .11); }
-        .badge-slate { color: #b7c3d2; }
-        .toolbar { display: grid; grid-template-columns: minmax(220px, 1fr) 180px 220px auto; gap: 10px; margin-bottom: 16px; }
-        .input, .select, .textarea { width: 100%; border: 1px solid rgba(143, 173, 211, .18); background: rgba(3, 8, 18, .66); color: white; border-radius: 10px; padding: 10px 11px; outline: none; }
-        .input:focus, .select:focus, .textarea:focus { border-color: rgba(77, 198, 255, .58); box-shadow: 0 0 0 3px rgba(57, 172, 232, .10); }
-        .textarea { min-height: 100px; resize: vertical; }
-        .field { display: grid; gap: 6px; }
-        .field > span { color: #a6b4c8; font-size: 11px; font-weight: 750; }
-        .field small { color: #71829a; line-height: 1.4; }
-        .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
-        .form-grid .wide { grid-column: 1 / -1; }
-        .form-panel { margin-bottom: 18px; padding: 18px; border: 1px solid rgba(77, 198, 255, .18); background: rgba(19, 67, 98, .10); border-radius: 14px; }
-        .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
-        .table-wrap { overflow-x: auto; border: 1px solid rgba(143, 173, 211, .12); border-radius: 13px; }
-        table { width: 100%; border-collapse: collapse; min-width: 920px; }
-        th { padding: 11px 12px; color: #7f91aa; font-size: 9px; text-transform: uppercase; letter-spacing: .09em; text-align: left; background: rgba(255,255,255,.025); border-bottom: 1px solid rgba(255,255,255,.07); }
-        td { padding: 13px 12px; border-bottom: 1px solid rgba(255,255,255,.055); color: #c8d3e1; font-size: 11px; vertical-align: top; }
-        tr:last-child td { border-bottom: 0; }
-        tbody tr { cursor: pointer; }
-        tbody tr:hover { background: rgba(77, 198, 255, .035); }
-        tbody tr.selected { background: rgba(77, 198, 255, .07); box-shadow: inset 3px 0 #4fc9ff; }
-        td strong, td span, td small { display: block; }
-        td strong { color: white; font-size: 12px; }
-        td small { color: #7f91aa; margin-top: 4px; }
-        .record-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); gap: 16px; margin-top: 18px; }
-        .record-hero { padding: 20px; border-radius: 15px; border: 1px solid rgba(91, 198, 255, .20); background: linear-gradient(145deg, rgba(20, 74, 107, .18), rgba(66, 43, 123, .12)); }
-        .record-hero h3 { font-size: 23px; margin: 8px 0; }
-        .record-hero p { color: #8fa1b8; line-height: 1.55; }
-        .record-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 18px; }
-        .record-meta div { border: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.025); border-radius: 10px; padding: 10px; }
-        .record-meta span, .record-meta strong { display: block; }
-        .record-meta span { color: #788ba4; font-size: 9px; text-transform: uppercase; letter-spacing: .08em; }
-        .record-meta strong { margin-top: 4px; font-size: 11px; }
-        .detail-stack { display: grid; gap: 14px; }
-        .chip-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
-        .chip { padding: 6px 9px; border-radius: 8px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.07); color: #b8c6d8; font-size: 10px; }
-        .progress { height: 8px; border-radius: 999px; background: rgba(255,255,255,.07); overflow: hidden; }
-        .progress > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2db2dd, #735de0); }
-        .action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-        .event-list { display: grid; gap: 10px; }
-        .event { position: relative; padding: 14px 14px 14px 44px; border: 1px solid rgba(255,255,255,.07); border-radius: 12px; background: rgba(255,255,255,.02); }
-        .event:before { content: ""; position: absolute; left: 18px; top: 18px; width: 9px; height: 9px; border-radius: 50%; background: #54c9ff; box-shadow: 0 0 0 5px rgba(84, 201, 255, .10); }
-        .event strong { font-size: 12px; }
-        .event p { color: #899ab1; margin: 6px 0; font-size: 11px; line-height: 1.5; }
-        .event small { color: #6e8199; }
-        .verify-box { max-width: 760px; margin: 28px auto; text-align: center; padding: 28px; border: 1px solid rgba(85, 202, 255, .22); border-radius: 17px; background: radial-gradient(circle at 50% 0%, rgba(48, 142, 194, .13), transparent 55%), rgba(255,255,255,.02); }
-        .verify-box h3 { font-size: 27px; margin: 8px 0; }
-        .verify-box p { color: #91a2ba; line-height: 1.6; }
-        .verify-form { display: grid; grid-template-columns: 1fr auto; gap: 9px; margin-top: 20px; }
-        .verification-message { margin-top: 14px; padding: 12px; border-radius: 10px; background: rgba(58, 168, 218, .10); color: #d7f3ff; font-size: 12px; }
-        .report-card { min-height: 190px; display: flex; flex-direction: column; }
-        .report-card .button { margin-top: auto; align-self: flex-start; }
-        .empty-state { padding: 60px 24px; text-align: center; color: #8496ae; }
-        .empty-icon { font-size: 32px; color: #62cfff; }
-        .empty-state h3 { color: white; margin: 10px 0 6px; }
-        .page-footer { position: relative; z-index: 2; border-top: 1px solid rgba(143, 173, 211, .13); padding: 26px clamp(20px, 5vw, 70px); display: flex; justify-content: space-between; gap: 24px; color: #7f91aa; font-size: 11px; background: rgba(3, 7, 16, .55); }
-        .page-footer strong, .page-footer span { display: block; }
-        .page-footer strong { color: #c8d4e2; margin-bottom: 4px; }
-        .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
-        .footer-links a:hover { color: white; }
+      <style jsx global>{`
+        .ta14-credential-registry.page-shell { box-sizing:border-box;color:#edf4ff;font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+        .ta14-credential-registry *, .ta14-credential-registry *::before, .ta14-credential-registry *::after { box-sizing: border-box; }
+        .ta14-credential-registry button, .ta14-credential-registry input, .ta14-credential-registry select, .ta14-credential-registry textarea { font: inherit; }
+        .ta14-credential-registry a { color: inherit; text-decoration: none; }
+        .ta14-credential-registry .registry-quick-actions { position:relative;z-index:1;max-width:1540px;margin:24px auto 0;padding:0 clamp(20px,5vw,74px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px; }
+        .ta14-credential-registry .registry-quick-actions button {text-align:left;cursor:pointer;padding:21px;border:1px solid rgba(117,199,229,.26);border-radius:16px;color:#eefaff;background:linear-gradient(145deg,rgba(20,48,67,.9),rgba(10,20,37,.92));transition:border-color .15s ease,transform .15s ease}
+        .ta14-credential-registry .registry-quick-actions button:hover, .ta14-credential-registry .registry-quick-actions button:focus-visible {transform:translateY(-2px);border-color:#6cdbff;outline:2px solid transparent}
+        .ta14-credential-registry .registry-quick-actions button span, .ta14-credential-registry .registry-quick-actions button strong, .ta14-credential-registry .registry-quick-actions button small {display:block}
+        .ta14-credential-registry .registry-quick-actions button span {color:#75e8c1;font-size:10px;font-weight:900;letter-spacing:.13em}
+        .ta14-credential-registry .registry-quick-actions button strong {font-size:18px;line-height:1.3;margin:10px 0}
+        .ta14-credential-registry .registry-quick-actions button small {font-size:12px;line-height:1.5;color:#a3bacd}
+        .ta14-credential-registry .hero {padding-top:42px}
+        @media(max-width:760px){.ta14-credential-registry .registry-quick-actions {grid-template-columns:1fr}.ta14-credential-registry .registry-quick-actions button {padding:17px}}
+        .ta14-credential-registry.page-shell { min-height: 100vh; position: relative; overflow: hidden; background: radial-gradient(circle at 10% 0%, rgba(30, 115, 190, .20), transparent 28%), radial-gradient(circle at 88% 12%, rgba(126, 77, 255, .15), transparent 30%), linear-gradient(180deg, #07101f 0%, #050816 42%, #060913 100%); }
+        .ta14-credential-registry .stars { position: fixed; inset: 0; pointer-events: none; opacity: .5; background-image: radial-gradient(circle, rgba(255,255,255,.75) 0 1px, transparent 1.5px); background-size: 90px 90px; }
+        .ta14-credential-registry .stars-b { background-size: 145px 145px; background-position: 33px 48px; opacity: .23; }
+        .ta14-credential-registry .orb { position: fixed; width: 340px; height: 340px; border-radius: 999px; filter: blur(80px); opacity: .12; pointer-events: none; }
+        .ta14-credential-registry .orb-one { background: #1ec8ff; top: 18%; left: -160px; }
+        .ta14-credential-registry .orb-two { background: #7659ff; right: -140px; top: 48%; }
+        .ta14-credential-registry .topbar { position: sticky; top: 0; z-index: 40; min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px clamp(18px, 4vw, 58px); background: rgba(4, 8, 20, .86); border-bottom: 1px solid rgba(151, 181, 220, .14); backdrop-filter: blur(18px); }
+        .ta14-credential-registry .brand { display: flex; align-items: center; gap: 12px; min-width: 210px; }
+        .ta14-credential-registry .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; border: 1px solid rgba(104, 208, 255, .45); background: linear-gradient(145deg, rgba(19, 110, 174, .56), rgba(85, 42, 176, .45)); font-weight: 900; letter-spacing: -.04em; }
+        .ta14-credential-registry .brand strong, .ta14-credential-registry .brand small { display: block; }
+        .ta14-credential-registry .brand strong { font-size: 14px; letter-spacing: .03em; }
+        .ta14-credential-registry .brand small { color: #91a3bd; margin-top: 2px; font-size: 11px; }
+        .ta14-credential-registry .topnav { display: flex; gap: 6px; flex: 1; justify-content: center; }
+        .ta14-credential-registry .topnav a { padding: 9px 12px; color: #aebbd0; border-radius: 9px; font-size: 13px; }
+        .ta14-credential-registry .topnav a:hover { color: white; background: rgba(255,255,255,.06); }
+        .ta14-credential-registry .top-actions { display: flex; gap: 8px; }
+        .ta14-credential-registry .button { appearance: none; border: 1px solid rgba(132, 164, 205, .26); background: linear-gradient(180deg, rgba(49, 139, 213, .30), rgba(29, 78, 136, .28)); color: white; border-radius: 10px; padding: 9px 13px; cursor: pointer; font-weight: 750; font-size: 12px; }
+        .ta14-credential-registry .button:hover { transform: translateY(-1px); border-color: rgba(117, 202, 255, .55); }
+        .ta14-credential-registry .button.ghost { background: rgba(255,255,255,.035); color: #d6e1f0; }
+        .ta14-credential-registry .button.primary { background: linear-gradient(135deg, #1d8ac4, #6452cc); border-color: rgba(126, 211, 255, .4); }
+        .ta14-credential-registry .button.warn { background: rgba(215, 147, 38, .14); border-color: rgba(251, 191, 68, .34); color: #ffd98b; }
+        .ta14-credential-registry .button.danger { background: rgba(190, 48, 65, .18); border-color: rgba(255, 91, 111, .38); color: #ffb0bc; }
+        .ta14-credential-registry .button.danger-soft { background: rgba(180, 60, 78, .08); border-color: rgba(255, 106, 126, .22); color: #eab3ba; }
+        .ta14-credential-registry .button.full { width: 100%; }
+        .ta14-credential-registry .hero { position: relative; z-index: 1; max-width: 1540px; margin: 0 auto; padding: 66px clamp(20px, 5vw, 74px) 34px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(340px, .65fr); gap: 48px; align-items: end; }
+        .ta14-credential-registry .hero h1 { font-size: clamp(42px, 6vw, 76px); letter-spacing: -.055em; line-height: .98; margin: 10px 0 18px; }
+        .ta14-credential-registry .hero-lead { max-width: 850px; color: #b8c6da; font-size: clamp(16px, 1.7vw, 21px); line-height: 1.7; margin: 0; }
+        .ta14-credential-registry .eyebrow { color: #7fd6ff; text-transform: uppercase; letter-spacing: .13em; font-size: 10px; font-weight: 900; }
+        .ta14-credential-registry .principle { margin-top: 24px; padding: 15px 18px; display: inline-flex; flex-direction: column; gap: 4px; border-left: 3px solid #46c7ff; background: rgba(18, 64, 101, .18); border-radius: 0 10px 10px 0; }
+        .ta14-credential-registry .principle span { color: #7f91aa; font-size: 10px; text-transform: uppercase; letter-spacing: .11em; }
+        .ta14-credential-registry .principle strong { font-size: 14px; }
+        .ta14-credential-registry .hero-panel { border: 1px solid rgba(120, 177, 224, .20); background: linear-gradient(180deg, rgba(14, 27, 49, .86), rgba(8, 15, 30, .88)); border-radius: 18px; padding: 20px; box-shadow: 0 26px 70px rgba(0,0,0,.26); }
+        .ta14-credential-registry .hero-panel-head { display: flex; justify-content: space-between; align-items: center; color: #aab9cd; font-size: 12px; }
+        .ta14-credential-registry .hero-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 18px 0; }
+        .ta14-credential-registry .hero-grid div { border: 1px solid rgba(255,255,255,.07); border-radius: 12px; padding: 13px; background: rgba(255,255,255,.025); }
+        .ta14-credential-registry .hero-grid span, .ta14-credential-registry .hero-grid strong { display: block; }
+        .ta14-credential-registry .hero-grid span { color: #7f91ab; font-size: 10px; }
+        .ta14-credential-registry .hero-grid strong { margin-top: 4px; font-size: 25px; }
+        .ta14-credential-registry .decision-strip { display: flex; flex-wrap: wrap; gap: 7px; }
+        .ta14-credential-registry .notice { position: relative; z-index: 4; max-width: 1400px; margin: 0 auto 18px; padding: 12px 16px; background: rgba(40, 138, 190, .14); border: 1px solid rgba(94, 198, 255, .26); border-radius: 11px; color: #d7f1ff; font-size: 13px; }
+        .ta14-credential-registry .metrics-grid { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto 20px; padding: 0 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+        .ta14-credential-registry .metric { min-height: 126px; padding: 18px; border-radius: 15px; border: 1px solid rgba(142, 173, 214, .14); background: rgba(12, 20, 38, .76); }
+        .ta14-credential-registry .metric span, .ta14-credential-registry .metric strong, .ta14-credential-registry .metric small { display: block; }
+        .ta14-credential-registry .metric span { color: #91a2ba; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+        .ta14-credential-registry .metric strong { font-size: 31px; margin: 9px 0 5px; letter-spacing: -.03em; }
+        .ta14-credential-registry .metric small { color: #788aa4; line-height: 1.4; }
+        .ta14-credential-registry .metric-good { border-color: rgba(80, 213, 151, .22); }
+        .ta14-credential-registry .metric-warn { border-color: rgba(247, 186, 74, .22); }
+        .ta14-credential-registry .metric-risk { border-color: rgba(255, 96, 116, .22); }
+        .ta14-credential-registry .workspace { position: relative; z-index: 2; max-width: 1400px; min-height: 760px; margin: 0 auto 54px; padding: 0 20px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; }
+        .ta14-credential-registry .sidebar { align-self: start; position: sticky; top: 88px; border: 1px solid rgba(143, 173, 211, .14); background: rgba(8, 14, 28, .82); border-radius: 16px; padding: 14px; backdrop-filter: blur(16px); }
+        .ta14-credential-registry .sidebar-title { padding: 8px 8px 14px; border-bottom: 1px solid rgba(255,255,255,.07); }
+        .ta14-credential-registry .sidebar-title span, .ta14-credential-registry .sidebar-title small { display: block; }
+        .ta14-credential-registry .sidebar-title span { font-weight: 850; }
+        .ta14-credential-registry .sidebar-title small { color: #7f91aa; margin-top: 4px; }
+        .ta14-credential-registry .tab-list { display: grid; gap: 5px; margin: 12px 0; }
+        .ta14-credential-registry .tab-list button { display: flex; align-items: center; justify-content: space-between; width: 100%; border: 0; background: transparent; color: #9caec5; padding: 11px 10px; border-radius: 9px; cursor: pointer; text-align: left; font-size: 12px; }
+        .ta14-credential-registry .tab-list button:hover { background: rgba(255,255,255,.045); color: white; }
+        .ta14-credential-registry .tab-list button.active { color: white; background: linear-gradient(90deg, rgba(30, 139, 198, .22), rgba(107, 79, 207, .14)); box-shadow: inset 2px 0 #50c9ff; }
+        .ta14-credential-registry .tab-list small { min-width: 24px; text-align: center; color: #80d7ff; }
+        .ta14-credential-registry .sidebar-card { margin: 16px 0 12px; padding: 13px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07); }
+        .ta14-credential-registry .sidebar-card strong { display: block; margin: 7px 0; font-size: 12px; word-break: break-word; }
+        .ta14-credential-registry .sidebar-card p { color: #8798b0; font-size: 11px; line-height: 1.45; }
+        .ta14-credential-registry .content-panel { min-width: 0; border: 1px solid rgba(143, 173, 211, .14); background: rgba(8, 14, 28, .78); border-radius: 18px; padding: clamp(18px, 3vw, 30px); box-shadow: 0 28px 80px rgba(0,0,0,.22); backdrop-filter: blur(14px); }
+        .ta14-credential-registry .section-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+        .ta14-credential-registry .section-header h2 { margin: 6px 0 8px; font-size: clamp(24px, 3vw, 36px); letter-spacing: -.035em; }
+        .ta14-credential-registry .section-header p { color: #91a2b9; max-width: 760px; line-height: 1.6; margin: 0; }
+        .ta14-credential-registry .section-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+        .ta14-credential-registry .panel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .ta14-credential-registry .panel-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .ta14-credential-registry .panel { border: 1px solid rgba(143, 173, 211, .13); background: rgba(255,255,255,.025); border-radius: 14px; padding: 17px; }
+        .ta14-credential-registry .panel h3 { margin: 0 0 6px; font-size: 16px; }
+        .ta14-credential-registry .panel p { color: #899bb3; line-height: 1.55; margin: 0; font-size: 12px; }
+        .ta14-credential-registry .panel-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+        .ta14-credential-registry .list { display: grid; gap: 8px; }
+        .ta14-credential-registry .list-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+        .ta14-credential-registry .list-row:last-child { border-bottom: 0; }
+        .ta14-credential-registry .list-row strong, .ta14-credential-registry .list-row span, .ta14-credential-registry .list-row small { display: block; }
+        .ta14-credential-registry .list-row strong { font-size: 12px; }
+        .ta14-credential-registry .list-row span, .ta14-credential-registry .list-row small { color: #8193aa; font-size: 11px; margin-top: 3px; }
+        .ta14-credential-registry .badge { display: inline-flex; align-items: center; white-space: nowrap; border: 1px solid rgba(152, 176, 207, .22); border-radius: 999px; padding: 4px 8px; font-size: 9px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: #c6d1df; background: rgba(255,255,255,.04); }
+        .ta14-credential-registry .badge-green { color: #8af0bd; border-color: rgba(74, 220, 147, .29); background: rgba(44, 180, 117, .10); }
+        .ta14-credential-registry .badge-amber { color: #ffd889; border-color: rgba(250, 184, 58, .30); background: rgba(225, 149, 24, .10); }
+        .ta14-credential-registry .badge-red { color: #ffadb9; border-color: rgba(255, 88, 110, .30); background: rgba(203, 54, 75, .11); }
+        .ta14-credential-registry .badge-blue { color: #8ddaff; border-color: rgba(77, 190, 247, .30); background: rgba(47, 144, 201, .11); }
+        .ta14-credential-registry .badge-slate { color: #b7c3d2; }
+        .ta14-credential-registry .toolbar { display: grid; grid-template-columns: minmax(220px, 1fr) 180px 220px auto; gap: 10px; margin-bottom: 16px; }
+        .ta14-credential-registry .input, .ta14-credential-registry .select, .ta14-credential-registry .textarea { width: 100%; border: 1px solid rgba(143, 173, 211, .18); background: rgba(3, 8, 18, .66); color: white; border-radius: 10px; padding: 10px 11px; outline: none; }
+        .ta14-credential-registry .input:focus, .ta14-credential-registry .select:focus, .ta14-credential-registry .textarea:focus { border-color: rgba(77, 198, 255, .58); box-shadow: 0 0 0 3px rgba(57, 172, 232, .10); }
+        .ta14-credential-registry .textarea { min-height: 100px; resize: vertical; }
+        .ta14-credential-registry .field { display: grid; gap: 6px; }
+        .ta14-credential-registry .field > span { color: #a6b4c8; font-size: 11px; font-weight: 750; }
+        .ta14-credential-registry .field small { color: #71829a; line-height: 1.4; }
+        .ta14-credential-registry .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+        .ta14-credential-registry .form-grid .wide { grid-column: 1 / -1; }
+        .ta14-credential-registry .form-panel { margin-bottom: 18px; padding: 18px; border: 1px solid rgba(77, 198, 255, .18); background: rgba(19, 67, 98, .10); border-radius: 14px; }
+        .ta14-credential-registry .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+        .ta14-credential-registry .table-wrap { overflow-x: auto; border: 1px solid rgba(143, 173, 211, .12); border-radius: 13px; }
+        .ta14-credential-registry table { width: 100%; border-collapse: collapse; min-width: 920px; }
+        .ta14-credential-registry th { padding: 11px 12px; color: #7f91aa; font-size: 9px; text-transform: uppercase; letter-spacing: .09em; text-align: left; background: rgba(255,255,255,.025); border-bottom: 1px solid rgba(255,255,255,.07); }
+        .ta14-credential-registry td { padding: 13px 12px; border-bottom: 1px solid rgba(255,255,255,.055); color: #c8d3e1; font-size: 11px; vertical-align: top; }
+        .ta14-credential-registry tr:last-child td { border-bottom: 0; }
+        .ta14-credential-registry tbody tr { cursor: pointer; }
+        .ta14-credential-registry tbody tr:hover { background: rgba(77, 198, 255, .035); }
+        .ta14-credential-registry tbody tr.selected { background: rgba(77, 198, 255, .07); box-shadow: inset 3px 0 #4fc9ff; }
+        .ta14-credential-registry td strong, .ta14-credential-registry td span, .ta14-credential-registry td small { display: block; }
+        .ta14-credential-registry td strong { color: white; font-size: 12px; }
+        .ta14-credential-registry td small { color: #7f91aa; margin-top: 4px; }
+        .ta14-credential-registry .record-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); gap: 16px; margin-top: 18px; }
+        .ta14-credential-registry .record-hero { padding: 20px; border-radius: 15px; border: 1px solid rgba(91, 198, 255, .20); background: linear-gradient(145deg, rgba(20, 74, 107, .18), rgba(66, 43, 123, .12)); }
+        .ta14-credential-registry .record-hero h3 { font-size: 23px; margin: 8px 0; }
+        .ta14-credential-registry .record-hero p { color: #8fa1b8; line-height: 1.55; }
+        .ta14-credential-registry .record-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 18px; }
+        .ta14-credential-registry .record-meta div { border: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.025); border-radius: 10px; padding: 10px; }
+        .ta14-credential-registry .record-meta span, .ta14-credential-registry .record-meta strong { display: block; }
+        .ta14-credential-registry .record-meta span { color: #788ba4; font-size: 9px; text-transform: uppercase; letter-spacing: .08em; }
+        .ta14-credential-registry .record-meta strong { margin-top: 4px; font-size: 11px; }
+        .ta14-credential-registry .detail-stack { display: grid; gap: 14px; }
+        .ta14-credential-registry .chip-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+        .ta14-credential-registry .chip { padding: 6px 9px; border-radius: 8px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.07); color: #b8c6d8; font-size: 10px; }
+        .ta14-credential-registry .progress { height: 8px; border-radius: 999px; background: rgba(255,255,255,.07); overflow: hidden; }
+        .ta14-credential-registry .progress > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2db2dd, #735de0); }
+        .ta14-credential-registry .action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .ta14-credential-registry .event-list { display: grid; gap: 10px; }
+        .ta14-credential-registry .event { position: relative; padding: 14px 14px 14px 44px; border: 1px solid rgba(255,255,255,.07); border-radius: 12px; background: rgba(255,255,255,.02); }
+        .ta14-credential-registry .event:before { content: ""; position: absolute; left: 18px; top: 18px; width: 9px; height: 9px; border-radius: 50%; background: #54c9ff; box-shadow: 0 0 0 5px rgba(84, 201, 255, .10); }
+        .ta14-credential-registry .event strong { font-size: 12px; }
+        .ta14-credential-registry .event p { color: #899ab1; margin: 6px 0; font-size: 11px; line-height: 1.5; }
+        .ta14-credential-registry .event small { color: #6e8199; }
+        .ta14-credential-registry .verify-box { max-width: 760px; margin: 28px auto; text-align: center; padding: 28px; border: 1px solid rgba(85, 202, 255, .22); border-radius: 17px; background: radial-gradient(circle at 50% 0%, rgba(48, 142, 194, .13), transparent 55%), rgba(255,255,255,.02); }
+        .ta14-credential-registry .verify-box h3 { font-size: 27px; margin: 8px 0; }
+        .ta14-credential-registry .verify-box p { color: #91a2ba; line-height: 1.6; }
+        .ta14-credential-registry .verify-form { display: grid; grid-template-columns: 1fr auto; gap: 9px; margin-top: 20px; }
+        .ta14-credential-registry .verification-message { margin-top: 14px; padding: 12px; border-radius: 10px; background: rgba(58, 168, 218, .10); color: #d7f3ff; font-size: 12px; }
+        .ta14-credential-registry .report-card { min-height: 190px; display: flex; flex-direction: column; }
+        .ta14-credential-registry .report-card .button { margin-top: auto; align-self: flex-start; }
+        .ta14-credential-registry .empty-state { padding: 60px 24px; text-align: center; color: #8496ae; }
+        .ta14-credential-registry .empty-icon { font-size: 32px; color: #62cfff; }
+        .ta14-credential-registry .empty-state h3 { color: white; margin: 10px 0 6px; }
+        .ta14-credential-registry .page-footer { position: relative; z-index: 2; border-top: 1px solid rgba(143, 173, 211, .13); padding: 26px clamp(20px, 5vw, 70px); display: flex; justify-content: space-between; gap: 24px; color: #7f91aa; font-size: 11px; background: rgba(3, 7, 16, .55); }
+        .ta14-credential-registry .page-footer strong, .ta14-credential-registry .page-footer span { display: block; }
+        .ta14-credential-registry .page-footer strong { color: #c8d4e2; margin-bottom: 4px; }
+        .ta14-credential-registry .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+        .ta14-credential-registry .footer-links a:hover { color: white; }
         @media (max-width: 1120px) {
-          .topnav { display: none; }
-          .hero { grid-template-columns: 1fr; align-items: start; }
-          .metrics-grid { grid-template-columns: repeat(2, 1fr); }
-          .workspace { grid-template-columns: 1fr; }
-          .sidebar { position: static; }
-          .tab-list { grid-template-columns: repeat(3, 1fr); }
-          .record-layout { grid-template-columns: 1fr; }
-          .panel-grid.three { grid-template-columns: repeat(2, 1fr); }
+          .ta14-credential-registry .topnav { display: none; }
+          .ta14-credential-registry .hero { grid-template-columns: 1fr; align-items: start; }
+          .ta14-credential-registry .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+          .ta14-credential-registry .workspace { grid-template-columns: 1fr; }
+          .ta14-credential-registry .sidebar { position: static; }
+          .ta14-credential-registry .tab-list { grid-template-columns: repeat(3, 1fr); }
+          .ta14-credential-registry .record-layout { grid-template-columns: 1fr; }
+          .ta14-credential-registry .panel-grid.three { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width: 720px) {
-          .topbar { flex-wrap: wrap; }
-          .brand { flex: 1; }
-          .hero { padding-top: 42px; }
-          .metrics-grid { grid-template-columns: 1fr; }
-          .tab-list { grid-template-columns: 1fr 1fr; }
-          .toolbar { grid-template-columns: 1fr; }
-          .panel-grid, .panel-grid.three, .form-grid { grid-template-columns: 1fr; }
-          .record-meta { grid-template-columns: 1fr 1fr; }
-          .section-header { flex-direction: column; }
-          .section-actions { justify-content: flex-start; }
-          .verify-form { grid-template-columns: 1fr; }
-          .page-footer { flex-direction: column; }
+          .ta14-credential-registry .topbar { flex-wrap: wrap; }
+          .ta14-credential-registry .brand { flex: 1; }
+          .ta14-credential-registry .hero { padding-top: 42px; }
+          .ta14-credential-registry .metrics-grid { grid-template-columns: 1fr; }
+          .ta14-credential-registry .tab-list { grid-template-columns: 1fr 1fr; }
+          .ta14-credential-registry .toolbar { grid-template-columns: 1fr; }
+          .ta14-credential-registry .panel-grid, .ta14-credential-registry .panel-grid.three, .ta14-credential-registry .form-grid { grid-template-columns: 1fr; }
+          .ta14-credential-registry .record-meta { grid-template-columns: 1fr 1fr; }
+          .ta14-credential-registry .section-header { flex-direction: column; }
+          .ta14-credential-registry .section-actions { justify-content: flex-start; }
+          .ta14-credential-registry .verify-form { grid-template-columns: 1fr; }
+          .ta14-credential-registry .page-footer { flex-direction: column; }
+        }
+        .ta14-credential-registry .panel, .ta14-credential-registry .record-meta > div, .ta14-credential-registry .list-row > div { min-width:0; overflow-wrap:anywhere; }
+        .ta14-credential-registry .panel-head { flex-wrap:wrap; }
+        .ta14-credential-registry .table-wrap { max-width:100%; }
+        .ta14-credential-registry td .badge { display:inline-flex; }
+        .ta14-credential-registry .topnav { flex-wrap:wrap; }
+        .ta14-credential-registry .toolbar { grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr)); }
+        .ta14-credential-registry .record-meta { grid-template-columns:repeat(3,minmax(0,1fr)); }
+        .ta14-credential-registry button:focus-visible, .ta14-credential-registry a:focus-visible { outline:2px solid #6cdbff;outline-offset:3px; }
+        @media (max-width:720px) {
+          .ta14-credential-registry .record-meta { grid-template-columns:repeat(2,minmax(0,1fr)); }
+          .ta14-credential-registry .toolbar { grid-template-columns:1fr; }
         }
       `}</style>
     </main>
