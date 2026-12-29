@@ -1,0 +1,13 @@
+import Link from 'next/link';
+export const metadata = {title:'ComputationGate | TA-14 Authority Governance Institution',description:'Evidence-governed computational necessity, correctness preservation and bounded feasibility examinations.',alternates:{canonical:'/computationgate'}};
+export default function ComputationGate(){
+return <main style={{background:'#07121b',color:'#edf5fa',minHeight:'100vh',padding:'clamp(24px,6vw,90px)',lineHeight:1.7}}>
+<div style={{maxWidth:1000,margin:'auto'}}>
+<nav><Link href="/" style={{color:'#ffd166'}}>TA-14 Exchange</Link></nav>
+<header><p style={{color:'#ffd166'}}>TA-14 AUTHORITY GOVERNANCE INSTITUTION · RESEARCH PROGRAM</p><h1 style={{fontSize:'clamp(42px,8vw,90px)',lineHeight:1.1}}>ComputationGate</h1><h2>Does this computation need to occur?</h2><p>ComputationGate investigates whether sufficient evidence can justify omitting or bounding computational work while preserving required correctness. Admissible Computation Architecture (ACA) provides its underlying architectural foundation.</p></header>
+<section><h2>Two distinct boundaries</h2><p>AuthorityGate examines whether a proposed consequential action may legitimately execute. ComputationGate examines computational necessity and the conditions under which work may be avoided. Neither capability implies the other.</p><Link style={{color:'#ffd166'}} href="/worlds/authoritygate">Explore AuthorityGate</Link></section>
+<section><h2>Research and examination</h2><p>Evaluation must account for correctness, evidence-generation overhead, net execution time, energy and workload-specific limitations. GPU performance, facility savings and commercial-scale efficiency are not claimed here.</p><Link style={{color:'#ffd166'}} href="/showrooms/aca-data-center-research">Explore the published ACA research showroom</Link></section>
+<section style={{border:'1px solid #ffd16666',borderRadius:16,padding:24,marginTop:32}}><p style={{color:'#ffd166'}}>PROFESSIONAL SERVICES</p><h2>Computational architecture feasibility examination</h2><p>Starting at $2,500, subject to written scope and agreement. A document-based review of one workload, its correctness requirements, baseline and candidate evaluation methodology. Deliverables include a written feasibility assessment, limitations and proposed examination plan. Benchmark execution, integration and performance guarantees are excluded.</p><p><Link style={{color:'#ffd166',fontWeight:700}} href="/work-with-ta14">Request a written engagement scope</Link></p><Link style={{color:'#ffd166'}} href="/professional-services">Explore professional services</Link></section>
+<footer style={{marginTop:48}}>Research program · No independent qualification or production performance claim.</footer>
+</div></main>;
+}
