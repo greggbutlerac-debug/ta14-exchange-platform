@@ -15,6 +15,8 @@ const PUBLIC_ROUTE_PREFIXES = [
   "/academy",
   "/artifacts",
   "/commercial",
+  "/professional-services",
+  "/api/professional-services/inquiry",
   "/environmental-integrity-governance",
   "/eu-ai-act",
   "/global-institutional-engagement",
