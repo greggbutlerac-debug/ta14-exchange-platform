@@ -86,7 +86,7 @@ export function SeoIntelligenceTracker() {
       const anchor = target.closest("a") as HTMLAnchorElement | null;
       if (anchor?.href) {
         const targetText=(anchor.innerText || anchor.getAttribute("aria-label") || "").trim().slice(0, 500);
-        const onShowroom = window.location.pathname.startsWith("/showrooms/");
+        const onShowroom = window.location.pathname.startsWith("/showrooms/") || window.location.pathname === "/computationgate";
         const commercialDestination = anchor.origin === window.location.origin &&
           (anchor.pathname === "/work-with-ta14" || anchor.pathname === "/professional-services" || anchor.pathname === "/commercial");
         const writtenInquiryClick = window.location.pathname === "/work-with-ta14" &&

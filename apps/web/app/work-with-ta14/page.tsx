@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 const offers = [
+  ['07','COMPUTATIONGATE FEASIBILITY EXAMINATION','Document-based computational workload review starting at $2,500, subject to written scope.','Correctness requirements · baseline · feasibility findings · proposed examination plan'],
   ['00','TA14 CONSEQUENCE EXAMINATION','Bring one real proposed consequence. Freeze it, examine the evidence and authority chain, test changed conditions, and return only what the record supports.','Frozen proposition · evidence boundary · authority map · stop conditions · examination record · ALLOW / HOLD / DENY / ESCALATE'],
   ['01','GOVERNANCE ARCHITECTURE ADVISORY','Leadership and technical advisory for organizations designing accountable, consequence-bearing systems.','Architecture map · governance boundary · implementation priorities'],
   ['02','BOUNDED INTEROPERABILITY EXAMINATION','Examine how two independent architectures meet without either one absorbing, redefining, or borrowing authority from the other.','Frozen proposition · seam definition · evidence package · bounded finding'],
@@ -21,7 +22,7 @@ type Props = { searchParams: Promise<{ source_showroom?: string | string[] }> };
 export default async function WorkWithTA14({ searchParams }: Props){
   const source = (await searchParams).source_showroom;
   const sourceSlug = typeof source === 'string' && /^[a-z0-9-]{1,100}$/.test(source) ? source : null;
-  const sourcePath = sourceSlug ? `/showrooms/${sourceSlug}` : null;
+  const sourcePath = sourceSlug === 'computationgate' ? '/computationgate' : sourceSlug ? `/showrooms/${sourceSlug}` : null;
   const body = ['Organization:', 'Name / role:', 'What are you trying to govern, examine, or build?', 'What consequence or execution boundary matters?', 'Desired timing:', ...(sourcePath ? ['', `Website entry page (visitor-provided context): https://www.ta14exchange.com${sourcePath}`] : [])].join('\n');
   const mail = `mailto:ta14admissibleexecution@gmail.com?subject=${encodeURIComponent('TA-14 Commercial Engagement')}&body=${encodeURIComponent(body)}`;
   return <main className="page">
@@ -38,10 +39,10 @@ export default async function WorkWithTA14({ searchParams }: Props){
     <section>
       <p className="eyebrow">THE COMMERCIAL PATH</p>
       <h2>Start with one bounded examination. Follow-on work is Examine → Establish → Operate.</h2>
-      <div className="offers">{offers.map(([n,t,d,o])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p><small>WHAT YOU RECEIVE</small><b>{o}</b><a href={mail}>DISCUSS THIS ENGAGEMENT →</a></article>)}</div>
+      <div className="offers">{offers.map(([n,t,d,o])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p><small>WHAT YOU RECEIVE</small><b>{o}</b><a href={n === "07" ? mail.replace(encodeURIComponent("TA-14 Commercial Engagement"), encodeURIComponent("ComputationGate Feasibility Examination")) : mail}>DISCUSS THIS ENGAGEMENT →</a></article>)}</div>
     </section>
 
-    <section className="path"><p className="eyebrow">DEFINED PROFESSIONAL REVIEWS</p><h2>Need a clear starting price and deliverable?</h2><p>Compare the AI Execution Authority Review, Building Automation Governance Review and Private Institutional Teaching Room.</p><p><Link href="/professional-services" style={{color:"#ffd166",fontWeight:900}}>VIEW PROFESSIONAL SERVICES AND PRICING →</Link></p></section><section className="path"><div style={{marginBottom:32,padding:22,border:'1px solid #ffd16644',borderRadius:16,background:'#2d240d55'}}><p className="eyebrow">REGISTRATION ≠ FREE PROFESSIONAL WORK</p><p style={{color:'#c7d3d9',lineHeight:1.7}}>Governance registration is free and establishes governed identity and standing to request examination. Registration does not create certification, approval, execution authority, or entitlement to unpaid examination work. A founding demonstration exists only when TA14 expressly grants one.</p><p className="eyebrow" style={{marginTop:18}}>RECORD BOUNDARY · PRIVATE / CONTROLLED / PUBLIC</p><p style={{color:'#9fb2bc',lineHeight:1.7}}>Publication boundaries are agreed before substantive commercial work begins.</p></div>
+    <section className="path"><p className="eyebrow">DEFINED PROFESSIONAL REVIEWS</p><h2>Need a clear starting price and deliverable?</h2><p>Compare the AI Execution Authority Review, Building Automation Governance Review and Private Institutional Teaching Room. Explore the <Link href="/computationgate" style={{color:"#ffd166"}}>ComputationGate research and feasibility offering</Link>.</p><p><Link href="/professional-services" style={{color:"#ffd166",fontWeight:900}}>VIEW PROFESSIONAL SERVICES AND PRICING →</Link></p></section><section className="path"><div style={{marginBottom:32,padding:22,border:'1px solid #ffd16644',borderRadius:16,background:'#2d240d55'}}><p className="eyebrow">REGISTRATION ≠ FREE PROFESSIONAL WORK</p><p style={{color:'#c7d3d9',lineHeight:1.7}}>Governance registration is free and establishes governed identity and standing to request examination. Registration does not create certification, approval, execution authority, or entitlement to unpaid examination work. A founding demonstration exists only when TA14 expressly grants one.</p><p className="eyebrow" style={{marginTop:18}}>RECORD BOUNDARY · PRIVATE / CONTROLLED / PUBLIC</p><p style={{color:'#9fb2bc',lineHeight:1.7}}>Publication boundaries are agreed before substantive commercial work begins.</p></div>
       <p className="eyebrow">HOW COMMERCIAL WORK BEGINS</p>
       <h2>Interest should turn into a bounded engagement, not an endless conversation.</h2>
       <div className="steps">
