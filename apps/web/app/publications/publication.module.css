@@ -1,0 +1,30 @@
+.shell { min-height: 100vh; background: radial-gradient(ellipse at 45% -8%, #153246 0, #081521 38%, #050b12 85%); color: #eef4fa; padding: 36px clamp(18px,5vw,76px) 80px; }
+.nav { display: flex; flex-wrap: wrap; gap: 16px 24px; max-width: 1140px; margin: 0 auto 56px; padding-bottom: 17px; border-bottom: 1px solid #a68c5960; }
+.shell a { color: #f1d499; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.shell a:focus-visible { outline: 3px solid #f6dba3; outline-offset: 5px; }
+.intro { max-width: 1140px; margin: 0 auto 40px; }
+.kicker { color: #e5c88e; font-size: .76rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.intro h1, .article h1 { font-size: clamp(2.7rem,6vw,5.1rem); font-weight: 720; line-height: 1.04; margin: 20px 0; letter-spacing: -.035em; }
+.intro > p:last-child { max-width: 760px; font-size: 1.16rem; line-height: 1.7; color: #c9d6e4; }
+.grid { max-width: 1140px; margin: auto; display: grid; gap: 32px; }
+.card { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); overflow: hidden; border: 1px solid #b79d6868; border-radius: 16px; background: #0b1c29; }
+.imageLink { display: block; min-height: 260px; }
+.imageLink img { display: block; height: 100%; width: 100%; object-fit: cover; }
+.cardBody { padding: clamp(24px,4vw,48px); align-self: center; }
+.card h2 { font-size: clamp(1.65rem,3vw,2.8rem); margin: 14px 0; line-height: 1.12; }
+.card h2 a { color: #f7f8fa; text-decoration: none; }
+.cardBody > p:not(.kicker) { color: #c9d6e4; line-height: 1.6; }
+.byline { font-size: .96rem; line-height: 1.55; color: #c9d6e4; }
+.action { display: inline-block; margin-top: 12px; padding: 11px 16px; border: 1px solid #c7aa70; border-radius: 6px; text-decoration: none; }
+.article { margin: 0 auto; max-width: 1020px; }
+.article > header { max-width: 850px; }
+.subtitle { font-size: clamp(1.25rem,2.6vw,1.7rem); line-height: 1.42; color: #c9d6e4; margin: 0 0 22px; }
+.hero { margin: 38px 0 44px; }
+.hero img { display: block; width: 100%; height: auto; border: 1px solid #ac965e73; border-radius: 12px; }
+.hero figcaption { font-size: .82rem; color: #bac9d5; margin: 10px 0; line-height: 1.5; }
+.prose { max-width: 735px; margin: auto; font-size: clamp(1.03rem,1.5vw,1.16rem); line-height: 1.82; overflow-wrap: anywhere; }
+.prose p { margin: 0 0 1.35em; }
+.prose h2 { color: #f3f6f9; font-size: clamp(1.5rem,2.6vw,2.02rem); line-height: 1.2; margin: 2em 0 .7em; }
+.prose li { margin-bottom: .65em; }
+.footer { max-width: 1140px; margin: 64px auto 0; border-top: 1px solid #a68c5960; padding-top: 24px; color: #b9c8d5; line-height: 1.6; font-size: .9rem; }
+@media (max-width: 760px) { .card { grid-template-columns: 1fr; } .imageLink { min-height: 0; } .imageLink img { height: auto; } .nav { margin-bottom: 36px; } .shell { padding-top: 24px; } }
