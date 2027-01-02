@@ -12,6 +12,12 @@ export default function Page() {
       image={"/TA-14%20Academy%20HVAC%20Control%20Room.png"}
       doors={[
         {
+                "title": "TA-14 Perspectives",
+                "description": "Original institutional editorials and architectural perspectives.",
+                "image": "/publications/ta14-perspectives-2027.webp",
+                "href": "/publications"
+        },
+        {
                 "title": "Research & Scientific Examination",
                 "description": "Explore independent research and examination.",
                 "image": "/TA-14%20Academy%20HVAC%20Control%20Room.png",
