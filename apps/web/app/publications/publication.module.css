@@ -28,3 +28,6 @@
 .prose li { margin-bottom: .65em; }
 .footer { max-width: 1140px; margin: 64px auto 0; border-top: 1px solid #a68c5960; padding-top: 24px; color: #b9c8d5; line-height: 1.6; font-size: .9rem; }
 @media (max-width: 760px) { .card { grid-template-columns: 1fr; } .imageLink { min-height: 0; } .imageLink img { height: auto; } .nav { margin-bottom: 36px; } .shell { padding-top: 24px; } }
+
+.cover { max-width: 1140px; margin: 0 auto 42px; border: 1px solid #b79d6868; border-radius: 12px; overflow: hidden; background: #081521; }
+.cover img { display: block; width: 100%; height: auto; object-fit: contain; }

@@ -3,13 +3,14 @@ import Link from "next/link";
 import { publications, publicationOrigin } from "./publications";
 import styles from "./publication.module.css";
 
+const cover = "/publications/ta14-perspectives-2027.webp";
 const description = "Original dated institutional editorials from TA-14 Authority Governance Institution on AuthorityGate, ComputationGate, AtmosphereGate and Fully Governed Autonomy.";
 export const metadata: Metadata = {
-  title: "Institutional Publications",
+  title: "TA-14 Perspectives | Institutional Publications",
   description,
   alternates: { canonical: publicationOrigin + "/publications" },
-  openGraph: { title: "TA-14 Institutional Publications", description, url: publicationOrigin + "/publications", type: "website", images: [publications[0].image] },
-  twitter: { card: "summary_large_image", title: "TA-14 Institutional Publications", description, images: [publications[0].image] }
+  openGraph: { title: "TA-14 Perspectives", description, url: publicationOrigin + "/publications", type: "website", images: [cover] },
+  twitter: { card: "summary_large_image", title: "TA-14 Perspectives", description, images: [cover] }
 };
 
 export default function PublicationsPage() {
@@ -19,9 +20,12 @@ export default function PublicationsPage() {
     </nav>
     <header className={styles.intro}>
       <p className={styles.kicker}>TA-14 Authority Governance Institution</p>
-      <h1>Institutional publications</h1>
+      <h1>TA-14 Perspectives</h1>
       <p>Original editorials and architectural perspectives on independent execution governance, computation, environmental integrity and the future of fully governed infrastructure.</p>
     </header>
+    <figure className={styles.cover}>
+      <img src={cover} alt="TA-14 Perspectives 2027. A conceptual futuristic city and the declaration: Intelligence must never grant itself authority." width={1248} height={832} />
+    </figure>
     <section className={styles.grid} aria-label="Publications">
       {publications.map((item) => <article key={item.slug} className={styles.card}>
         <Link href={"/publications/" + item.slug} className={styles.imageLink} aria-label={"Read " + item.title}>
